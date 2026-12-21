@@ -5,9 +5,19 @@
 An interactive laboratory for exploring physical phenomena by changing geometries, materials
 and boundary conditions, with fast previews and FEniCSx computations.
 
-Live at **[lab.andolfatto.eu](https://lab.andolfatto.eu)** — the hostname is infrastructure,
-not the name of the thing
-([ADR-016](docs/architecture-decisions.md#adr-016--the-product-is-called-spoon-physics)).
+[Try the wind tunnel](https://lab.andolfatto.eu/) ·
+[Apri in italiano](https://lab.andolfatto.eu/?lang=it) ·
+[Run locally](#quick-start)
+
+**How close can you get to 800 N/m of lift?** Move the angle slider and switch between
+speed and pressure. Open the wind tunnel to take your angle into the experiment.
+Press **Compute** to check the preview against a new calculation, then reshape the profile
+and compare runs.
+
+The homepage uses two solutions from the lab's panel method for a NACA 2412 at 40 m/s.
+The browser recombines velocity components and lift at the selected angle and derives
+pressure from speed. Moving the slider submits **zero jobs**. The shallow-angle, ideal-flow
+model does not predict stall or viscous drag.
 
 > These models are for exploring ideas and comparing designs. They are
 > not professional engineering tools.
@@ -32,24 +42,25 @@ which supersedes part of
 
 ## Current challenges
 
-Three challenges on the homepage, and one advanced lab on a shelf below them. Each challenge
+Four challenges and one advanced lab are available. Each challenge
 runs the same loop — predict, try, improve, compare — and each states its mission twice: once in
 words, which is what the page shows, and once in the units an engineer would state it in, which
 stays in the model details. See [ADR-022](docs/architecture-decisions.md#adr-022--the-lab-is-a-set-of-challenges-and-the-explanation-comes-after-the-attempt).
 
 | Challenge | Physics | Status |
 |---|---|---|
-| **Find the wing's attitude** — *aerodynamics* | Ideal flow with a Kutta condition, by a panel method: hit a lift target without twisting too hard | **Available** — the first page built to the *exercise* contract |
-| **Build a bridge that holds** — *statics* | A pin-jointed lattice by the direct stiffness method: build a truss across a gorge and carry the traffic on a steel budget, without buckling a member | **Available** — the one you draw |
-| **How many fins do you actually need?** — *heat transfer* | Conduction in a finned extrusion with convection and radiation at the surfaces: an optimum that is not "more". Solvable on the cross-section or, since protocol 1.17, on the whole body | **Available** |
-| **Magnetic field in a 2D section** — *magnetostatics* | Vector potential for an out-of-plane current, on a grid fitted to the iron: carry a required flux on an ampere-turn budget without leaking it | **Advanced lab.** Written for readers who already know flux and magnetic circuits. Not a challenge: its mission is a flux in Wb/m, which has no outcome a student can picture. The electromagnet meant to replace it — pull a plate on a power budget — is specified and unbuilt |
+| **[Find the wing's attitude](https://lab.andolfatto.eu/experiments/airfoil/)** — *aerodynamics* | Ideal flow with a Kutta condition, by a panel method: hit a lift target without twisting too hard | **Available** — the first page built to the *exercise* contract |
+| **[Build a bridge that holds](https://lab.andolfatto.eu/experiments/truss/)** — *statics* | A pin-jointed lattice by the direct stiffness method: build a truss across a gorge and carry the traffic on a steel budget, without buckling a member | **Available** — the one you draw |
+| **[How many fins do you actually need?](https://lab.andolfatto.eu/experiments/heatsink/)** — *heat transfer* | Conduction in a finned extrusion with convection and radiation at the surfaces: an optimum that is not "more". Solvable on the cross-section or, since protocol 1.17, on the whole body | **Available** |
+| **[Calibrate the gap sensor](https://lab.andolfatto.eu/experiments/sensor/)** — *electrostatics* | Fit a calibration curve for an annular electrode, then check sensitivity, linear range and the effect of mirror tilt | **Available** |
+| **[Magnetic field in a 2D section](https://lab.andolfatto.eu/experiments/solenoid/)** — *magnetostatics* | Vector potential for an out-of-plane current, on a grid fitted to the iron: carry a required flux on an ampere-turn budget without leaking it | **Advanced lab.** Written for readers who already know flux and magnetic circuits. Not a challenge: its mission is a flux in Wb/m, which has no outcome a student can picture. The electromagnet meant to replace it — pull a plate on a power budget — is specified and unbuilt |
 
 Each page also numbers *itself* — "Exercise 1", "Exercise 3", "Exercise 4" — and that number is its
 row in [the contract's list of exercises](docs/exercise-contract.md#7-the-exercises), not the order
 the pages were built in. The two differ because the list has rows nobody has built yet: the bridge
 is Exercise 4 there and the third one built here.
 
-The three experiments deliberately exercise different halves of the protocol. The airfoil
+The experiments use different parts of the protocol. The airfoil
 sends `domain2d` — one polygon cut out of a rectangle, edited by dragging control points.
 The magnetic circuit sends `regions2d`, a filled domain whose *material* varies by region, so
 there is no outline to drag and the controls are physical dimensions instead; see
@@ -76,14 +87,15 @@ back is a `mesh3d`, and the page draws it by asking for a `slice` — a `grid2d`
 has drawn since 1.0, so three dimensions cost the browser nothing
 ([ADR-023](docs/architecture-decisions.md#adr-023--the-heat-sink-gets-a-third-dimension-and-what-it-buys-is-the-spreading-resistance)).
 
-The remaining experiment has its preview solver upstream already; what it needs is the
-didactic work. The homepage lists it as planned rather than pretending otherwise.
+The gap sensor solves a sequence of gaps in an axisymmetric domain and fits a calibration
+curve. The slope and linear range are properties of the curve as a whole
+([ADR-026](docs/architecture-decisions.md#adr-026--the-sensor-gets-its-own-solver-although-upstream-has-the-physics-and-the-reason-is-that-a-calibration-is-a-curve)).
 
-Five of the lab's solvers are its own, in `physics_lab/solvers/`, and in each case the reason
-was physics a metric needed rather than a wish to demonstrate the adapter contract: upstream's
-potential-flow adapters impose no Kutta condition, so their lift is exactly zero
-([ADR-014](docs/architecture-decisions.md#adr-014--the-airfoil-exercise-ships-ideal-flow-with-a-kutta-condition-first));
-upstream's magnetostatics adapter rasterises the iron/air interface onto a uniform grid, so
+The lab ships six solvers in `physics_lab/solvers/`. The airfoil uses a dedicated panel
+method with a Kutta condition and integrated pressure loads
+([ADR-014](docs/architecture-decisions.md#adr-014--the-airfoil-exercise-ships-ideal-flow-with-a-kutta-condition-first)).
+The reasons for the other specialised adapters also depend on the target quantity.
+Upstream's magnetostatics adapter rasterises the iron/air interface onto a uniform grid, so
 a 20.000 mm core comes out 20.339 mm wide at one resolution and 20.084 mm at another
 ([ADR-018](docs/architecture-decisions.md#adr-018--the-magnetics-exercise-gets-its-own-solver-and-its-challenge-is-not-a-gap-force));
 upstream's elasticity adapters solve a *continuum*, which has no members to report a force
@@ -255,6 +267,7 @@ physics_lab/          the app: main.py, settings.py
                         stiffness method — each as method, exercise and adapter
 frontend/             static site — no build step for the lab's own code
   index.html            homepage
+  assets/wing.bin       two fixed-profile velocity fields and lift values for the slider
   assets/thumbnails/    one real solve per experiment, made by scripts/make-thumbnails.py
   experiments/airfoil/  the wind-tunnel exercise (index.html, app.js, content.json,
                         content.it.json)
@@ -597,6 +610,7 @@ ruff check .               # lint
 mypy                       # type check
 ./scripts/check-pins.sh    # every Fenix Spoon reference agrees
 npm run check:i18n         # the two languages agree, and the pages ask for keys that exist
+python scripts/make-wing-preview.py   # regenerate the wind tunnel after building the pinned widgets
 ./scripts/make-thumbnails.py   # regenerate the homepage cards from real solves
 
 npm install && npx playwright install chromium

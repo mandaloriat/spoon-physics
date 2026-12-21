@@ -33,7 +33,7 @@ def test_pages_are_served(client, path):
     assert "text/html" in response.headers["content-type"]
 
 
-#: The three exercises the homepage presents as challenges.
+#: The four exercises the homepage presents as challenges.
 #:
 #: The magnetic circuit is deliberately not among them. It is a working page and it keeps its
 #: URL, but its mission is a flux in Wb/m on an ampere-turn budget — no outcome a student can
@@ -76,7 +76,7 @@ def test_the_homepage_carries_no_formula_in_the_open_part_of_a_card(client):
     The cards used to fold ``η < 1``, ``|C_m,c/4| < 0.08`` and ``4.5 mWb/m`` into a disclosure
     under every one of them. None of that is deleted — the engineering statement of each target
     is on its challenge page, where the vocabulary to read it is a paragraph away — but a
-    visitor deciding between three challenges is not helped by any of it. Editorial review §6.1
+    visitor deciding between four challenges is not helped by any of it. Editorial review §6.1
     and §14.1.
     """
     body = client.get("/").text
@@ -188,7 +188,7 @@ def test_the_homepage_shows_a_real_field_for_every_experiment(client):
         assert response.content.startswith(b"\x89PNG"), f"{source} is not a PNG"
 
     # And a concrete invitation rather than "open the experiment".
-    assert "Open the wing" in body
+    assert "Open wind tunnel" in body
 
 
 def test_the_solenoid_page_renders_the_field_and_draws_its_own_cross_section(client):
@@ -223,6 +223,9 @@ def test_the_solenoid_page_renders_the_field_and_draws_its_own_cross_section(cli
         # Not the package index: `shared/curve.js` takes upstream's axis arithmetic and not
         # its element, so this is the one module of `@fenix-spoon/plot` the site names.
         "/vendor/fenix-spoon/plot/scale.js",
+        "/assets/wing.bin",
+        "/shared/wing-basis.js",
+        "/shared/wing-preview.js",
         "/shared/lab.css",
         "/shared/api.js",
         "/shared/components.js",

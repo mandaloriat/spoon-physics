@@ -54,13 +54,13 @@ test('the homepage reads in English until the switch is used', async ({ page }) 
   // The hero is the claim now (ADR-025). Two strings are asserted, because the point of this
   // test is that the *page* changed language, not that one string did.
   await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('Guess first');
-  await expect(page.locator('.hero .lede')).toContainText('Three physics challenges');
+  await expect(page.locator('.hero .lede')).toContainText('Four physics challenges');
 
   await page.getByRole('link', { name: 'Italiano' }).click();
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'it');
   await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('Prima prevedi');
-  await expect(page.locator('.hero .lede')).toContainText('Tre sfide di fisica');
+  await expect(page.locator('.hero .lede')).toContainText('Quattro sfide di fisica');
   // The caveat is a requirement of the project, so it is a requirement in both languages.
   await expect(page.locator('.site-footer__caveat')).toContainText('progetto professionale');
   // `data-i18n-html` still has a job on this page: the method list carries `<strong>`, and
@@ -71,7 +71,7 @@ test('the homepage reads in English until the switch is used', async ({ page }) 
   await page.getByRole('link', { name: 'English' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('Guess first');
-  await expect(page.locator('.hero .lede')).toContainText('Three physics challenges');
+  await expect(page.locator('.hero .lede')).toContainText('Four physics challenges');
 });
 
 test('the choice follows an ordinary link, with no query string on it', async ({ page }) => {

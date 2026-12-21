@@ -294,17 +294,25 @@ export default {
   home: {
     title: 'Spoon Physics — sfide di fisica interattiva',
     description:
-      'Tre sfide di fisica, risolte su un vero server a elementi finiti mentre guardi. Prima prevedi, poi calcola, e confronta i tentativi con i limiti del modello.',
-    /* Tutto ciò che dice la striscia di lettura della hero è vero della miniatura accanto —
-       il campo, l'incidenza e la velocità con cui scripts/make-thumbnails.py l'ha risolta. */
-    eyebrow: 'Soluzione reale · metodo a pannelli',
+      'Prova la galleria del vento, costruisci un ponte, raffredda un chip o calibra un sensore. Quattro sfide di fisica open source per confrontare progetti e risultati.',
+    eyebrow: 'Laboratorio di fisica open source',
     heroLine1: 'Prima prevedi.',
-    heroLine2: 'Poi calcolalo.',
-    lede: 'Tre sfide di fisica, risolte su un vero server a elementi finiti mentre guardi.',
-    openWing: 'Apri l’ala →',
+    heroLine2: 'Poi calcola.',
+    lede: 'Quattro sfide di fisica. Modifica un progetto, esplora il campo calcolato e confronta i risultati.',
+    openWing: 'Apri la galleria del vento →',
+    explore: 'Tutte le sfide ↓',
     howItWorks: 'Come funziona',
     target: 'Obiettivo 800 N/m',
-    experiments: 'Sfide',
+    tryAngle: 'Muovi il cursore. Quanto riesci ad avvicinarti a 800 N di portanza per metro d’ala?',
+    experiments: 'Scegli una sfida',
+    angle: 'Angolo d’attacco',
+    lift: 'Portanza',
+    field: 'Campo di moto',
+    speed: 'Velocità',
+    pressure: 'Pressione',
+    speedMap: 'Flusso intorno al NACA 2412. Dal blu al giallo la velocità cresce da 20 a 70 m/s.',
+    pressureMap:
+      'Flusso intorno al NACA 2412. Dal blu al rosso il coefficiente di pressione cresce da −1,5 a 1.',
     howHeading: 'Come si gioca',
 
     /* La striscia del ciclo: prevedi, calcola, confronta — e l'unica frase da tenere intera. */
@@ -335,9 +343,9 @@ export default {
       domain: '04 / Metrologia',
       time: '8–12 min',
       question: 'Un condensatore può dirti dov’è uno specchio?',
-      mission: 'Un terzo di nanofarad per millimetro, dritti su venti micron.',
+      mission: 'Misura spostamenti fino a venti micron con una risposta lineare.',
     },
-    /* Il laboratorio avanzato: ora un collegamento nel footer, non uno scaffale. */
+    /* Il laboratorio avanzato rimane distinto dalle quattro sfide. */
     solenoid: {
       name: 'Campo magnetico in una sezione 2D',
     },
@@ -348,7 +356,7 @@ export default {
 
     methodSummary: 'Metodo, codice e dati',
     methodBody:
-      'Le risposte non sono animazioni predefinite: vengono calcolate dalla configurazione corrente. Ogni sfida usa il modello più adatto e rende disponibili controlli numerici, grandezze complete ed esportazione dei dati. Il codice del laboratorio è open source.',
+      'L’anteprima combina due soluzioni del metodo a pannelli per un profilo fisso. Apri la galleria del vento e premi Calcola per verificare l’angolo scelto. Puoi poi modificare il profilo, confrontare i tentativi ed esportare i dati.',
     methodAirfoil: '<strong>Ala</strong> — un metodo a pannelli sulla superficie del profilo.',
     methodTruss: '<strong>Ponte</strong> — un elemento di asta per ogni asta, risolto una volta.',
     methodHeatsink:
@@ -503,6 +511,9 @@ export default {
     noSolver: 'Questo server non ha alcun solutore capace di imporre una condizione di Kutta.',
     noSolverHere:
       'Questo server non ha alcun solutore che imponga una condizione di Kutta, quindi questo esercizio non può essere eseguito qui.',
+    previewReady:
+      'Angolo impostato dall’anteprima. Premi Calcola per verificare portanza e momento.',
+    previewCheck: 'Scarto di portanza rispetto all’anteprima di {delta} N/m.',
     ready: 'Scegli un profilo, fai una previsione e premi Calcola.',
     edited: 'Modificato a mano: il menu dei profili non descrive più questa forma.',
     described:

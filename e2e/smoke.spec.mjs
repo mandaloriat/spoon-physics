@@ -32,8 +32,8 @@ test('the homepage leads with the problems, and shows a real field for each', as
   await expect(page).toHaveTitle(/Spoon Physics/);
   // The hero is the claim now: the invitation on the left, a computed field on the right.
   await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('Guess first');
-  await expect(page.locator('.hero__panel img')).toBeVisible();
-  await expect(page.locator('.hero__readout')).toContainText('Target 800');
+  await expect(page.locator('#wind-tunnel')).toBeVisible();
+  await expect(page.locator('#preview .hero__readout')).toContainText('Target 800');
 
   // The educational disclaimer became the footer's caveat line — one sentence, every page.
   await expect(page.locator('.site-footer__caveat')).toContainText(

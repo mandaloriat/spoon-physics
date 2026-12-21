@@ -1,8 +1,15 @@
 # Instant incidence: one solve, every angle
 
-**Status:** proposal. Not built. Written while building the guided path
-([ADR-021](../architecture-decisions.md#adr-021--an-exercise-page-opens-with-a-lesson-and-the-lesson-can-be-skipped)),
-because the thing it would fix was measured there rather than guessed at.
+**Partially implemented.** The homepage recombines two solutions for the default
+NACA 2412 at 40 m/s. It sends the selected angle to the bench, where **Compute** checks
+the prediction against a new job. Reuse after arbitrary edits on the bench is still a proposal.
+
+Regenerate `frontend/assets/wing.bin` with `python scripts/make-wing-preview.py` after
+building the pinned widgets. The generator samples the same spline as the browser.
+For endpoint angles a and b the weights are sin(b − α) / sin(b − a) and
+sin(α − a) / sin(b − a). Apply them to velocity and lift, then derive speed and pressure.
+`tests/test_wing_preview.py` checks the JavaScript reconstruction against the panel method
+at every slider stop for lift and at 4.6° for the field.
 
 ---
 

@@ -106,6 +106,7 @@ export function viewerCapabilities(viewer) {
  * @param {() => ([number, number, number, number]|null)} [spec.subject] the bounding box the
  *   fit action frames, in domain coordinates — the profile, the magnet, whatever the page is
  *   actually about
+ * @param {() => number[]} [spec.previewBounds] domain for the drawing before the first result
  * @param {boolean} [spec.streamlines] start with streamlines on, for a page whose subject
  *   *is* the flow. Per page rather than global on purpose: a solver that publishes no vector
  *   field cannot draw one, so a global default of `true` would be a claim about every page
@@ -165,7 +166,7 @@ export function createWorkspace(spec) {
     const data = viewer.result?.data;
     if (data?.bounds) return data.bounds;
     if (editor?.bounds) return editor.bounds;
-    return [0, 0, 1, 1];
+    return spec.previewBounds?.() ?? [0, 0, 1, 1];
   }
 
   /**
@@ -668,13 +669,16 @@ export function createWorkspace(spec) {
     gradient.setAttribute('y1', '1');
     gradient.setAttribute('x2', '0');
     gradient.setAttribute('y2', '0');
+    const stops = [];
     for (let i = 0; i <= 20; i += 1) {
       const [r, g, b] = sampleColormap(viewer.colormap, i / 20);
       const stop = document.createElementNS(SVG_NS, 'stop');
       stop.setAttribute('offset', String(i / 20));
       stop.setAttribute('stop-color', `rgb(${r},${g},${b})`);
+      stops.push(stop.getAttribute('stop-color'));
       gradient.append(stop);
     }
+    scale.style.setProperty('--scale-stops', stops.join(','));
     defs.append(gradient);
     svg.append(defs);
 

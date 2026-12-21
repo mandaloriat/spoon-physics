@@ -288,17 +288,25 @@ export default {
   home: {
     title: 'Spoon Physics — interactive physics challenges',
     description:
-      'Three physics challenges, solved on a real finite-element server while you watch. Guess first, then compute it, and compare your attempts against the limits of the model.',
-    /* Everything in the hero readout is true of the thumbnail beside it — the field, the
-       incidence and the speed scripts/make-thumbnails.py solved it at. No fake timers. */
-    eyebrow: 'Real solve · panel method',
+      'Try a wind tunnel, build a bridge, cool a chip or calibrate a sensor. Four open-source physics challenges with computed fields and results you can compare.',
+    eyebrow: 'Open-source physics lab',
     heroLine1: 'Guess first.',
     heroLine2: 'Then compute it.',
-    lede: 'Three physics challenges, solved on a real finite-element server while you watch.',
-    openWing: 'Open the wing →',
+    lede: 'Four physics challenges. Change a design, explore the computed field and compare your results.',
+    openWing: 'Open wind tunnel →',
+    explore: 'All challenges ↓',
     howItWorks: 'How it works',
     target: 'Target 800 N/m',
-    experiments: 'Challenges',
+    tryAngle: 'Move the slider. How close can you get to 800 N of lift per metre of wing?',
+    experiments: 'Choose a challenge',
+    angle: 'Angle of attack',
+    lift: 'Lift',
+    field: 'Flow field',
+    speed: 'Speed',
+    pressure: 'Pressure',
+    speedMap: 'Flow around a NACA 2412. Blue to yellow shows increasing speed, from 20 to 70 m/s.',
+    pressureMap:
+      'Flow around a NACA 2412. Blue to red shows increasing pressure coefficient, from −1.5 to 1.',
     howHeading: 'How to play',
 
     /* The loop strip: predict, compute, compare — and the one sentence worth keeping whole. */
@@ -329,9 +337,9 @@ export default {
       domain: '04 / Metrology',
       time: '8–12 min',
       question: 'Can a capacitor tell you where a mirror is?',
-      mission: 'A third of a nanofarad per millimetre, straight over twenty microns.',
+      mission: 'Measure a gap over twenty microns with a linear response.',
     },
-    /* The advanced lab: a footer link now, not a shelf. The name is also the link's text. */
+    /* The advanced lab stays separate from the four challenges. */
     solenoid: {
       name: 'Magnetic field in a 2D section',
     },
@@ -342,7 +350,7 @@ export default {
 
     methodSummary: 'Method, code and data',
     methodBody:
-      'The answers are not canned animations: they are computed from the configuration in front of you. Each challenge uses the model that suits it, and offers numerical controls, the full set of quantities and a data export. The lab’s code is open source.',
+      'The preview combines two panel solutions for a fixed wing. Open the wind tunnel and press Compute to verify your angle, edit the profile or compare attempts. Each challenge lets you export your data.',
     methodAirfoil: '<strong>Wing</strong> — a panel method on the surface of the section itself.',
     methodTruss: '<strong>Bridge</strong> — one bar element per bar, solved once.',
     methodHeatsink:
@@ -501,6 +509,8 @@ export default {
     noSolver: 'This server has no solver that can impose a Kutta condition.',
     noSolverHere:
       'This server has no solver that imposes a Kutta condition, so this exercise cannot be run here.',
+    previewReady: 'Angle from the preview. Press Compute to check the lift and pitching moment.',
+    previewCheck: 'Lift difference from the preview {delta} N/m.',
     ready: 'Pick a profile, make a prediction, then press Compute.',
     edited: 'Edited by hand, so the profile menu no longer describes this shape.',
     described: '{label} — camber {camber} %, at {position} % of chord, thickness {thickness} %.',
