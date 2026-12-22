@@ -99,6 +99,16 @@ function siteHeader(current = '', { crumb = '', details = '' } = {}) {
     el(
       'nav',
       { class: 'site-nav', 'aria-label': t('nav.label') },
+      current === 'home'
+        ? el('button', {
+            type: 'button',
+            id: 'class-mode',
+            'aria-pressed': 'false',
+            'aria-controls': 'class-tools',
+            hidden: true,
+            text: t('desk.classMode'),
+          })
+        : null,
       details
         ? el('a', { href: details, text: t('nav.details') })
         : el('a', {

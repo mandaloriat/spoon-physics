@@ -52,7 +52,8 @@ import {
   showStats,
   syncFieldOptions,
 } from '/shared/experiment.js';
-import { contentUrl, t } from '/shared/i18n.js';
+import { loadBasis, previewAngle } from '/shared/wing-basis.js';
+import { contentUrl, num, t } from '/shared/i18n.js';
 import { createGuide } from '/shared/guide.js';
 import { createWorkspace, marker, polyline, svgNode } from '/shared/workspace.js';
 import * as runs from '/shared/runs.js';
@@ -564,6 +565,15 @@ function air() {
   return { rho: physical.rho, mu: physical.mu, a: physical.a, state: null };
 }
 
+// An angle is the only input a preview link can set. Compare the preview to a real
+// job only when the submitted design, model and physical conditions still match.
+const initialAngle = previewAngle();
+let preview = null;
+function inputs() {
+  const { rho, mu, a } = air();
+  return { geometry: payload(), params: { ...currentParams(), rho, mu, sound_speed: a } };
+}
+
 async function run() {
   if (running) return;
   const chosen = solver();
@@ -580,14 +590,13 @@ async function run() {
   running = true;
   syncGuidePresets();
   dom.artifacts.replaceChildren();
-  const { rho, mu, a } = air();
+  const request = inputs();
 
   try {
     const result = await runSolve({
       dom,
       solver: chosen.name,
-      geometry: payload(),
-      params: { ...currentParams(), rho, mu, sound_speed: a },
+      ...request,
       onJob: (job) => {
         currentJob = job;
       },
@@ -603,7 +612,16 @@ async function run() {
     showStats(dom.stats, result);
     showArtifacts(dom.artifacts, result.artifacts);
     present();
-    setStatusOn(dom, t('experiment.done'), 'done');
+    let message = t('experiment.done');
+    if (preview && preview.request === JSON.stringify(request)) {
+      const delta = Math.abs(report.metrics.l_prime - preview.lift);
+      message +=
+        ' ' +
+        t('airfoil.previewCheck', {
+          delta: delta < 0.001 ? '< ' + num(0.001) : num(delta, { maximumFractionDigits: 3 }),
+        });
+    }
+    setStatusOn(dom, message, 'done');
   } finally {
     running = false;
     currentJob = null;
@@ -1659,7 +1677,16 @@ try {
   if (chosen) {
     dom.solver.replaceChildren(new Option(chosen.title, chosen.name));
     dom.solverHint.textContent = chosen.description;
-    buildForms();
+    buildForms(initialAngle === null ? {} : { alpha_deg: initialAngle });
+    if (initialAngle !== null) {
+      const request = JSON.stringify(inputs());
+      // The reference is optional. Its download must never delay or prevent a solve.
+      loadBasis()
+        .then((atAngle) => {
+          preview = { request, lift: atAngle(initialAngle).lift };
+        })
+        .catch(() => {});
+    }
     renderDerived();
     workspace.draw();
   }
@@ -1676,7 +1703,7 @@ try {
     setStatusOn(dom, t('experiment.maintenanceStatus'));
   } else {
     dom.run.disabled = false;
-    setStatusOn(dom, t('airfoil.ready'));
+    setStatusOn(dom, initialAngle === null ? t('airfoil.ready') : t('airfoil.previewReady'));
   }
   // After the Run button has been decided, not before: `syncGuidePresets` reads it, and
   // `mountGuide` runs while it is still disabled — which is the state the page ships in

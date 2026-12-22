@@ -31,9 +31,9 @@ test('the homepage leads with the problems, and shows a real field for each', as
   await page.goto('/');
   await expect(page).toHaveTitle(/Spoon Physics/);
   // The hero is the claim now: the invitation on the left, a computed field on the right.
-  await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('Guess first');
-  await expect(page.locator('.hero__panel img')).toBeVisible();
-  await expect(page.locator('.hero__readout')).toContainText('Target 800');
+  await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('At zero degrees');
+  await expect(page.locator('#wind-tunnel')).toBeVisible();
+  await expect(page.locator('#preview .hero__readout')).toContainText('Lift per metre of wing');
 
   // The educational disclaimer became the footer's caveat line — one sentence, every page.
   await expect(page.locator('.site-footer__caveat')).toContainText(
@@ -77,10 +77,9 @@ test('the homepage leads with the problems, and shows a real field for each', as
     expect(shot.loaded).toBe(true);
   }
 
-  // The loop strip is what "how to play" compressed into, and the method fold is still under
-  // the invitation: which of two routes computed a field is a question for the exercise page.
-  await expect(page.locator('.loop')).toContainText('Predict');
-  await expect(page.locator('.loop__note')).toContainText('computed well');
+  // The four short experiments lead to the full benches.
+  await expect(page.locator('#topics button')).toHaveCount(4);
+  await expect(page.locator('#class-mode')).toBeVisible();
   await expect(page.locator('#method')).toContainText('Method, code and data');
   const order = await page.evaluate(() => {
     const cells = document.querySelector('.challenges').getBoundingClientRect().top;

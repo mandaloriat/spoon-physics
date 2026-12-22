@@ -1,22 +1,6 @@
-/* Spoon Physics — the whole visual identity, in one file.
- *
- * The site is an **instrument**, not a document (ADR-025): dark ground, one accent, the
- * computed field as the primary visual, and drastically less prose on the first screen of
- * every page. The paper palette, the Fraunces serif and every rounded corner went with the
- * redesign; what stayed is the discipline — tabular numerals for anything measured, no
- * illustration where a diagram would do, and no decoration that outshines the data.
- *
- * **One accent.** `--accent` (cyan) is the instrument: controls, links, anything that acts
- * on the solve or reports it in range. `--warn` (amber) is a missed target. The violet
- * `--spark` survives only inside the guided lesson (`guide.js` output), which keeps ADR-021's
- * rule — the voice that explains is marked by colour, the bench is not — at the one place
- * the lesson still renders.
- *
- * **Dark is the only mode.** The redesign's open question — ship dark-only, or derive a
- * light counterpart — is decided for dark-only: the field plate, the overlay palette and
- * the grid texture are all authored against this ground, and a light derivation would be a
- * second design pretending to be a theme. `color-scheme: dark` tells the browser so its
- * form controls agree.
+/* Shared type, controls and simulation benches. The four quick experiments and
+ * the printable worksheet use the light reading surface in journal.css.
+ * Keep the viewer's dark ground and overlay contrast on the full benches.
  */
 
 :root {
@@ -34,11 +18,11 @@
 
   --ink: #e7ebf0;
   --ink-soft: #9aa5b1;
-  --ink-faint: #6c7783;
+  --ink-faint: #909ba7;
   --ink-caption: #8a95a1; /* the footer caveat — the contrast floor */
 
   /* The one accent: cyan, the instrument. Text set on it uses --accent-contrast. */
-  --accent: oklch(0.82 0.13 195);
+  --accent: #87d8cf;
   --accent-contrast: #07090b;
   --accent-soft: #10141a;
   --accent-ink: var(--accent);
@@ -204,11 +188,11 @@ code {
 }
 
 .brand__name {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  font-weight: 600;
+  font:
+    bold 24px/1 Georgia,
+    'Times New Roman',
+    serif;
+  letter-spacing: -0.05em;
 }
 
 /* The breadcrumb chip on a bench page: `/ 01 THE WING`. */
@@ -351,268 +335,6 @@ html[data-lang-pending] body {
 
 .disclaimer strong {
   color: var(--ink);
-}
-
-/* ============================================================== the homepage
- *
- * Order: header → hero → three challenges → loop strip → method fold → footer. Everything
- * else the page used to carry — tagline, card prose, three paragraphs of "how to play", the
- * boxed disclaimer, the advanced shelf — is cut or folded (ADR-025's table says where each
- * went).
- */
-
-.hero {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 660px;
-  gap: 48px;
-  align-items: center;
-  min-height: 600px;
-  padding: 56px 32px;
-  overflow: hidden;
-  background: var(--surface);
-}
-
-/* A faint engineering grid behind the hero and behind the instrument: two hairline layers,
-   drawn in their own positioned layer so the content never inherits the opacity. */
-.hero__grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 48px 48px;
-  opacity: 0.6;
-  pointer-events: none;
-}
-
-.hero__copy {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 28px;
-  max-width: 820px;
-}
-
-.hero__eyebrow {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.hero h1 {
-  margin: 0;
-  font-size: clamp(44px, 3rem + 2.2vw, 76px);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  font-weight: 700;
-  text-wrap: pretty;
-}
-
-.hero .lede {
-  margin: 0;
-  font-size: 19px;
-  color: var(--ink-soft);
-  max-width: 44ch;
-}
-
-.hero__actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-/* The primary action: accent plate, near-black text, square corners. */
-.action {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 22px;
-  background: var(--accent);
-  color: var(--accent-contrast);
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-}
-
-.action:hover {
-  color: var(--accent-contrast);
-  background: #ffffff;
-}
-
-.action--quiet {
-  padding: 0 0 2px;
-  background: transparent;
-  color: var(--ink-soft);
-  font-weight: 400;
-  font-size: 14px;
-  border-bottom: 1px solid var(--line-strong);
-}
-
-.action--quiet:hover {
-  background: transparent;
-  color: #ffffff;
-}
-
-/* The instrument panel: a real solve in a bounded plate, with a mono readout strip under it.
-   The image is a field `scripts/make-thumbnails.py` computed, never an illustration. */
-.hero__panel {
-  position: relative;
-  border: 1px solid var(--line-strong);
-  background: var(--plate);
-}
-
-.hero__shot {
-  height: 300px;
-  overflow: hidden;
-}
-
-.hero__shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.hero__readout {
-  display: flex;
-  gap: 24px;
-  padding: 10px 14px;
-  border-top: 1px solid var(--line-strong);
-  background: var(--surface-sunken);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--ink-faint);
-}
-
-.hero__readout strong {
-  font-weight: 400;
-  color: var(--ink);
-}
-
-.hero__readout .is-target {
-  margin-left: auto;
-  color: var(--accent);
-}
-
-/* --------------------------------------------------------------- the challenges */
-
-/* Three full-cell links, no cards: meta row, the question, one mission line, the field. */
-.challenges {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-bottom: 1px solid var(--line);
-  border-top: 1px solid var(--line);
-}
-
-.challenge {
-  display: block;
-  padding: 28px 32px 32px;
-  color: var(--ink);
-  text-decoration: none;
-  border-right: 1px solid var(--line);
-}
-
-.challenges li:last-child .challenge {
-  border-right: 0;
-}
-
-.challenge:hover {
-  background: #10141a;
-  color: var(--ink);
-}
-
-.challenge__meta {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
-.challenge h2 {
-  margin: 18px 0 0;
-  font-size: 30px;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  font-weight: 700;
-}
-
-.challenge__mission {
-  margin: 14px 0 0;
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-
-.challenge__shot {
-  display: block;
-  margin-top: 22px;
-  height: 118px;
-  overflow: hidden;
-  background: var(--plate);
-}
-
-.challenge__shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* ----------------------------------------------------------------- the loop strip */
-
-/* Predict, compute, compare — three words, which is what the three paragraphs of "how to
-   play" compressed into. The sentence on the right is the one thing worth keeping whole. */
-.loop {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 12px 56px;
-  padding: 26px 32px;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
-.loop__index {
-  color: var(--accent);
-}
-
-.loop__note {
-  margin-left: auto;
-  text-transform: none;
-  letter-spacing: 0;
-  font-family: var(--font-text);
-  font-size: 13px;
-  color: var(--ink-faint);
-}
-
-/* ------------------------------------------------------------------ the method fold */
-
-/* What "How it works" opens: the method and the attribution, folded to two lines. This is
-   where the old `Method, code and data` / `How it is made` sections went. */
-.method {
-  padding: 18px 32px 26px;
-}
-
-.method .lesson__block {
-  max-width: 820px;
 }
 
 /* ================================================================= the bench
@@ -764,7 +486,9 @@ html[data-lang-pending] body {
 /* Under about 640px the labels would wrap the toolbar into four rows. The icons stay, the
    accessible name stays, the words go. */
 @media (max-width: 640px) {
-  .toolgroup:not(.toolgroup--layers):not(.toolgroup--density) .tool__label {
+  :where(.bench:not(.bench--instrument))
+    .toolgroup:not(.toolgroup--layers):not(.toolgroup--density)
+    .tool__label {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -3008,9 +2732,11 @@ button.link:hover {
 
 .strip__title {
   margin: 0;
-  font-size: 22px;
-  letter-spacing: -0.02em;
-  font-weight: 700;
+  font:
+    normal 26px/1.1 Georgia,
+    'Times New Roman',
+    serif;
+  letter-spacing: -0.025em;
 }
 
 .strip__constraint {
@@ -3699,17 +3425,26 @@ button.link:hover {
   color: var(--accent);
 }
 
-/* The 640px rule above hides tool labels to save toolbar rows; on the instrument bench the
-   labels ARE the buttons (the icons are off), so they stay. */
-@media (max-width: 640px) {
-  .bench--instrument .toolgroup .tool__label {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip: auto;
-    white-space: nowrap;
-  }
+/* A meridian needs its own caption line. Letting it shrink beside the plot
+   made the sensor note wrap into a narrow column over the drawing. */
+.bench--instrument .workspace:has(.workspace__note) {
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 154px 92px;
+}
+.workspace__note {
+  position: relative;
+  max-width: 700px;
+  font-size: 14px;
+  color: #b5c1cd;
+  margin: 0;
+}
+.bench--instrument .workspace__stage {
+  width: 100%;
+}
+.workspace__overlay .overlay__marker.overlay__chord {
+  fill: var(--overlay-chord);
+  stroke: var(--overlay-chord);
 }
 
 /* ------------------------------------------------------------------------ responsive */
@@ -3720,38 +3455,150 @@ button.link:hover {
     min-height: 0;
   }
 
-  .bench--instrument .workspace {
+  .bench--instrument .workspace,
+  .bench--instrument .workspace:has(.workspace__note) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     border-right: 0;
     border-bottom: 1px solid var(--line);
-    padding: 64px 16px;
+    padding: 14px 16px;
   }
-
+  /* Reserve the entire plot for the field, including when a result adds a
+     field picker and colour scale. The controls stay reachable without panning. */
+  .bench--instrument .workspace__hud,
+  .bench--instrument .workspace__layerbar,
+  .bench--instrument .workspace__readout,
+  .bench--instrument .workspace__scale {
+    position: relative;
+    inset: auto;
+    max-width: 100%;
+  }
+  .bench--instrument .workspace__hud {
+    order: -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .bench--instrument .workspace__frame {
+    max-width: 100%;
+  }
+  .bench--instrument .workspace__toolbar,
+  .bench--instrument .workspace__fieldpick {
+    max-width: 100%;
+  }
+  .bench--instrument .workspace__toolbar {
+    gap: 5px;
+  }
+  .bench--instrument .workspace__layerbar {
+    justify-content: center;
+  }
+  .bench--instrument .workspace__scale {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 700px);
+    padding: 8px 30px;
+    gap: 6px;
+  }
+  .bench--instrument .workspace__scale[hidden] {
+    display: none;
+  }
+  .bench--instrument .scale__bar {
+    display: none;
+  }
+  .bench--instrument .scale__ticks {
+    background: linear-gradient(to right, var(--scale-stops)) top / 100% 8px no-repeat;
+    width: 100%;
+    height: 29px;
+    color: var(--ink);
+  }
+  .bench--instrument .scale__ticks li {
+    left: calc(100% - var(--at));
+    top: 11px;
+    transform: translateX(-50%);
+  }
+  .bench--instrument .scale__caption {
+    margin: 0;
+  }
+  .bench--instrument .scale__caption:empty {
+    display: none;
+  }
   .bench--instrument .actionbar {
     position: sticky;
     bottom: 0;
     z-index: 10;
   }
+}
 
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-    padding: 40px 24px;
+@media (max-width: 720px) {
+  .site-header {
+    gap: 8px;
+    padding-inline: 12px;
   }
-
-  .hero__panel {
-    order: -1;
+  .brand {
+    gap: 6px;
+    white-space: nowrap;
   }
-
-  .challenges {
-    grid-template-columns: 1fr;
+  .brand__name {
+    letter-spacing: -0.05em;
+    font-size: 19px;
   }
-
-  .challenge {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+  .site-nav a {
+    font-size: 12px;
+    line-height: 1.2;
   }
-
-  .challenges li:last-child .challenge {
-    border-bottom: 0;
+  .strip {
+    padding: 12px 16px;
+    gap: 6px 12px;
+  }
+  .strip__title {
+    font-size: 20px;
+  }
+  .strip__constraint {
+    font-size: 11px;
+  }
+  .bench--instrument .tool,
+  .bench--instrument .workspace__layerbar .tool {
+    font-size: 11px;
+    letter-spacing: 0;
+    padding: 7px 8px;
+    min-height: 34px;
+  }
+  .bench--instrument .workspace__toolbar {
+    justify-content: center;
+  }
+  .bench--instrument .workspace__hud {
+    justify-content: center;
+  }
+  .bench--instrument .toolgroup {
+    justify-content: center;
+  }
+  .bench--instrument .actionbar {
+    gap: 6px;
+    padding: 10px 14px;
+    max-height: 32dvh;
+    overflow: auto;
+    border-top: 1px solid var(--line-strong);
+  }
+  .bench--instrument .actionbar__status {
+    flex-wrap: nowrap;
+    font-size: 12px;
+  }
+  .bench--instrument .actionbar__verdict:not(:has(> :not([hidden]))),
+  .bench--instrument .actionbar__attempts:not(:has(.chip:not([hidden]))) {
+    display: none;
+  }
+  .bench--instrument .actionbar button.primary,
+  .bench--instrument .actionbar button:not(.primary):not(.chip) {
+    padding: 10px 14px;
+  }
+  .bench--instrument .actionbar__attempts {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    margin-left: 0;
+  }
+  .bench--instrument .actionbar .chip {
+    white-space: nowrap;
   }
 }

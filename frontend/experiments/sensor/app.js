@@ -64,6 +64,7 @@ import {
 } from '/shared/experiment.js';
 import { contentUrl, num, t } from '/shared/i18n.js';
 import * as runs from '/shared/runs.js';
+import { trialValue } from '/shared/trials.js';
 import { createWorkspace, marker, polyline, svgNode } from '/shared/workspace.js';
 
 const EXERCISE = 'sensor';
@@ -172,7 +173,7 @@ const SHAPE_DEFAULTS = {
   tilt: 0.1,
 };
 
-const shape = { ...SHAPE_DEFAULTS };
+const shape = { ...SHAPE_DEFAULTS, gap: trialValue('sensor') ?? SHAPE_DEFAULTS.gap };
 
 /** Micrometres on the page for the gap and the stroke, millimetres for everything with a radius. */
 const um = (value) => value / 1e6;
@@ -874,7 +875,7 @@ function drawOverlay({ svg, project, layerOn, bounds }) {
     svg.append(group);
   }
 
-  if (layerOn('electrode')) {
+  if (layerOn('electrode') && !shapeProblem()) {
     const outline = buildGeometry().regions[0].shape.points;
     const ring = [...outline, outline[0]].map(project);
     svg.append(
@@ -1036,6 +1037,14 @@ workspace = createWorkspace({
   editor: null,
   fitLabel: t('sensor.fitSection'),
   exportName: 'sensor-field',
+  // Before calibration there is no result and no geometry widget. Frame the
+  // electrode in metres, otherwise a millimetre-scale part gets a one-metre plot.
+  previewBounds: () => {
+    const centre = mm((shape.innerRadius + shape.outerRadius) / 2);
+    const height = mm(shape.thickness) + um(shape.gap);
+    const half = Math.max(mm(Math.abs(shape.outerRadius - shape.innerRadius)), height);
+    return [centre - 1.4 * half, 0, centre + 1.4 * half, 1.3 * half];
+  },
   // The electrode and its gap, which is a small part of a window sized for the far field.
   // Framing the whole domain would frame mostly air — and the fringe field, which is the
   // answer, lives within an annulus width of the metal.

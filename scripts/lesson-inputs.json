@@ -1,0 +1,465 @@
+{
+  "truss": {
+    "solver": "lab.truss2d",
+    "geometry": {
+      "type": "regions2d",
+      "bounds": [
+        -4,
+        -6,
+        28,
+        8
+      ],
+      "background": {},
+      "regions": [
+        {
+          "name": "left_bank",
+          "shape": {
+            "type": "polygon2d",
+            "points": [
+              [
+                -3.9,
+                -5.9
+              ],
+              [
+                0,
+                -5.9
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                -3.9,
+                0
+              ]
+            ]
+          },
+          "material": {}
+        },
+        {
+          "name": "right_bank",
+          "shape": {
+            "type": "polygon2d",
+            "points": [
+              [
+                24,
+                -5.9
+              ],
+              [
+                27.9,
+                -5.9
+              ],
+              [
+                27.9,
+                0
+              ],
+              [
+                24,
+                0
+              ]
+            ]
+          },
+          "material": {}
+        },
+        {
+          "name": "channel",
+          "shape": {
+            "type": "polygon2d",
+            "points": [
+              [
+                4,
+                -4.5
+              ],
+              [
+                20,
+                -4.5
+              ],
+              [
+                20,
+                -0.6
+              ],
+              [
+                4,
+                -0.6
+              ]
+            ]
+          },
+          "material": {
+            "keep_clear": 1
+          }
+        }
+      ],
+      "boundaries": [
+        {
+          "name": "deck",
+          "select": {
+            "type": "near",
+            "axis": "y",
+            "value": 0,
+            "tol": 0.05
+          }
+        },
+        {
+          "name": "support_0",
+          "select": {
+            "type": "box",
+            "bounds": [
+              -0.2,
+              -0.2,
+              0.2,
+              0.2
+            ]
+          }
+        },
+        {
+          "name": "support_8",
+          "select": {
+            "type": "box",
+            "bounds": [
+              23.8,
+              -0.2,
+              24.2,
+              0.2
+            ]
+          }
+        }
+      ]
+    },
+    "params": {
+      "area": 0.0022,
+      "self_weight": true,
+      "safety_factor": 1.5,
+      "yield_strength": 250000000,
+      "youngs_modulus": 210000000000,
+      "density": 7850,
+      "bar_width": 0,
+      "nodes": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          21,
+          0
+        ],
+        [
+          24,
+          0
+        ],
+        [
+          1.5,
+          3
+        ],
+        [
+          4.5,
+          3
+        ],
+        [
+          7.5,
+          3
+        ],
+        [
+          10.5,
+          3
+        ],
+        [
+          13.5,
+          3
+        ],
+        [
+          16.5,
+          3
+        ],
+        [
+          19.5,
+          3
+        ],
+        [
+          22.5,
+          3
+        ]
+      ],
+      "members": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          14,
+          6
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          15,
+          7
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          16,
+          8
+        ]
+      ]
+    },
+    "conditions": {
+      "support_0": {
+        "fixed_x": 1,
+        "fixed_y": 1
+      },
+      "support_8": {
+        "fixed_y": 1
+      },
+      "deck": {
+        "load_y": -4000
+      }
+    }
+  },
+  "heatsink": {
+    "solver": "lab.heatsink2d",
+    "geometry": {
+      "type": "regions2d",
+      "bounds": [
+        0,
+        0,
+        0.06,
+        0.09
+      ],
+      "background": {},
+      "regions": [
+        {
+          "name": "envelope",
+          "shape": {
+            "type": "polygon2d",
+            "points": [
+              [
+                1e-06,
+                1e-06
+              ],
+              [
+                0.059999,
+                1e-06
+              ],
+              [
+                0.059999,
+                0.089999
+              ],
+              [
+                1e-06,
+                0.089999
+              ]
+            ]
+          },
+          "material": {}
+        }
+      ]
+    },
+    "params": {
+      "base_thickness": 0.005,
+      "fin_count": 10,
+      "fin_thickness": 0.0015,
+      "fin_height": 0.025,
+      "finish": "black_anodised",
+      "power": 30,
+      "t_ambient": 25,
+      "footprint_width": 0.03,
+      "cooling": "natural",
+      "face_velocity": 0,
+      "base_mounted_flush": true,
+      "depth": 0.06,
+      "cell_size": 0.0008,
+      "radiation": true,
+      "h_override": null
+    }
+  },
+  "sensor": {
+    "solver": "lab.capacitor_axi2d",
+    "geometry": {
+      "type": "axisymmetric2d",
+      "bounds": [
+        0,
+        0,
+        0.028500000000000004,
+        0.018090000000000005
+      ],
+      "background": {
+        "eps_r": 1
+      },
+      "regions": [
+        {
+          "name": "electrode",
+          "shape": {
+            "type": "polygon2d",
+            "points": [
+              [
+                0.011,
+                9e-05
+              ],
+              [
+                0.0145,
+                9e-05
+              ],
+              [
+                0.0145,
+                0.00259
+              ],
+              [
+                0.013000000000000001,
+                0.00409
+              ],
+              [
+                0.012499999999999999,
+                0.00409
+              ],
+              [
+                0.011,
+                0.00259
+              ]
+            ]
+          },
+          "material": {
+            "voltage": 1
+          }
+        }
+      ]
+    },
+    "params": {
+      "voltage": 1,
+      "stroke": 5e-05,
+      "tilt": 0.1,
+      "samples": 9,
+      "cell_size": 3e-05,
+      "truncation": 2.5,
+      "linear_tolerance": 0.01,
+      "convergence_check": false
+    }
+  }
+}

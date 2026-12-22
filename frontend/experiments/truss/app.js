@@ -62,8 +62,9 @@ import {
   syncFieldOptions,
 } from '/shared/experiment.js';
 import { createGuide } from '/shared/guide.js';
-import { contentUrl, t } from '/shared/i18n.js';
+import { contentUrl, num, t } from '/shared/i18n.js';
 import * as runs from '/shared/runs.js';
+import { trialValue } from '/shared/trials.js';
 import { createWorkspace, polyline, svgNode } from '/shared/workspace.js';
 
 const EXERCISE = 'truss';
@@ -253,8 +254,19 @@ function round(value) {
   return Math.round(value / SNAP) * SNAP;
 }
 
+// Preserve a non-standard classroom height as a reusable preset. The normal
+// reset still returns to the original 3 m Warren truss.
+const lessonHeight = trialValue('truss');
+const startPreset = lessonHeight !== null && lessonHeight !== 3 ? 'lesson' : DEFAULT_PRESET;
+if (startPreset === 'lesson') {
+  PRESETS.lesson = {
+    label: `Warren · h = ${num(lessonHeight)} m`,
+    build: () => warren(8, lessonHeight),
+  };
+}
+
 /** The live lattice. Mutated in place by the builder; every payload is derived from it. */
-let lattice = PRESETS[DEFAULT_PRESET].build();
+let lattice = PRESETS[startPreset].build();
 
 /**
  * What the bridge is asked to carry. Page-owned rather than solver parameters, because each
@@ -1637,7 +1649,7 @@ mountChrome('experiments');
 
 dom.preset.replaceChildren(
   ...Object.entries(PRESETS).map(
-    ([key, preset]) => new Option(preset.label, key, false, key === DEFAULT_PRESET),
+    ([key, preset]) => new Option(preset.label, key, false, key === startPreset),
   ),
 );
 buildShapeControls(dom.loadControls, LOAD_CONTROLS, loading, onLoadChange);

@@ -53,14 +53,14 @@ test('the homepage reads in English until the switch is used', async ({ page }) 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   // The hero is the claim now (ADR-025). Two strings are asserted, because the point of this
   // test is that the *page* changed language, not that one string did.
-  await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('Guess first');
-  await expect(page.locator('.hero .lede')).toContainText('Three physics challenges');
+  await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('At zero degrees');
+  await expect(page.locator('.hero .lede')).toContainText('Move the slider');
 
   await page.getByRole('link', { name: 'Italiano' }).click();
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'it');
-  await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('Prima prevedi');
-  await expect(page.locator('.hero .lede')).toContainText('Tre sfide di fisica');
+  await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('A zero gradi');
+  await expect(page.locator('.hero .lede')).toContainText('Porta l’angolo');
   // The caveat is a requirement of the project, so it is a requirement in both languages.
   await expect(page.locator('.site-footer__caveat')).toContainText('progetto professionale');
   // `data-i18n-html` still has a job on this page: the method list carries `<strong>`, and
@@ -70,8 +70,8 @@ test('the homepage reads in English until the switch is used', async ({ page }) 
 
   await page.getByRole('link', { name: 'English' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('Guess first');
-  await expect(page.locator('.hero .lede')).toContainText('Three physics challenges');
+  await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('At zero degrees');
+  await expect(page.locator('.hero .lede')).toContainText('Move the slider');
 });
 
 test('the choice follows an ordinary link, with no query string on it', async ({ page }) => {
@@ -124,7 +124,7 @@ test('a browser that prefers Italian is not made to ask', async ({ browser }) =>
 
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'it');
-  await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('Prima prevedi');
+  await expect(page.getByRole('heading', { level: 1 }).first()).toContainText('A zero gradi');
 
   // Detected, never stored — so an explicit English choice still wins, and still sticks.
   await page.getByRole('link', { name: 'English' }).click();

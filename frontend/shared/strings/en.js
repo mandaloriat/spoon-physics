@@ -285,28 +285,112 @@ export default {
 
   /* ------------------------------------------------------------------------- the home page */
 
+  desk: {
+    classMode: 'Class mode',
+    predictFirst: 'Make a prediction before revealing each result.',
+    topics: 'Experiments',
+    classHint: 'Ask for predictions. Each new trial hides the result again.',
+    print: 'Print worksheet',
+    share: 'Copy class link',
+    copied: 'Link copied',
+    reveal: 'Reveal result',
+    note: 'Record measurement',
+    noted: 'Measurement recorded',
+    book: 'Lab notebook',
+    download: 'Download CSV',
+    remove: 'Remove',
+    next: 'Change the input and record another measurement to see the plot.',
+    local: 'Readings stay in this browser tab. Download the CSV to keep them.',
+    guide: 'Teacher notes',
+    plan: '15 minutes in pairs. Allow 2 minutes for individual predictions, 8 for trials and 5 for discussion. Swap the roles of operator and recorder halfway through.',
+    sheet: 'Lab worksheet',
+    group: 'Group ____________________________    Date __________________',
+    before: '1. Write your prediction and explain why',
+    during: '2. Measure',
+    measure: 'Change only the first column. Add a trial of your own.',
+    after: '3. Interpret',
+    exit: 'Would you revise your prediction? Cite two measurements.',
+    observation: 'Observations',
+    unavailable: 'The preview could not load. The full experiments are linked below.',
+    airfoil: {
+      name: 'Wing',
+      question: 'At zero degrees, is lift zero?',
+      instruction: 'Move the slider to 0°. Then find the angle at which lift changes sign.',
+      caption: 'NACA 2412 · air at 40 m/s · 1 m chord',
+      input: 'Angle of attack',
+      output: 'Lift per metre of wing',
+      open: 'Open wind tunnel',
+      guess: 'Sketch the profile and mark the direction of the force you expect at 0°.',
+      discuss:
+        'Which angles bracket zero lift? Check the pressure map. What changes above and below the wing?',
+      key: 'At 0° the lift is about 253 N/m. The sign changes between −2.2° and −2.1° because the profile is cambered. This ideal model omits stall.',
+    },
+    truss: {
+      name: 'Bridge',
+      question: 'Does a taller bridge deflect less?',
+      instruction:
+        'Double the truss height. How far does the lowest point drop from its original position?',
+      caption: '24 m · 4 kN/m plus self-weight · displacement ×15',
+      input: 'Truss height',
+      output: 'Peak elastic deflection',
+      open: 'Edit the bridge',
+      guess:
+        'If the truss grows from 2 to 4 m, will the deflection halve? Estimate it in millimetres.',
+      discuss:
+        'Compare going from 2 to 3 m with going from 4 to 5 m. Does an extra metre always have the same effect?',
+      key: 'From 2 to 4 m the elastic deflection drops from 23.51 to 8.18 mm. At least one bar exceeds the design limit in every case. Compare stiffness in the linear model, then examine buckling in the full experiment.',
+      warning: 'Linear model. At least one bar exceeds its design limit.',
+      map: 'Truss with blue tension members and orange compression members. Dashes mark the original shape.',
+      tension: 'Tension',
+      compression: 'Compression',
+    },
+    heatsink: {
+      name: 'Heat sink',
+      question: 'Do more fins always cool better?',
+      instruction:
+        'Find the lowest temperature. The base stays 60 mm wide. Watch how much room is left for air.',
+      caption: '30 W · still air at 25 °C · local scale',
+      input: 'Fin count',
+      output: 'Peak temperature',
+      open: 'Design the heat sink',
+      guess:
+        'Which sink will run coolest with 6, 10 or 16 fins? Sketch how you expect air to circulate.',
+      discuss:
+        'Locate the minimum using neighbouring trials. What do you lose as you add area? How might a fan change this?',
+      key: 'The minimum here occurs at 10 fins, about 104.3 °C. At 16 fins it reaches 153.6 °C. Narrower channels restrict natural convection. This optimum depends on the setup.',
+      map: 'Temperature across the aluminium section. The colour scale adjusts for each trial.',
+    },
+    sensor: {
+      name: 'Sensor',
+      question: 'Does doubling the gap halve the capacitance?',
+      instruction:
+        'Move the mirror away from the electrode. Compare the capacitance at 90 and 180 micrometres.',
+      caption: 'Ring electrode at 1 V · schematic section',
+      input: 'Mirror gap',
+      output: 'Capacitance',
+      open: 'Calibrate the sensor',
+      guess: 'What would happen for two ideal parallel plates? Write the ratio you expect.',
+      discuss:
+        'Multiply capacitance by gap for each trial. Is the product constant? What happens at the electrode edges?',
+      key: 'At 90 µm the result is 32.54 pF and at 180 µm it is 18.19 pF. Capacitance stays above half. The fringing field contributes to the charge.',
+      map: 'Schematic cross-section of a ring electrode above a conducting mirror. The arrow shows the gap.',
+      mirror: 'Mirror',
+      electrode: 'Electrode',
+    },
+  },
+
   home: {
     title: 'Spoon Physics — interactive physics challenges',
     description:
-      'Three physics challenges, solved on a real finite-element server while you watch. Guess first, then compute it, and compare your attempts against the limits of the model.',
-    /* Everything in the hero readout is true of the thumbnail beside it — the field, the
-       incidence and the speed scripts/make-thumbnails.py solved it at. No fake timers. */
-    eyebrow: 'Real solve · panel method',
-    heroLine1: 'Guess first.',
-    heroLine2: 'Then compute it.',
-    lede: 'Three physics challenges, solved on a real finite-element server while you watch.',
-    openWing: 'Open the wing →',
+      'Try a wind tunnel, build a bridge, cool a chip or calibrate a sensor. Four open-source physics challenges with computed fields and results you can compare.',
     howItWorks: 'How it works',
-    target: 'Target 800 N/m',
-    experiments: 'Challenges',
-    howHeading: 'How to play',
-
-    /* The loop strip: predict, compute, compare — and the one sentence worth keeping whole. */
-    loop1: 'Predict',
-    loop2: 'Compute',
-    loop3: 'Compare',
-    loopNote: 'A number can be computed well and still describe reality badly.',
-
+    experiments: 'Full experiments',
+    field: 'Flow field',
+    speed: 'Speed',
+    pressure: 'Pressure',
+    speedMap: 'Flow around a NACA 2412. Blue to yellow shows increasing speed, from 20 to 70 m/s.',
+    pressureMap:
+      'Flow around a NACA 2412. Blue to red shows increasing pressure coefficient, from −1.5 to 1.',
     airfoil: {
       domain: '01 / Aerodynamics',
       time: '5–8 min',
@@ -329,9 +413,9 @@ export default {
       domain: '04 / Metrology',
       time: '8–12 min',
       question: 'Can a capacitor tell you where a mirror is?',
-      mission: 'A third of a nanofarad per millimetre, straight over twenty microns.',
+      mission: 'Measure a gap over twenty microns with a linear response.',
     },
-    /* The advanced lab: a footer link now, not a shelf. The name is also the link's text. */
+    /* The advanced lab stays separate from the four challenges. */
     solenoid: {
       name: 'Magnetic field in a 2D section',
     },
@@ -342,7 +426,7 @@ export default {
 
     methodSummary: 'Method, code and data',
     methodBody:
-      'The answers are not canned animations: they are computed from the configuration in front of you. Each challenge uses the model that suits it, and offers numerical controls, the full set of quantities and a data export. The lab’s code is open source.',
+      'The wing combines two panel solutions. The bridge, heat sink and sensor use a separate calculation for each slider position. The full experiments let you change other variables and check the results.',
     methodAirfoil: '<strong>Wing</strong> — a panel method on the surface of the section itself.',
     methodTruss: '<strong>Bridge</strong> — one bar element per bar, solved once.',
     methodHeatsink:
@@ -501,6 +585,8 @@ export default {
     noSolver: 'This server has no solver that can impose a Kutta condition.',
     noSolverHere:
       'This server has no solver that imposes a Kutta condition, so this exercise cannot be run here.',
+    previewReady: 'Angle from the preview. Press Compute to check the lift and pitching moment.',
+    previewCheck: 'Lift difference from the preview {delta} N/m.',
     ready: 'Pick a profile, make a prediction, then press Compute.',
     edited: 'Edited by hand, so the profile menu no longer describes this shape.',
     described: '{label} — camber {camber} %, at {position} % of chord, thickness {thickness} %.',

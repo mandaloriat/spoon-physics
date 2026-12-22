@@ -291,28 +291,112 @@ export default {
 
   /* -------------------------------------------------------------------------- la home page */
 
+  desk: {
+    classMode: 'In classe',
+    predictFirst: 'Fai una previsione prima di scoprire ogni risultato.',
+    topics: 'Esperimenti',
+    classHint: 'Raccogli le ipotesi. A ogni nuova prova il risultato torna coperto.',
+    print: 'Stampa scheda',
+    share: 'Copia link per la classe',
+    copied: 'Link copiato',
+    reveal: 'Mostra risultato',
+    note: 'Annota la misura',
+    noted: 'Misura annotata',
+    book: 'Quaderno delle misure',
+    download: 'Scarica CSV',
+    remove: 'Rimuovi',
+    next: 'Cambia il valore e annota un’altra misura per vedere il grafico.',
+    local: 'Misure di questa scheda del browser. Scarica il CSV per conservarle.',
+    guide: 'Appunti per chi insegna',
+    plan: '15 minuti a coppie. Datevi 2 minuti per scrivere una previsione individuale, 8 per le prove e 5 per discutere i risultati. Scambiatevi i ruoli di chi regola e chi annota a metà delle prove.',
+    sheet: 'Scheda di laboratorio',
+    group: 'Gruppo ____________________________     Data __________________',
+    before: '1. Fai una previsione e motivala',
+    during: '2. Raccogli le misure',
+    measure: 'Varia solo la grandezza della prima colonna. Scegli tu il valore dell’ultima prova.',
+    after: '3. Interpreta i dati',
+    exit: 'Che cosa confermi o correggi della tua previsione? Cita due misure.',
+    observation: 'Osservazioni',
+    unavailable: 'Anteprima non disponibile. Puoi aprire gli esperimenti completi qui sotto.',
+    airfoil: {
+      name: 'Ala',
+      question: 'A zero gradi la portanza è zero?',
+      instruction: 'Porta l’angolo a 0°. Poi cerca il punto in cui la portanza cambia segno.',
+      caption: 'NACA 2412 · aria a 40 m/s · corda di 1 m',
+      input: 'Angolo d’attacco',
+      output: 'Portanza per metro d’ala',
+      open: 'Apri la galleria del vento',
+      guess: 'Disegna il profilo e indica il verso della forza che ti aspetti a 0°.',
+      discuss:
+        'Fra quali angoli si annulla la portanza? Guarda la mappa di pressione. Che cosa cambia sopra e sotto l’ala?',
+      key: 'A 0° si leggono circa 253 N/m. La portanza cambia segno fra −2,2° e −2,1° perché la linea media del profilo è curva. Nel modello ideale manca lo stallo.',
+    },
+    truss: {
+      name: 'Ponte',
+      question: 'Un ponte più alto si flette di meno?',
+      instruction:
+        'Raddoppia l’altezza della travatura. Di quanto scende il punto più basso rispetto alla posizione iniziale?',
+      caption: '24 m · 4 kN/m e peso proprio · deformata ×15',
+      input: 'Altezza della travatura',
+      output: 'Freccia massima elastica',
+      open: 'Modifica il ponte',
+      guess: 'Se la travatura passa da 2 a 4 m, la freccia dimezza? Stima un valore in millimetri.',
+      discuss:
+        'Confronta il passaggio da 2 a 3 m con quello da 4 a 5 m. Lo stesso metro in più ha lo stesso effetto?',
+      key: 'Da 2 a 4 m la freccia elastica passa da 23,51 a 8,18 mm. In tutte le prove almeno un’asta supera il limite di progetto. Usate il modello lineare per confrontare la rigidezza, poi controllate l’instabilità nel calcolo completo.',
+      warning: 'Modello elastico. Almeno un’asta supera il limite di progetto.',
+      map: 'Travatura reticolare. Blu per le aste tese, arancio per quelle compresse. Il tratteggio mostra la posizione iniziale.',
+      tension: 'Trazione',
+      compression: 'Compressione',
+    },
+    heatsink: {
+      name: 'Dissipatore',
+      question: 'Più alette raffreddano sempre meglio?',
+      instruction:
+        'Cerca la temperatura più bassa. La base resta larga 60 mm. Osserva lo spazio che rimane per l’aria.',
+      caption: '30 W · aria ferma a 25 °C · scala locale',
+      input: 'Numero di alette',
+      output: 'Temperatura massima',
+      open: 'Progetta il dissipatore',
+      guess:
+        'Quale dissipatore sarà più fresco fra quelli con 6, 10 e 16 alette? Disegna come pensi che circolerà l’aria.',
+      discuss:
+        'Cerca il minimo con due prove vicine. Che cosa perdi quando aggiungi superficie? Cosa cambierebbe con una ventola?',
+      key: 'Il minimo fra le configurazioni disponibili è a 10 alette, circa 104,3 °C. Con 16 si sale a 153,6 °C. I canali più stretti ostacolano la convezione naturale. Il minimo dipende da queste condizioni.',
+      map: 'Temperatura nella sezione di alluminio. La scala di colori si adatta a ogni prova.',
+    },
+    sensor: {
+      name: 'Sensore',
+      question: 'A distanza doppia la capacità si dimezza?',
+      instruction:
+        'Allontana lo specchio dall’elettrodo. Confronta la capacità a 90 e 180 micrometri.',
+      caption: 'Elettrodo anulare a 1 V · sezione fuori scala',
+      input: 'Distanza dallo specchio',
+      output: 'Capacità elettrica',
+      open: 'Calibra il sensore',
+      guess:
+        'Come cambierebbe la capacità fra due piastre ideali? Scrivi il rapporto che ti aspetti.',
+      discuss:
+        'Moltiplica la capacità per la distanza in ogni riga. Il prodotto resta costante? Che cosa accade ai bordi dell’elettrodo?',
+      key: 'A 90 µm si ottengono 32,54 pF e a 180 µm 18,19 pF. La capacità resta superiore alla metà. Anche il campo ai bordi contribuisce alla carica.',
+      map: 'Sezione schematica di un elettrodo anulare sopra uno specchio conduttore. La freccia indica la distanza.',
+      mirror: 'Specchio',
+      electrode: 'Elettrodo',
+    },
+  },
+
   home: {
     title: 'Spoon Physics — sfide di fisica interattiva',
     description:
-      'Tre sfide di fisica, risolte su un vero server a elementi finiti mentre guardi. Prima prevedi, poi calcola, e confronta i tentativi con i limiti del modello.',
-    /* Tutto ciò che dice la striscia di lettura della hero è vero della miniatura accanto —
-       il campo, l'incidenza e la velocità con cui scripts/make-thumbnails.py l'ha risolta. */
-    eyebrow: 'Soluzione reale · metodo a pannelli',
-    heroLine1: 'Prima prevedi.',
-    heroLine2: 'Poi calcolalo.',
-    lede: 'Tre sfide di fisica, risolte su un vero server a elementi finiti mentre guardi.',
-    openWing: 'Apri l’ala →',
+      'Prova la galleria del vento, costruisci un ponte, raffredda un chip o calibra un sensore. Quattro sfide di fisica open source per confrontare progetti e risultati.',
     howItWorks: 'Come funziona',
-    target: 'Obiettivo 800 N/m',
-    experiments: 'Sfide',
-    howHeading: 'Come si gioca',
-
-    /* La striscia del ciclo: prevedi, calcola, confronta — e l'unica frase da tenere intera. */
-    loop1: 'Prevedi',
-    loop2: 'Calcola',
-    loop3: 'Confronta',
-    loopNote: 'Un numero può essere calcolato bene e descrivere male la realtà.',
-
+    experiments: 'Esperimenti completi',
+    field: 'Campo di moto',
+    speed: 'Velocità',
+    pressure: 'Pressione',
+    speedMap: 'Flusso intorno al NACA 2412. Dal blu al giallo la velocità cresce da 20 a 70 m/s.',
+    pressureMap:
+      'Flusso intorno al NACA 2412. Dal blu al rosso il coefficiente di pressione cresce da −1,5 a 1.',
     airfoil: {
       domain: '01 / Aerodinamica',
       time: '5–8 min',
@@ -335,9 +419,9 @@ export default {
       domain: '04 / Metrologia',
       time: '8–12 min',
       question: 'Un condensatore può dirti dov’è uno specchio?',
-      mission: 'Un terzo di nanofarad per millimetro, dritti su venti micron.',
+      mission: 'Misura spostamenti fino a venti micron con una risposta lineare.',
     },
-    /* Il laboratorio avanzato: ora un collegamento nel footer, non uno scaffale. */
+    /* Il laboratorio avanzato rimane distinto dalle quattro sfide. */
     solenoid: {
       name: 'Campo magnetico in una sezione 2D',
     },
@@ -348,7 +432,7 @@ export default {
 
     methodSummary: 'Metodo, codice e dati',
     methodBody:
-      'Le risposte non sono animazioni predefinite: vengono calcolate dalla configurazione corrente. Ogni sfida usa il modello più adatto e rende disponibili controlli numerici, grandezze complete ed esportazione dei dati. Il codice del laboratorio è open source.',
+      'Per l’ala combiniamo due soluzioni del metodo a pannelli. Per ponte, dissipatore e sensore abbiamo eseguito un calcolo per ogni posizione del cursore. Negli esperimenti completi puoi modificare altri parametri e verificare i risultati.',
     methodAirfoil: '<strong>Ala</strong> — un metodo a pannelli sulla superficie del profilo.',
     methodTruss: '<strong>Ponte</strong> — un elemento di asta per ogni asta, risolto una volta.',
     methodHeatsink:
@@ -503,6 +587,9 @@ export default {
     noSolver: 'Questo server non ha alcun solutore capace di imporre una condizione di Kutta.',
     noSolverHere:
       'Questo server non ha alcun solutore che imponga una condizione di Kutta, quindi questo esercizio non può essere eseguito qui.',
+    previewReady:
+      'Angolo impostato dall’anteprima. Premi Calcola per verificare portanza e momento.',
+    previewCheck: 'Scarto di portanza rispetto all’anteprima di {delta} N/m.',
     ready: 'Scegli un profilo, fai una previsione e premi Calcola.',
     edited: 'Modificato a mano: il menu dei profili non descrive più questa forma.',
     described:
