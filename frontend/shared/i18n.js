@@ -36,6 +36,8 @@ export const LANGUAGES = {
 
 export const DEFAULT_LANGUAGE = 'en';
 
+// A publisher chooses the figure language independently of a reader's lab preferences.
+const embedded = document.documentElement.hasAttribute('data-embed');
 const STORAGE_KEY = 'spoon-physics:lang';
 
 /**
@@ -51,9 +53,10 @@ function resolve() {
   let asked = null;
   try {
     asked = new URLSearchParams(window.location.search).get('lang');
-    if (asked && asked in LANGUAGES) return { code: asked, chosen: true };
+    if (Object.hasOwn(LANGUAGES, asked)) return { code: asked, chosen: !embedded };
+    if (embedded) return { code: DEFAULT_LANGUAGE, chosen: false };
     const stored = window.localStorage?.getItem(STORAGE_KEY);
-    if (stored && stored in LANGUAGES) return { code: stored, chosen: false };
+    if (Object.hasOwn(LANGUAGES, stored)) return { code: stored, chosen: false };
   } catch {
     // A blocked or absent store is not a reason to fail to render a page.
   }
@@ -62,7 +65,7 @@ function resolve() {
     const code = String(tag).slice(0, 2).toLowerCase();
     // Detected, never stored: the browser's own setting is the better answer every time it
     // changes, and a remembered copy of it would go stale and quietly win.
-    if (code in LANGUAGES) return { code, chosen: false };
+    if (Object.hasOwn(LANGUAGES, code)) return { code, chosen: false };
   }
   return { code: DEFAULT_LANGUAGE, chosen: false };
 }

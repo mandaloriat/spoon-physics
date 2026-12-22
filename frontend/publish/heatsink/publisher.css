@@ -1,0 +1,92 @@
+.workspace-figure {
+  display: grid;
+  grid-template-columns: minmax(290px, 1fr) minmax(0, 2.1fr);
+  gap: clamp(22px, 6vw, 80px);
+  margin: 32px 0 64px;
+}
+.workspace-figure > div {
+  min-width: 0;
+}
+.workspace-figure fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.workspace-figure legend,
+.workspace-figure h2,
+.workspace-figure label[for='markup'] {
+  display: block;
+  color: var(--ink);
+  font: normal 24px/1.2 var(--book);
+  letter-spacing: -0.02em;
+  padding: 0;
+  margin: 0 0 16px;
+}
+.workspace-figure fieldset label,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.workspace-figure fieldset label {
+  border-top: 1px solid var(--line);
+  padding-block: 12px;
+}
+.workspace-figure fieldset label:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.workspace-figure select,
+.workspace-figure textarea {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font: inherit;
+  padding: 7px;
+}
+.workspace-figure select {
+  width: 122px;
+  flex: none;
+}
+#curve {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+#sample {
+  margin-bottom: 26px;
+}
+#markup {
+  width: 100%;
+  font: 14px/1.5 monospace;
+  padding: 12px;
+  resize: vertical;
+  display: block;
+  margin-bottom: 12px;
+}
+#copy-code {
+  padding: 10px 24px;
+  color: var(--surface);
+  background: var(--ink);
+  font-size: 16px;
+}
+#copy-code:hover {
+  background: #294f59;
+  color: white;
+}
+.workspace-figure p {
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.workspace-figure a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 850px) {
+  .workspace-figure {
+    grid-template-columns: 1fr;
+  }
+}

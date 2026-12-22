@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-embed>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="embed.title">Heat sink · Spoon Physics</title>
+  <link rel="stylesheet" href="figure.css">
+  <script type="module" src="figure.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 data-i18n="desk.heatsink.name">Heat sink</h1>
+      <span data-i18n="embed.conditions">30 W · still air at 25 °C</span>
+    </header>
+    <p id="status" role="status" data-i18n="embed.loading">This figure needs JavaScript. You can also open the lab below.</p>
+    <section hidden>
+      <div class="visual">
+        <figure>
+          <canvas width="1500" height="600" role="img"></canvas>
+          <figcaption>
+            <span data-i18n="embed.scale">Local scale</span>
+            <span id="legend"><span></span><i></i><span></span></span>
+          </figcaption>
+        </figure>
+        <figure id="series">
+          <svg id="curve" role="img" viewBox="0 0 300 110"></svg>
+          <figcaption data-i18n="embed.axes">Peak °C by fin count</figcaption>
+        </figure>
+      </div>
+      <div class="reading">
+        <label for="fins"><span id="fin-label" data-i18n="desk.heatsink.input">Fin count</span> <b></b></label>
+        <label for="peak"><span data-i18n="embed.peak">Peak temperature</span> <output id="peak" for="fins"></output></label>
+      </div>
+      <div class="control">
+        <span>1</span>
+        <input type="range" id="fins" min="1" max="20" value="6" aria-labelledby="fin-label">
+        <span>20</span>
+      </div>
+    </section>
+    <footer>
+      <span>Spoon Physics</span>
+      <a target="_blank" rel="noopener noreferrer" href="/experiments/heatsink/" data-i18n="embed.open">Open lab</a>
+    </footer>
+  </main>
+</body>
+</html>

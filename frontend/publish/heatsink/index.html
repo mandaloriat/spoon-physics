@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="embed.publish">Embed the heat sink</title>
+  <link rel="stylesheet" href="/shared/lab.css">
+  <link rel="stylesheet" href="/shared/journal.css">
+  <link rel="stylesheet" href="publisher.css">
+  <script type="module" src="publisher.js"></script>
+</head>
+<body class="journal">
+  <div id="header"></div>
+  <main>
+    <h1 data-i18n="embed.publish">Embed the heat sink</h1>
+    <p class="lede" data-i18n="embed.intro">Add an interactive figure to your article.</p>
+    <div class="workspace-figure">
+      <div>
+        <fieldset>
+          <legend data-i18n="embed.options">Figure settings</legend>
+          <label><span data-i18n="embed.initial">Initial fin count</span><select id="initial"></select></label>
+          <label><span data-i18n="embed.language">Figure language</span>
+            <select id="language"><option value="en" lang="en">English</option><option value="it" lang="it">Italiano</option></select>
+          </label>
+          <label><span data-i18n="embed.theme">Theme</span>
+            <select id="theme">
+              <option value="auto" data-i18n="embed.auto">Automatic</option>
+              <option value="light" data-i18n="embed.light">Light</option>
+              <option value="dark" data-i18n="embed.dark">Dark</option>
+            </select>
+          </label>
+          <label><span data-i18n="embed.curve">Show temperature graph</span><input id="curve" type="checkbox" checked></label>
+        </fieldset>
+        <p data-i18n="embed.limits"></p>
+      </div>
+      <div>
+        <h2 data-i18n="embed.preview">Preview</h2>
+        <div id="sample"></div>
+        <label for="markup" data-i18n="embed.html">HTML for your article</label>
+        <textarea id="markup" rows="5" spellcheck="false" readonly></textarea>
+        <div class="actions">
+          <button type="button" id="copy-code" data-i18n="embed.copy">Copy HTML</button>
+          <a id="direct" target="_blank" rel="noopener noreferrer" data-i18n="embed.direct">Open figure ↗</a>
+        </div>
+        <p role="status"></p>
+        <p data-i18n="embed.paste"></p>
+      </div>
+    </div>
+  </main>
+  <div id="footer"></div>
+</body>
+</html>

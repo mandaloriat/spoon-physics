@@ -71,6 +71,8 @@ function syncLinks() {
   document.querySelectorAll('.lang-switch a').forEach((a) => {
     a.href = shareUrl(a.lang);
   });
+  $('publish').hidden = active !== 'heatsink' || classroom;
+  $('publish').href = '/publish/heatsink/?lang=' + language + '&fins=' + slider.value;
   $('manual-link').hidden = true;
   $('copy').textContent = t('desk.share');
 }
