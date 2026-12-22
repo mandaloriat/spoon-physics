@@ -40,6 +40,52 @@ which supersedes part of
 
 ---
 
+## Embed a heat sink in an article
+
+Open the [figure editor](https://lab.andolfatto.eu/publish/heatsink/) or select **Heat sink**
+on the home page and choose **Embed the heat sink**. Set the initial fin count, language,
+theme and graph visibility. Try the slider in the preview. It leaves the published starting
+value alone. Use **Copy HTML** and paste the result into an HTML block that permits iframes.
+If the CMS strips frames, use the direct link under the code instead.
+
+```html
+<iframe title="Interactive heat sink · Spoon Physics" lang="en"
+  src="https://lab.andolfatto.eu/embed/heatsink/?lang=en&amp;fins=10&amp;theme=auto&amp;curve=1"
+  height="460" style="width: 100%; border: 0; display: block"
+  loading="lazy" referrerpolicy="no-referrer"></iframe>
+```
+
+The figure works in columns from 280 px wide. Choose `lang=en|it`, `fins=1` through
+`20`, `theme=auto|light|dark` and `curve=0|1`. The defaults are English, six fins,
+automatic colours and a visible graph. The compact version without the graph uses
+398 px of height. A host that restricts frame sources needs to allow the lab origin.
+
+Each position uses a separate 2D result from the same data as the classroom experiment.
+The peak is the maximum metal temperature. The map uses a local scale, while the plot
+compares all 20 peaks on one scale. The aluminium base is 60 mm wide, fins are 25 mm tall
+and 1.5 mm thick, and a 30 W source heats the sink in still air at 25 °C. These assumptions
+stay fixed even when you enter the editor from a custom design. **Open lab** takes the
+current count and language into the full experiment. The figure itself does not submit
+jobs, read or write browser storage, or require any script on the publisher’s page.
+
+### Reverse proxy rollout
+
+The trailing slash in `/embed/heatsink/` matters. Only this read-only page allows HTTP
+and HTTPS parents. Keep the editor, full experiments, API and all other pages under the
+existing same-origin framing policy. The lab and its assets still share one origin.
+
+When deploying this change, validate and reload the active Caddy configuration. On a
+shared host, reloading the parent configuration that imports this Caddyfile is a separate
+step from rebuilding the API container. Check the headers and try a real second origin.
+The figure should allow cross-site framing with no X-Frame-Options. The home page should
+still return SAMEORIGIN and a self-only frame-ancestors policy.
+
+```bash
+curl -sSI https://lab.andolfatto.eu/embed/heatsink/
+curl -sSI https://lab.andolfatto.eu/
+BASE_URL=https://lab.andolfatto.eu npx playwright test e2e/embed.spec.mjs
+```
+
 ## A fifteen-minute lesson
 
 Open [class mode](https://lab.andolfatto.eu/?class=1) and choose a question.

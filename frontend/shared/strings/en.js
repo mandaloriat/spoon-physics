@@ -285,6 +285,39 @@ export default {
 
   /* ------------------------------------------------------------------------- the home page */
 
+  embed: {
+    publish: 'Embed the heat sink',
+    title: 'Interactive heat sink · Spoon Physics',
+    intro:
+      'Add an interactive figure to your article. Readers can change the fin count and open the lab with their chosen value.',
+    options: 'Figure settings',
+    initial: 'Initial fin count',
+    language: 'Figure language',
+    theme: 'Theme',
+    auto: 'Automatic',
+    light: 'Light',
+    dark: 'Dark',
+    curve: 'Show temperature graph',
+    preview: 'Preview',
+    limits:
+      'The figure uses 20 precomputed simulations. Only the fin count varies. The base is 60 mm wide and the fins are 25 mm tall and 1.5 mm thick. Power is 30 W in still air at 25 °C. Other lab settings stay out of the figure.',
+    html: 'HTML for your article',
+    copy: 'Copy HTML',
+    copied: 'Code copied.',
+    manual: 'Copy the selected text.',
+    direct: 'Open figure',
+    paste:
+      'Paste the code into an HTML block that accepts iframes. If your site blocks them, link to the figure instead. Trying the preview leaves the initial value unchanged.',
+    loading: 'Loading the heat map…',
+    unavailable: 'Heat map unavailable. Open the lab to continue.',
+    open: 'Open lab',
+    conditions: '2D model · 30 W · still air at 25 °C',
+    peak: 'Peak temperature',
+    scale: 'Local scale',
+    axes: 'Peak temperature (°C) by fin count',
+    curveLabel: 'Peak temperature by fin count. The lowest value is {temp} at {count} fins.',
+  },
+
   desk: {
     classMode: 'Class mode',
     predictFirst: 'Make a prediction before revealing each result.',

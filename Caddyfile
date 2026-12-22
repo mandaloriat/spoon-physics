@@ -34,11 +34,19 @@
 		Strict-Transport-Security "max-age=63072000; includeSubDomains"
 
 		X-Content-Type-Options "nosniff"
-		X-Frame-Options "SAMEORIGIN"
 		Referrer-Policy "strict-origin-when-cross-origin"
 		# The lab needs no camera, microphone, geolocation or payment API.
 		Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
 
+		# Nothing here identifies the server version to a scanner.
+		-Server
+	}
+
+	# Only the read-only figure can be framed by another site. Keep the editor,
+	# the solver UI, the API and even the index.html alias under the lab policy.
+	@lab not path /embed/heatsink/
+	header @lab {
+		X-Frame-Options "SAMEORIGIN"
 		# The pages load only their own scripts and styles, and talk only to their own
 		# origin — including the WebSocket, which `connect-src 'self'` covers for wss://
 		# on the same host. `script-src 'self'` is enough because there is no inline
@@ -47,10 +55,8 @@
 		# script, hence 'unsafe-inline' — narrow it with a hash if that ever matters more
 		# than keeping the map readable in the page.
 		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
-
-		# Nothing here identifies the server version to a scanner.
-		-Server
 	}
+	header /embed/heatsink/ Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors https: http:; base-uri 'none'; form-action 'none'"
 
 	# A request body larger than this is not a simulation, it is an attempt at something
 	# else: the biggest legitimate payload is a geometry with a few hundred points, which

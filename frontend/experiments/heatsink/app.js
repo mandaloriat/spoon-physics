@@ -67,7 +67,7 @@ import {
   syncFieldOptions,
 } from '/shared/experiment.js';
 import { createGuide } from '/shared/guide.js';
-import { contentUrl, num, t } from '/shared/i18n.js';
+import { contentUrl, language, num, t } from '/shared/i18n.js';
 import * as runs from '/shared/runs.js';
 import { trialValue } from '/shared/trials.js';
 import { createWorkspace } from '/shared/workspace.js';
@@ -532,6 +532,10 @@ function applyShape() {
     fins.push(rect);
   }
   dom.fins.replaceChildren(...fins);
+  // Only the fin count carries over. The publisher shows the fixed conditions.
+  const count = trialValue('heatsink', String(n));
+  document.getElementById('publish').href =
+    '/publish/heatsink/?lang=' + language + (count === null ? '' : '&fins=' + count);
 
   const half = shape.footprint / 2;
   setLine(dom.footprint, 30 - half, 0, 30 + half, 0);

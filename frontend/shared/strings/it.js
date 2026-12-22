@@ -291,6 +291,40 @@ export default {
 
   /* -------------------------------------------------------------------------- la home page */
 
+  embed: {
+    publish: 'Incorpora il dissipatore',
+    title: 'Dissipatore interattivo · Spoon Physics',
+    intro:
+      'Aggiungi una figura interattiva al tuo articolo. I lettori possono variare il numero di alette e aprire il laboratorio con il valore scelto.',
+    options: 'Impostazioni',
+    initial: 'Alette iniziali',
+    language: 'Lingua della figura',
+    theme: 'Tema',
+    auto: 'Automatico',
+    light: 'Chiaro',
+    dark: 'Scuro',
+    curve: 'Mostra il grafico della temperatura',
+    preview: 'Anteprima',
+    limits:
+      'La figura usa 20 simulazioni già calcolate. Cambia solo il numero di alette. La base è larga 60 mm, le alette sono alte 25 mm e spesse 1,5 mm. Potenza di 30 W in aria ferma a 25 °C. Le altre modifiche del laboratorio restano fuori dalla figura.',
+    html: 'HTML per il tuo articolo',
+    copy: 'Copia HTML',
+    copied: 'Codice copiato.',
+    manual: 'Copia il testo selezionato.',
+    direct: 'Apri la figura',
+    paste:
+      'Incolla il codice in un blocco HTML che accetti iframe. Se il sito li blocca, usa il link alla figura. Le prove nell’anteprima non cambiano il valore iniziale.',
+    loading: 'Caricamento della mappa termica…',
+    unavailable: 'Mappa termica non disponibile. Apri il laboratorio per proseguire.',
+    open: 'Apri il laboratorio',
+    conditions: 'Modello 2D · 30 W · aria ferma a 25 °C',
+    peak: 'Temperatura massima',
+    scale: 'Scala locale',
+    axes: 'Temperatura massima (°C) per n. di alette',
+    curveLabel:
+      'Temperatura massima in funzione del numero di alette. Il minimo è {temp} con {count} alette.',
+  },
+
   desk: {
     classMode: 'In classe',
     predictFirst: 'Fai una previsione prima di scoprire ogni risultato.',
