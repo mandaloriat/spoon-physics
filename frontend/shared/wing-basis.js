@@ -5,11 +5,10 @@
  * See scripts/make-wing-preview.py and docs/proposals/instant-incidence.md.
  */
 
+import { trialValue } from './trials.js';
+
 export function previewAngle() {
-  const value = new URLSearchParams(location.search).get('alpha');
-  if (!value || !/^-?\d(\.\d)?$/.test(value)) return null;
-  const angle = Number(value);
-  return angle >= -4 && angle <= 8 ? angle : null;
+  return trialValue('airfoil');
 }
 
 export async function loadBasis() {
@@ -31,12 +30,14 @@ export function readBasis(bytes) {
   );
   const mask = vectors.map((v) => v.every((component) => component === 0));
   const sin = (angle) => Math.sin((angle * Math.PI) / 180);
-  return (angle) => {
+  return (angle, withField = true) => {
     const u = sin(b - angle) / sin(b - a);
     const v = sin(angle - a) / sin(b - a);
+    const lift = u * low + v * high;
+    if (!withField) return { lift };
     const velocity = vectors.map(([x0, y0, x1, y1]) => [u * x0 + v * x1, u * y0 + v * y1]);
     return {
-      lift: u * low + v * high,
+      lift,
       data: {
         shape: [ny, nx],
         bounds: [left, bottom, right, top],

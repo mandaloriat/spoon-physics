@@ -69,6 +69,7 @@ import {
 import { createGuide } from '/shared/guide.js';
 import { contentUrl, num, t } from '/shared/i18n.js';
 import * as runs from '/shared/runs.js';
+import { trialValue } from '/shared/trials.js';
 import { createWorkspace } from '/shared/workspace.js';
 
 const EXERCISE = 'heatsink';
@@ -198,7 +199,7 @@ const SHAPE_DEFAULTS = {
   footprintDepth: 30,
 };
 
-const shape = { ...SHAPE_DEFAULTS };
+const shape = { ...SHAPE_DEFAULTS, finCount: trialValue('heatsink') ?? SHAPE_DEFAULTS.finCount };
 /** The choices that are not numbers, so they are not sliders. */
 const choices = { finish: 'black_anodised', cooling: 'natural', flush: true };
 

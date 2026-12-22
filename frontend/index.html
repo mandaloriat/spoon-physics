@@ -5,11 +5,12 @@
 <title data-i18n="home.title">Spoon Physics — interactive physics challenges</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" data-i18n-attr="content: home.description" content="Try a wind tunnel, build a bridge, cool a chip or calibrate a sensor. Four open-source physics challenges with computed fields and results you can compare.">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <link rel="alternate" hreflang="en" href="/?lang=en">
 <link rel="alternate" hreflang="it" href="/?lang=it">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/shared/lab.css">
+<link rel="stylesheet" href="/shared/journal.css">
 <!-- The language, before the first paint. The markup ships English, so an Italian reader
      would otherwise read a frame of it while the module graph loads; this hides the body
      until `translateDom` has run and clears the attribute. Blocking rather than deferred,
@@ -41,62 +42,116 @@
 { "imports": { "@fenix-spoon/client": "/vendor/fenix-spoon/client/index.js" } }
 </script>
 </head>
-<body>
+<body class="journal">
 
 <div id="header"></div>
 
 <main>
 
-  <section class="hero">
-    <div class="hero__grid" aria-hidden="true"></div>
-    <div class="hero__copy">
-      <p class="hero__eyebrow" data-i18n="home.eyebrow">Open-source physics lab</p>
-      <h1><span data-i18n="home.heroLine1">Guess first.</span> <br><span data-i18n="home.heroLine2">Then compute it.</span></h1>
-      <p class="lede" data-i18n="home.lede">Change a design, see the forces at work and compare your results across four physics challenges.</p>
-      <p id="try-angle" hidden data-i18n="home.tryAngle">Try the slider. How close can you get to 800 N of lift per metre of wing?</p>
+  <section class="hero" aria-labelledby="question">
+    <nav id="topics" aria-label="Experiments" data-i18n-attr="aria-label: desk.topics" hidden>
+      <button data-topic="airfoil" aria-pressed="true">
+        <svg viewBox="0 0 42 23" aria-hidden="true"><path d="M2 14C2 4 22 5 40 14C20 11 2 21 2 14Z"/></svg>
+        <span data-i18n="desk.airfoil.name">Wing</span>
+      </button>
+      <button data-topic="truss" aria-pressed="false">
+        <svg viewBox="0 0 42 23" aria-hidden="true"><path d="M2 18L11.5 5L21 18L30.5 5L40 18H2M11.5 5H30.5"/></svg>
+        <span data-i18n="desk.truss.name">Bridge</span>
+      </button>
+      <button data-topic="heatsink" aria-pressed="false">
+        <svg viewBox="0 0 42 23" aria-hidden="true"><path d="M5 3V20H37V3M13 3V19M21 3V19M29 3V19"/></svg>
+        <span data-i18n="desk.heatsink.name">Heat sink</span>
+      </button>
+      <button data-topic="sensor" aria-pressed="false">
+        <svg viewBox="0 0 42 23" aria-hidden="true"><path d="M4 20H38M8 14V8L13 3H29L34 8V14Z"/></svg>
+        <span data-i18n="desk.sensor.name">Sensor</span>
+      </button>
+    </nav>
+    <div id="class-tools" hidden>
+      <span data-i18n="desk.classHint">Ask for predictions before revealing each result.</span>
+      <button id="print" data-i18n="desk.print">Print worksheet</button>
+      <button id="copy" data-i18n="desk.share">Copy class link</button>
+      <input id="manual-link" readonly hidden data-i18n-attr="aria-label: desk.share">
     </div>
-    <div class="hero__panel">
-      <div id="static-wing">
-        <div class="hero__shot">
-          <img src="/assets/thumbnails/airfoil.png" alt="NACA 2412" width="480" height="222">
-        </div>
-        <p class="hero__readout">NACA 2412 · 4.6° · 40 m/s</p>
-      </div>
-      <div id="preview" hidden>
-        <div class="tunnel__head">
-          <span>NACA 2412 <span>· 40 m/s</span></span>
-          <div class="tunnel__fields" role="group" data-i18n-attr="aria-label: home.field">
-            <button type="button" data-field="speed" data-i18n="home.speed">Speed</button>
-            <button type="button" data-field="pressure" data-i18n="home.pressure">Pressure</button>
-          </div>
-        </div>
+    <h1 id="question" data-i18n="desk.airfoil.question">At zero degrees, is lift zero?</h1>
+    <p class="lede" id="instruction" data-i18n="desk.airfoil.instruction">Move the slider to 0°. Then find the angle at which lift changes sign.</p>
+    <div id="static-wing">
+      <div class="hero__shot"><img src="/assets/thumbnails/airfoil.png" alt="NACA 2412" width="480" height="222"></div>
+      <a href="/experiments/airfoil/" data-i18n="desk.airfoil.open">Open wind tunnel</a>
+    </div>
+    <div id="preview" hidden>
+      <figure>
         <div class="hero__shot">
           <canvas id="wind-tunnel" role="img" width="1500" height="600"></canvas>
           <div id="legend" aria-hidden="true"><span></span><i></i><span></span></div>
         </div>
-        <div class="hero__readout">
-          <div class="tunnel__control">
-            <label for="incidence" data-i18n="home.angle">Angle of attack</label>
-            <span id="angle"></span>
-            <input id="incidence" type="range" min="-4" max="8" value="4" step="0.1">
+        <figcaption>
+          <span id="caption"></span>
+          <div id="fields" role="group" data-i18n-attr="aria-label: home.field">
+            <button type="button" data-field="speed" data-i18n="home.speed">Speed</button>
+            <button type="button" data-field="pressure" data-i18n="home.pressure">Pressure</button>
           </div>
-          <div class="tunnel__lift">
-            <label for="lift" data-i18n="home.lift">Lift</label>
-            <output id="lift" for="incidence"></output>
-            <span class="is-target" data-i18n="home.target">Target 800 N/m</span>
-          </div>
+        </figcaption>
+        <p id="bridge-limit" hidden data-i18n="desk.truss.warning"></p>
+      </figure>
+      <div class="hero__readout">
+        <div class="dial">
+          <label for="incidence" id="variable"></label><span id="angle"></span>
+          <input id="incidence" type="range" min="-4" max="8" value="4" step="0.1">
+          <div class="limits"><span></span><span></span></div>
         </div>
+        <div class="reading">
+          <label for="lift" id="quantity"></label>
+          <output id="lift" for="incidence"></output>
+          <button type="button" id="reveal" hidden data-i18n="desk.reveal">Reveal result</button>
+        </div>
+        <button id="note" type="button" data-i18n="desk.note">Record measurement</button>
+        <a id="open-wing" href="/experiments/airfoil/"></a>
       </div>
     </div>
-    <div class="hero__actions">
-      <a class="action" id="open-wing" href="/experiments/airfoil/" data-i18n="home.openWing">Open wind tunnel →</a>
-      <a class="action action--quiet" href="#challenges" data-i18n="home.explore">All challenges ↓</a>
-    </div>
+    <p id="unavailable" hidden role="status" data-i18n="desk.unavailable">The preview could not load. The full experiments are linked below.</p>
+    <section id="notes" hidden aria-labelledby="note-title">
+      <div class="section-title">
+        <h2 id="note-title" data-i18n="desk.book">Lab notebook</h2>
+        <button id="csv" data-i18n="desk.download">Download CSV</button>
+      </div>
+      <div id="records">
+        <table>
+          <thead><tr><th id="x-name"></th><th id="y-name"></th><th data-i18n="desk.remove">Remove</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div><svg id="plot" viewBox="0 0 450 196" role="img" hidden></svg>
+          <p id="next"></p>
+        </div>
+      </div>
+    </section>
+    <details id="teaching" hidden>
+      <summary data-i18n="desk.guide">Teacher notes</summary>
+      <div><p id="lesson-plan"></p><p id="key"></p><p id="follow-up"></p></div>
+    </details>
   </section>
-
+  <article id="sheet" hidden>
+    <header>Spoon Physics <span data-i18n="desk.sheet">Lab worksheet</span></header>
+    <h1></h1>
+    <p id="conditions"></p>
+    <p data-i18n="desk.group">Group ____________________________    Date __________________</p>
+    <h2 data-i18n="desk.before">1. Write your prediction and explain why.</h2>
+    <p id="guess"></p>
+    <div class="lines"></div>
+    <h2 data-i18n="desk.during">2. Measure</h2>
+    <p data-i18n="desk.measure">Change only the first column. Add a trial of your own.</p>
+    <table><thead></thead><tbody></tbody></table>
+    <h2 data-i18n="desk.after">3. Interpret</h2>
+    <p id="discuss"></p>
+    <div class="lines"></div>
+    <p data-i18n="desk.exit">What did you change your mind about? Cite two measurements.</p>
+    <div class="lines"></div>
+    <small></small>
+    <small data-i18n="footer.caveat">Models for exploring ideas, not professional engineering tools.</small>
+  </article>
   <section id="challenges" aria-labelledby="challenges-heading">
     <div class="section-title">
-      <h2 id="challenges-heading" data-i18n="home.experiments">Choose a challenge</h2>
+      <h2 id="challenges-heading" data-i18n="home.experiments">Full experiments</h2>
       <a href="#method" id="how-link" data-i18n="home.howItWorks">How it works</a>
     </div>
     <ul class="challenges">
@@ -165,15 +220,6 @@
     </a>
   </section>
 
-  <!-- The loop, three words each. This strip is what the three "how to play" paragraphs
-       compressed into; the sentence on the right is the one thing worth keeping whole. -->
-  <section class="loop" aria-label="How to play" data-i18n-attr="aria-label: home.howHeading">
-    <span><span class="loop__index">01</span> <span data-i18n="home.loop1">Predict</span></span>
-    <span><span class="loop__index">02</span> <span data-i18n="home.loop2">Compute</span></span>
-    <span><span class="loop__index">03</span> <span data-i18n="home.loop3">Compare</span></span>
-    <span class="loop__note" data-i18n="home.loopNote">A number can be computed well and still describe reality badly.</span>
-  </section>
-
   <!-- What "How it works" opens. Both sections are worth reading and neither is worth
        putting between a visitor and the challenge they came for, so they fold to two lines. -->
   <section class="method" id="method" aria-labelledby="method-heading">
@@ -183,7 +229,7 @@
       <summary><span data-i18n="home.methodSummary">Method, code and data</span></summary>
       <div class="lesson__body">
         <p data-i18n="home.methodBody">
-          The preview combines two panel solutions for a fixed wing. Open the wind tunnel and press Compute to verify your angle, edit the profile or compare attempts. Each challenge lets you export your data.
+          The wing combines two panel solutions. The bridge, heat sink and sensor use a separate calculation for each slider position. The full experiments let you change other variables and check the results.
         </p>
         <ul>
           <li data-i18n-html="home.methodAirfoil"><strong>Wing</strong> — a panel method on the surface of the section itself.</li>
@@ -231,7 +277,7 @@ import { mountChrome, health } from '/shared/components.js';
 import { t } from '/shared/i18n.js';
 
 mountChrome('home');
-import('/shared/wing-preview.js').catch(error => console.warn('Wing preview unavailable', error));
+import('/shared/desk.js').catch(() => { document.getElementById('unavailable').hidden = false; });
 
 // "How it works" points at the folded method section; opening the fold on arrival is the
 // courtesy the anchor alone cannot do.

@@ -57,17 +57,14 @@ def test_homepage_names_the_experiments_and_carries_the_disclaimer(client):
     assert "How much tilt does a wing need?" in body
     assert "Which bar gives way first?" in body
     assert "Do more fins always cool better?" in body
-    # The hero is the claim now: the invitation, and a computed field beside it. The tagline
-    # ADR-016 fixed and ADR-022 replaced left with the redesign (ADR-025).
-    assert "Guess first." in body
-    assert "Then compute it." in body
+    assert "At zero degrees, is lift zero?" in body
+    for name in CHALLENGES:
+        assert f'data-topic="{name}"' in body
     # The disclaimer became the footer's caveat line, one sentence on every page.
     assert "not professional engineering tools" in body
     assert "fenix-spoon" in body
-    # The loop strip: three words, and the one sentence that justifies two credibility
-    # indicators per attempt.
-    assert "Predict" in body and "Compute" in body and "Compare" in body
-    assert "computed well and still describe reality badly" in body
+    assert 'id="sheet" hidden' in body
+    assert 'id="reveal" hidden' in body
 
 
 def test_the_homepage_carries_no_formula_in_the_open_part_of_a_card(client):
@@ -223,6 +220,12 @@ def test_the_solenoid_page_renders_the_field_and_draws_its_own_cross_section(cli
         # Not the package index: `shared/curve.js` takes upstream's axis arithmetic and not
         # its element, so this is the one module of `@fenix-spoon/plot` the site names.
         "/vendor/fenix-spoon/plot/scale.js",
+        "/assets/lessons.json",
+        "/shared/desk.js",
+        "/shared/trials.js",
+        "/shared/diagrams.js",
+        "/shared/notebook.js",
+        "/shared/journal.css",
         "/assets/wing.bin",
         "/shared/wing-basis.js",
         "/shared/wing-preview.js",

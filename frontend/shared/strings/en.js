@@ -285,36 +285,112 @@ export default {
 
   /* ------------------------------------------------------------------------- the home page */
 
+  desk: {
+    classMode: 'Class mode',
+    predictFirst: 'Make a prediction before revealing each result.',
+    topics: 'Experiments',
+    classHint: 'Ask for predictions. Each new trial hides the result again.',
+    print: 'Print worksheet',
+    share: 'Copy class link',
+    copied: 'Link copied',
+    reveal: 'Reveal result',
+    note: 'Record measurement',
+    noted: 'Measurement recorded',
+    book: 'Lab notebook',
+    download: 'Download CSV',
+    remove: 'Remove',
+    next: 'Change the input and record another measurement to see the plot.',
+    local: 'Readings stay in this browser tab. Download the CSV to keep them.',
+    guide: 'Teacher notes',
+    plan: '15 minutes in pairs. Allow 2 minutes for individual predictions, 8 for trials and 5 for discussion. Swap the roles of operator and recorder halfway through.',
+    sheet: 'Lab worksheet',
+    group: 'Group ____________________________    Date __________________',
+    before: '1. Write your prediction and explain why',
+    during: '2. Measure',
+    measure: 'Change only the first column. Add a trial of your own.',
+    after: '3. Interpret',
+    exit: 'Would you revise your prediction? Cite two measurements.',
+    observation: 'Observations',
+    unavailable: 'The preview could not load. The full experiments are linked below.',
+    airfoil: {
+      name: 'Wing',
+      question: 'At zero degrees, is lift zero?',
+      instruction: 'Move the slider to 0°. Then find the angle at which lift changes sign.',
+      caption: 'NACA 2412 · air at 40 m/s · 1 m chord',
+      input: 'Angle of attack',
+      output: 'Lift per metre of wing',
+      open: 'Open wind tunnel',
+      guess: 'Sketch the profile and mark the direction of the force you expect at 0°.',
+      discuss:
+        'Which angles bracket zero lift? Check the pressure map. What changes above and below the wing?',
+      key: 'At 0° the lift is about 253 N/m. The sign changes between −2.2° and −2.1° because the profile is cambered. This ideal model omits stall.',
+    },
+    truss: {
+      name: 'Bridge',
+      question: 'Does a taller bridge deflect less?',
+      instruction:
+        'Double the truss height. How far does the lowest point drop from its original position?',
+      caption: '24 m · 4 kN/m plus self-weight · displacement ×15',
+      input: 'Truss height',
+      output: 'Peak elastic deflection',
+      open: 'Edit the bridge',
+      guess:
+        'If the truss grows from 2 to 4 m, will the deflection halve? Estimate it in millimetres.',
+      discuss:
+        'Compare going from 2 to 3 m with going from 4 to 5 m. Does an extra metre always have the same effect?',
+      key: 'From 2 to 4 m the elastic deflection drops from 23.51 to 8.18 mm. At least one bar exceeds the design limit in every case. Compare stiffness in the linear model, then examine buckling in the full experiment.',
+      warning: 'Linear model. At least one bar exceeds its design limit.',
+      map: 'Truss with blue tension members and orange compression members. Dashes mark the original shape.',
+      tension: 'Tension',
+      compression: 'Compression',
+    },
+    heatsink: {
+      name: 'Heat sink',
+      question: 'Do more fins always cool better?',
+      instruction:
+        'Find the lowest temperature. The base stays 60 mm wide. Watch how much room is left for air.',
+      caption: '30 W · still air at 25 °C · local scale',
+      input: 'Fin count',
+      output: 'Peak temperature',
+      open: 'Design the heat sink',
+      guess:
+        'Which sink will run coolest with 6, 10 or 16 fins? Sketch how you expect air to circulate.',
+      discuss:
+        'Locate the minimum using neighbouring trials. What do you lose as you add area? How might a fan change this?',
+      key: 'The minimum here occurs at 10 fins, about 104.3 °C. At 16 fins it reaches 153.6 °C. Narrower channels restrict natural convection. This optimum depends on the setup.',
+      map: 'Temperature across the aluminium section. The colour scale adjusts for each trial.',
+    },
+    sensor: {
+      name: 'Sensor',
+      question: 'Does doubling the gap halve the capacitance?',
+      instruction:
+        'Move the mirror away from the electrode. Compare the capacitance at 90 and 180 micrometres.',
+      caption: 'Ring electrode at 1 V · schematic section',
+      input: 'Mirror gap',
+      output: 'Capacitance',
+      open: 'Calibrate the sensor',
+      guess: 'What would happen for two ideal parallel plates? Write the ratio you expect.',
+      discuss:
+        'Multiply capacitance by gap for each trial. Is the product constant? What happens at the electrode edges?',
+      key: 'At 90 µm the result is 32.54 pF and at 180 µm it is 18.19 pF. Capacitance stays above half. The fringing field contributes to the charge.',
+      map: 'Schematic cross-section of a ring electrode above a conducting mirror. The arrow shows the gap.',
+      mirror: 'Mirror',
+      electrode: 'Electrode',
+    },
+  },
+
   home: {
     title: 'Spoon Physics — interactive physics challenges',
     description:
       'Try a wind tunnel, build a bridge, cool a chip or calibrate a sensor. Four open-source physics challenges with computed fields and results you can compare.',
-    eyebrow: 'Open-source physics lab',
-    heroLine1: 'Guess first.',
-    heroLine2: 'Then compute it.',
-    lede: 'Four physics challenges. Change a design, explore the computed field and compare your results.',
-    openWing: 'Open wind tunnel →',
-    explore: 'All challenges ↓',
     howItWorks: 'How it works',
-    target: 'Target 800 N/m',
-    tryAngle: 'Move the slider. How close can you get to 800 N of lift per metre of wing?',
-    experiments: 'Choose a challenge',
-    angle: 'Angle of attack',
-    lift: 'Lift',
+    experiments: 'Full experiments',
     field: 'Flow field',
     speed: 'Speed',
     pressure: 'Pressure',
     speedMap: 'Flow around a NACA 2412. Blue to yellow shows increasing speed, from 20 to 70 m/s.',
     pressureMap:
       'Flow around a NACA 2412. Blue to red shows increasing pressure coefficient, from −1.5 to 1.',
-    howHeading: 'How to play',
-
-    /* The loop strip: predict, compute, compare — and the one sentence worth keeping whole. */
-    loop1: 'Predict',
-    loop2: 'Compute',
-    loop3: 'Compare',
-    loopNote: 'A number can be computed well and still describe reality badly.',
-
     airfoil: {
       domain: '01 / Aerodynamics',
       time: '5–8 min',
@@ -350,7 +426,7 @@ export default {
 
     methodSummary: 'Method, code and data',
     methodBody:
-      'The preview combines two panel solutions for a fixed wing. Open the wind tunnel and press Compute to verify your angle, edit the profile or compare attempts. Each challenge lets you export your data.',
+      'The wing combines two panel solutions. The bridge, heat sink and sensor use a separate calculation for each slider position. The full experiments let you change other variables and check the results.',
     methodAirfoil: '<strong>Wing</strong> — a panel method on the surface of the section itself.',
     methodTruss: '<strong>Bridge</strong> — one bar element per bar, solved once.',
     methodHeatsink:

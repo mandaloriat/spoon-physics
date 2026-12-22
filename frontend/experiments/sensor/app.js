@@ -64,6 +64,7 @@ import {
 } from '/shared/experiment.js';
 import { contentUrl, num, t } from '/shared/i18n.js';
 import * as runs from '/shared/runs.js';
+import { trialValue } from '/shared/trials.js';
 import { createWorkspace, marker, polyline, svgNode } from '/shared/workspace.js';
 
 const EXERCISE = 'sensor';
@@ -172,7 +173,7 @@ const SHAPE_DEFAULTS = {
   tilt: 0.1,
 };
 
-const shape = { ...SHAPE_DEFAULTS };
+const shape = { ...SHAPE_DEFAULTS, gap: trialValue('sensor') ?? SHAPE_DEFAULTS.gap };
 
 /** Micrometres on the page for the gap and the stroke, millimetres for everything with a radius. */
 const um = (value) => value / 1e6;

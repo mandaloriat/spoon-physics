@@ -46,7 +46,7 @@ test('missing data leaves a usable page and an invalid angle cannot change the d
   await page.goto('/');
   await expect(page.locator('#static-wing img')).toBeVisible();
   await expect(page.locator('#preview')).toBeHidden();
-  await expect(page.locator('#open-wing')).toHaveAttribute('href', '/experiments/airfoil/');
+  await expect(page.locator('#static-wing a')).toHaveAttribute('href', '/experiments/airfoil/');
   await page.goto('/experiments/airfoil/?alpha=18');
   await expect(page.locator('#param-alpha_deg')).toHaveValue('4');
 });
@@ -61,7 +61,7 @@ for (const lang of ['en', 'it']) {
       const positions = await page
         .locator('.challenge')
         .evaluateAll((links) => links.map((a) => a.offsetTop));
-      expect(new Set(positions).size).toBe(width < 640 ? 4 : width <= 1100 ? 2 : 1);
+      expect(new Set(positions).size).toBe(width <= 960 ? 4 : 2);
     }
   });
 }

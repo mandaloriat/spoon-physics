@@ -1,19 +1,17 @@
 import { integralCurves } from '/vendor/fenix-spoon/viewer/streamlines.js';
 import { sampleClosedSpline } from '/vendor/fenix-spoon/geometry-2d/spline.js';
 import { controlPoints } from '/experiments/airfoil/naca.js';
-import { language, num, t } from './i18n.js';
-
-import { loadBasis } from './wing-basis.js';
+import { num, t } from './i18n.js';
 
 // Fixed scales across angles. A colour always denotes the same value.
 const palettes = {
   speed: [
-    [28, 18, 65],
-    [53, 44, 124],
-    [29, 82, 163],
-    [12, 166, 193],
-    [58, 232, 224],
-    [247, 246, 168],
+    [26, 42, 69],
+    [30, 78, 118],
+    [42, 112, 145],
+    [54, 158, 168],
+    [133, 207, 194],
+    [255, 236, 165],
   ],
   pressure: [
     [33, 39, 125],
@@ -92,64 +90,19 @@ function draw(canvas, data, field) {
   ctx.beginPath();
   profile.forEach(([x, y], i) => (i ? ctx.lineTo(px(x), py(y)) : ctx.moveTo(px(x), py(y))));
   ctx.closePath();
-  ctx.fillStyle = '#0b1019';
+  ctx.fillStyle = '#102733';
   ctx.fill();
   ctx.lineWidth = 3;
   ctx.strokeStyle = '#fff';
   ctx.stroke();
 }
 
-async function start() {
-  const atAngle = await loadBasis();
-  const slider = document.getElementById('incidence');
-  const canvas = document.getElementById('wind-tunnel');
-  const open = document.getElementById('open-wing');
-  const lift = document.getElementById('lift');
-  const angleLabel = document.getElementById('angle');
-  const legend = document.getElementById('legend');
-  const buttons = document.querySelectorAll('[data-field]');
-  let field = 'speed';
-  let frame;
-  function update() {
-    const angle = slider.valueAsNumber;
-    const result = atAngle(angle);
-    const degrees = num(angle, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '°';
-    angleLabel.textContent = degrees;
-    slider.setAttribute('aria-valuetext', degrees);
-    lift.textContent = num(Math.round(result.lift)) + ' N/m';
-    draw(canvas, result.data, field);
-  }
-  function select(name) {
-    field = name;
-    for (const button of buttons)
-      button.setAttribute('aria-pressed', String(button.dataset.field === field));
-    const [min, max] = field === 'speed' ? ['20', '70 m/s'] : [num(-1.5), '+1 Cₚ'];
-    legend.firstElementChild.textContent = min;
-    legend.lastElementChild.textContent = max;
-    legend.querySelector('i').style.background =
-      'linear-gradient(90deg, ' + palettes[field].map((c) => 'rgb(' + c + ')').join(',') + ')';
-    canvas.setAttribute(
-      'aria-label',
-      field === 'speed' ? t('home.speedMap') : t('home.pressureMap'),
-    );
-    update();
-  }
-  function syncLink() {
-    open.href = '/experiments/airfoil/?alpha=' + slider.valueAsNumber + '&lang=' + language;
-  }
-  syncLink();
-  select(field);
-  for (const button of buttons)
-    button.addEventListener('click', () => select(button.dataset.field));
-  slider.addEventListener('input', () => {
-    syncLink();
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(update);
-  });
-  document.getElementById('static-wing').hidden = true;
-  document.getElementById('preview').hidden = false;
-  document.getElementById('try-angle').hidden = false;
+export function paintWing(canvas, result, field, legend) {
+  const [min, max] = field === 'speed' ? ['20', '70 m/s'] : [num(-1.5), '+1 Cₚ'];
+  legend.firstElementChild.textContent = min;
+  legend.lastElementChild.textContent = max;
+  legend.querySelector('i').style.background =
+    'linear-gradient(90deg, ' + palettes[field].map((c) => 'rgb(' + c + ')').join(',') + ')';
+  canvas.setAttribute('aria-label', field === 'speed' ? t('home.speedMap') : t('home.pressureMap'));
+  draw(canvas, result.data, field);
 }
-
-// The original field and a direct, usable link remain if the asset cannot load.
-start().catch((error) => console.warn('Wing preview unavailable', error));

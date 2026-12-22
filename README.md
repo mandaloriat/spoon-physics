@@ -1,6 +1,6 @@
 # Spoon Physics
 
-**Interactive problems. Computed fields. Checkable answers.**
+**At zero degrees, is lift zero?**
 
 An interactive laboratory for exploring physical phenomena by changing geometries, materials
 and boundary conditions, with fast previews and FEniCSx computations.
@@ -9,7 +9,7 @@ and boundary conditions, with fast previews and FEniCSx computations.
 [Apri in italiano](https://lab.andolfatto.eu/?lang=it) ·
 [Run locally](#quick-start)
 
-**How close can you get to 800 N/m of lift?** Move the angle slider and switch between
+Move the angle slider to zero and switch between
 speed and pressure. Open the wind tunnel to take your angle into the experiment.
 Press **Compute** to check the preview against a new calculation, then reshape the profile
 and compare runs.
@@ -39,6 +39,33 @@ which supersedes part of
 [ADR-011](docs/architecture-decisions.md#adr-011--english-throughout-site-included).
 
 ---
+
+## A fifteen-minute lesson
+
+Open [class mode](https://lab.andolfatto.eu/?class=1) and choose a question.
+**Copy class link** shares the current setup, language and input value with students.
+The student view starts with the reading covered and leaves out teacher notes.
+This is a presentation choice. There are no accounts or access controls.
+
+1. Give each student two minutes to predict the result. **Print worksheet** produces one
+   A4 page with a trial table and room for a reasoned prediction.
+2. Work in pairs for eight minutes. Reveal and record each reading, then change just one
+   variable. Two different readings start a scatter plot. Use **Download CSV** to keep them.
+3. Discuss for five minutes. Ask for two readings that support or challenge the prediction.
+   Open the full experiment to change another variable.
+
+| Question | Change | Read |
+|---|---|---|
+| When does lift change sign? | Angle from −4° to 8° | Lift per metre of wing |
+| Does doubling truss height halve the deflection? | Height from 1 to 6 m | Linear elastic deflection. Every preset exceeds a member design limit. |
+| Do more fins always cool better? | 1 to 20 fins on a fixed base | Peak metal temperature in still air. The colour scale adjusts to each section. |
+| Does doubling the gap halve the capacitance? | Mirror gap from 60 to 180 µm | Capacitance including fringing |
+
+The notebook stores the selected inputs in the browser tab and regenerates readings from
+the current data. No measurements or names are submitted to the server. In private browsing
+without storage, keep the page open until exporting. The three additional experiments use
+44 precomputed runs of the lab's own adapters. Each slider stop has its own solve.
+The sensor drawing is schematic. The bridge and heat sink show computed fields.
 
 ## Current challenges
 
@@ -610,6 +637,8 @@ ruff check .               # lint
 mypy                       # type check
 ./scripts/check-pins.sh    # every Fenix Spoon reference agrees
 npm run check:i18n         # the two languages agree, and the pages ask for keys that exist
+python scripts/make-lessons.py         # regenerate 44 trials from scripts/lesson-inputs.json
+npx prettier --write frontend/assets/lessons.json
 python scripts/make-wing-preview.py   # regenerate the wind tunnel after building the pinned widgets
 ./scripts/make-thumbnails.py   # regenerate the homepage cards from real solves
 
