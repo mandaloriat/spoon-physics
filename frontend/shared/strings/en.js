@@ -285,6 +285,64 @@ export default {
 
   /* ------------------------------------------------------------------------- the home page */
 
+  flutter: {
+    title: 'Flutter · Spoon Physics',
+    link: 'Flutter of a flexible wing',
+    question: 'When does the wing start to flutter?',
+    lede: 'At 45 m/s, compare the original spring with one that is 20% stiffer. In which case do the oscillations die out?',
+    loading: 'Loading the section model…',
+    failed: 'Could not load the model. Reload the page to try again.',
+    section: 'Wind from the left',
+    figure:
+      'Wing section moving vertically and rotating about the blue pivot. The orange diamond marks the centre of mass.',
+    scale: 'Motion ×2',
+    play: 'Play',
+    pause: 'Pause',
+    reset: 'Reset',
+    time: 'Time in seconds',
+    rate: 'Playback rate',
+    limit:
+      'Trace ends at the small-motion cutoff of 8° pitch or 75 mm plunge. The linear model cannot predict the final amplitude.',
+    wind: 'Airspeed',
+    below: 'Below',
+    at: 'At onset',
+    above: 'Above',
+    stiffness: 'Torsional stiffness',
+    damping: 'Structural damping',
+    initial: 'Initial pitch',
+    onset: 'Flutter speed',
+    frequency: 'Mode frequency',
+    growth: 'Growth rate',
+    read: 'Follow the motion',
+    pitch: 'Pitch (°) · time (s)',
+    plunge: 'Plunge (mm) · time (s)',
+    phase: 'Pitch rate (°/s) · pitch (°)',
+    sweep: 'Growth (1/s) · airspeed (m/s)',
+    modes: 'Frequency and damping of both modes',
+    pair: 'Mode',
+    freq: 'Frequency',
+    ratio: 'Damping',
+    modal:
+      'The two oscillatory pairs are sorted by growth at this speed. Frequency is in Hz and growth in 1/s. The dashed line marks the first crossing of zero growth. The two real wake poles remain stable.',
+    model: 'Model, assumptions and reference',
+    explain:
+      'The blue pivot moves down with positive h. Positive pitch raises the nose. The orange diamond is the centre of mass. Air loads couple the two motions. The wake responds with a delay, so the air can feed energy into the vibration.',
+    conditions:
+      'Chord 1 m, pivot at 40% of chord, mass centre at 45%. Uncoupled reference frequencies are 16 and 40 rad/s. Stiffness is relative to the reference torsional spring. The structural damping ratio applies to both uncoupled coordinates. Release from rest with zero wake states.',
+    bounds:
+      'Linear section in incompressible flow with the two-lag Jones approximation to Wagner’s function. Six seconds at 120 samples/s. The speed is specific to this teaching model. It excludes stall, structural limits and nonlinear saturation.',
+    source: 'Compare with the Aeroelasticity.jl typical section',
+    stable: 'Damped',
+    neutral: 'Neutral',
+    unstable: 'Flutter',
+    stableNote:
+      'The oscillations die out. In the phase plot the motion spirals towards the origin. Change the initial pitch and check whether the flutter speed moves.',
+    neutralNote:
+      'After the transient a periodic component persists. Its amplitude depends on the initial disturbance. This linear system has no attracting limit cycle.',
+    unstableNote:
+      'The least damped oscillation grows. Keep the same speed and increase torsional stiffness. Does the growth rate change sign?',
+  },
+
   embed: {
     publish: 'Embed the heat sink',
     title: 'Interactive heat sink · Spoon Physics',

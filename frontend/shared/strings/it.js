@@ -291,6 +291,64 @@ export default {
 
   /* -------------------------------------------------------------------------- la home page */
 
+  flutter: {
+    title: 'Flutter · Spoon Physics',
+    link: 'Flutter di un’ala flessibile',
+    question: 'Quando entra in flutter l’ala?',
+    lede: 'A 45 m/s, confronta la molla di partenza con una più rigida del 20%. In quale caso si smorzano le oscillazioni?',
+    loading: 'Caricamento del modello…',
+    failed: 'Impossibile caricare il modello. Ricarica la pagina per riprovare.',
+    section: 'Vento da sinistra',
+    figure:
+      'Sezione alare che trasla verticalmente e ruota attorno al perno azzurro. Il rombo arancio indica il baricentro.',
+    scale: 'Moto ×2',
+    play: 'Avvia',
+    pause: 'Pausa',
+    reset: 'Riparti',
+    time: 'Tempo in secondi',
+    rate: 'Velocità di riproduzione',
+    limit:
+      'La traccia si ferma al limite scelto per i piccoli movimenti, 8° o 75 mm. Il modello lineare non prevede l’ampiezza finale.',
+    wind: 'Velocità dell’aria',
+    below: 'Sotto',
+    at: 'Alla soglia',
+    above: 'Sopra',
+    stiffness: 'Rigidezza torsionale',
+    damping: 'Smorzamento strutturale',
+    initial: 'Angolo iniziale',
+    onset: 'Soglia di flutter',
+    frequency: 'Frequenza del modo',
+    growth: 'Tasso di crescita',
+    read: 'Leggi il moto',
+    pitch: 'Beccheggio (°) · tempo (s)',
+    plunge: 'Spostamento verticale (mm) · tempo (s)',
+    phase: 'Velocità angolare (°/s) · angolo (°)',
+    sweep: 'Crescita (1/s) · velocità dell’aria (m/s)',
+    modes: 'Frequenza e smorzamento dei due modi',
+    pair: 'Modo',
+    freq: 'Frequenza',
+    ratio: 'Smorzamento',
+    modal:
+      'Le due coppie di autovalori oscillanti sono ordinate per crescita alla velocità scelta. Frequenza in Hz e crescita in 1/s. La verticale tratteggiata indica il primo passaggio per lo zero. I due autovalori reali della scia restano stabili.',
+    model: 'Modello, ipotesi e riferimento',
+    explain:
+      'Il perno azzurro scende quando h aumenta. Un angolo positivo solleva il bordo d’attacco. Il rombo arancio è il baricentro. Le forze aerodinamiche accoppiano i due moti. La scia risponde con ritardo e l’aria può cedere energia alla vibrazione.',
+    conditions:
+      'Corda 1 m, perno al 40% della corda e baricentro al 45%. Pulsazioni disaccoppiate di riferimento di 16 e 40 rad/s. La rigidezza è relativa alla molla torsionale di riferimento. Lo smorzamento si applica a entrambe le coordinate disaccoppiate. Rilascio da fermo con stati di scia nulli.',
+    bounds:
+      'Sezione lineare in flusso incomprimibile con due stati di scia secondo l’approssimazione di Jones della funzione di Wagner. Sei secondi a 120 campioni/s. La soglia vale per questo modello didattico, che esclude stallo, limiti strutturali e saturazione non lineare.',
+    source: 'Confronta la sezione di riferimento di Aeroelasticity.jl',
+    stable: 'Oscillazione smorzata',
+    neutral: 'Alla soglia',
+    unstable: 'Flutter',
+    stableNote:
+      'Le oscillazioni si spengono. Nel piano delle fasi la traiettoria tende all’origine. Cambia l’angolo iniziale e controlla se si sposta la soglia.',
+    neutralNote:
+      'Dopo il transitorio rimane un’oscillazione periodica. L’ampiezza dipende dal disturbo iniziale. Il modello lineare non ha un ciclo limite attrattivo.',
+    unstableNote:
+      'L’oscillazione meno smorzata cresce. Mantieni la velocità e aumenta la rigidezza torsionale. Il tasso di crescita cambia segno?',
+  },
+
   embed: {
     publish: 'Incorpora il dissipatore',
     title: 'Dissipatore interattivo · Spoon Physics',

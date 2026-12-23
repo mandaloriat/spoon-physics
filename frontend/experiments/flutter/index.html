@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="flutter.title">Flutter · Spoon Physics</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/shared/lab.css">
+  <link rel="stylesheet" href="/shared/journal.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body class="journal">
+<div id="header"></div>
+<main>
+  <h1 data-i18n="flutter.question">When does the wing start to flutter?</h1>
+  <p class="lede" data-i18n="flutter.lede"></p>
+  <p role="status" id="loading" data-i18n="flutter.loading">Loading the section model…</p>
+  <div id="lab" hidden>
+    <div class="bench-grid">
+      <div>
+        <div class="instrument">
+          <div class="readout"><span data-i18n="flutter.section"></span><strong id="state" aria-live="polite"></strong></div>
+          <svg id="stage" viewBox="0 0 640 314" role="img" data-i18n-attr="aria-label:flutter.figure">
+            <defs>
+              <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#28444c"/></pattern>
+              <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#779099"/></pattern>
+              <path id="foil" d="M-148 0 C-148 -32 -51 -30 41 -18 Q140 -7 222 0 Q140 7 41 18 C-51 30 -148 32 -148 0Z"/>
+            </defs>
+            <rect width="640" height="314" fill="url(#grid)"/>
+            <g stroke="#87cbd2" stroke-width="2" fill="none"><path d="M16 130H86l-8 -5m8 5-8 5 M16 157H86l-8 -5m8 5-8 5 M16 184H86l-8 -5m8 5-8 5"/></g>
+            <path d="M100 157H620 M290 20V294" stroke="#78939c" stroke-dasharray="6 6"/>
+            <path d="M254 11H326V19H254Z" fill="url(#hatch)"/>
+            <path d="M254 19H326" stroke="#bad1d3" stroke-width="2"/>
+            <path id="spring" fill="none" stroke="#bad1d3" stroke-width="2"/>
+            <use href="#foil" transform="translate(290 157)" stroke="#97b1b5" stroke-dasharray="5 5" fill="none"/>
+            <g id="wing" transform="translate(290 157)">
+              <use href="#foil" fill="#ecf1e9" stroke="#fff" stroke-width="2"/>
+              <path d="M-148 0 H222" stroke="#42565c" stroke-dasharray="4 4"/>
+              <circle r="9" stroke="#142c34" stroke-width="3" fill="#7edadd"/>
+              <path d="M18.5 -6l6 6-6 6-6 -6Z" fill="#b63a12"/>
+            </g>
+          </svg>
+          <div class="readout small"><span id="height"></span><span id="pitch"></span><span data-i18n="flutter.scale"></span></div>
+        </div>
+        <div id="playback">
+          <button id="play"></button><button id="reset" data-i18n="flutter.reset"></button>
+          <input type="range" min="0" step="1" value="0" id="clock" data-i18n-attr="aria-label:flutter.time">
+          <span id="time"></span>
+          <select id="rate" data-i18n-attr="aria-label:flutter.rate"><option value="0.1">× 0.1</option><option value="0.25" selected>× 0.25</option><option value="1">× 1</option></select>
+        </div>
+        <p id="limit" hidden data-i18n="flutter.limit"></p>
+      </div>
+      <section id="controls">
+        <label for="wind"><span data-i18n="flutter.wind"></span><output id="speed"></output></label>
+        <input type="range" id="wind" min="5" max="50" step="1" value="45">
+        <div class="buttons"><button id="below" data-i18n="flutter.below"></button><button id="at" data-i18n="flutter.at"></button><button id="above" data-i18n="flutter.above"></button></div>
+        <label><span data-i18n="flutter.stiffness"></span><select id="stiffness"><option value="0.8">80%</option><option value="1" selected>100%</option><option value="1.2">120%</option></select></label>
+        <label><span data-i18n="flutter.damping"></span><select id="damping"><option value="0">0%</option><option value="0.01">1%</option><option value="0.02">2%</option></select></label>
+        <label><span data-i18n="flutter.initial"></span><select id="initial"><option value="0.5">0.5°</option><option value="1" selected>1°</option><option value="2">2°</option></select></label>
+        <dl>
+          <div><dt data-i18n="flutter.onset"></dt><dd id="threshold"></dd></div>
+          <div><dt data-i18n="flutter.frequency"></dt><dd id="frequency"></dd></div>
+          <div><dt data-i18n="flutter.growth"></dt><dd id="growth"></dd></div>
+        </dl>
+      </section>
+    </div>
+    <div class="heading">
+      <h2 data-i18n="flutter.read"></h2>
+      <button id="csv" data-i18n="desk.download"></button>
+    </div>
+    <div class="plots">
+      <figure><figcaption data-i18n="flutter.pitch"></figcaption><svg id="trace" role="img"></svg></figure>
+      <figure><figcaption data-i18n="flutter.plunge"></figcaption><svg id="plunge" role="img"></svg></figure>
+      <figure><figcaption data-i18n="flutter.phase"></figcaption><svg id="phase" role="img"></svg></figure>
+      <figure><figcaption data-i18n="flutter.sweep"></figcaption><svg id="sweep" role="img"></svg></figure>
+    </div>
+    <p id="interpret"></p>
+    <details><summary data-i18n="flutter.modes"></summary>
+      <table><thead><tr><th data-i18n="flutter.pair"></th><th data-i18n="flutter.freq"></th><th data-i18n="flutter.growth"></th><th data-i18n="flutter.ratio"></th></tr></thead><tbody id="pairs"></tbody></table>
+      <p data-i18n="flutter.modal"></p>
+    </details>
+  </div>
+  <details id="model"><summary data-i18n="flutter.model"></summary>
+    <p data-i18n="flutter.explain"></p><p data-i18n="flutter.conditions"></p>
+    <p data-i18n="flutter.bounds"></p>
+    <a href="https://flow.byu.edu/Aeroelasticity.jl/dev/examples/section-stability/" data-i18n="flutter.source"></a>
+  </details>
+</main>
+<div id="footer"></div>
+</body></html>
