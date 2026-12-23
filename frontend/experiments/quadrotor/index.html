@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="drone.title">Quadrotor · Spoon Physics</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/shared/lab.css">
+  <link rel="stylesheet" href="/shared/journal.css">
+  <link rel="stylesheet" href="/shared/flight.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body class="journal">
+<div id="header"></div>
+<main>
+  <h1 data-i18n="drone.question">Can you move sideways without losing height?</h1>
+  <p class="lede" data-i18n="drone.lede"></p>
+  <div id="lab" hidden>
+    <div class="flight-bench">
+      <section>
+        <div class="scope">
+          <div class="readings"><span id="bank"></span><span id="distance"></span><span id="height"></span></div>
+          <svg id="stage" viewBox="0 0 640 342" role="img" data-i18n-attr="aria-label:drone.figure">
+            <defs>
+              <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#32545c" stroke-width="1.5"/></pattern>
+              <g id="motor">
+                <path d="M-17 2V-16L-13 -21H13L17 -16V2L12 8H-12Z" fill="#9dbcc0" stroke="#102e36" stroke-width="3"/>
+                <rect x="-16" y="-13" width="32" height="9" fill="#28464d"/>
+                <ellipse cy="-23" rx="76" ry="5" fill="#b0e8e4" opacity=".38"/>
+                <path d="M-73 -24Q-68 -28 -17 -25L0 -23L73 -23Q63 -19 20 -21L0 -22Z" fill="#e1f4ef"/>
+                <rect x="-6" y="-29" width="12" height="9" rx="4" fill="#f3f0e2"/>
+              </g>
+              <path id="arrow" d="M0 0L-7 12L7 12Z"/>
+            </defs>
+            <rect width="640" height="342" fill="url(#grid)"/>
+            <g id="level" stroke="#bed7db" stroke-dasharray="7 6"><path d="M0 0H640"/></g>
+            <g transform="translate(320 171)">
+              <g id="vehicle">
+                <path d="M-139 -5L-40 1H40L139 -5V5L35 16H-35L-139 5Z" fill="#c6d5d3" stroke="#102e36" stroke-width="3"/>
+                <use href="#motor" x="-136"/><use href="#motor" x="136"/>
+                <path d="M-23 13L-44 43H-58M23 13L44 43H58" stroke="#d7e3de" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <rect id="cargo" x="-26" y="12" width="52" height="23" rx="3" fill="#efae68" stroke="#102e36" stroke-width="2"/>
+                <path d="M-58 -5L-38 -23H38L58 -5L46 12L25 20H-25L-46 12Z" fill="#f4f1e4" stroke="#102e36" stroke-width="3"/>
+                <path d="M-46 -5L-28 -13H28L46 -5L40 6H-40Z" fill="#31515c"/>
+                <circle cy="-3" r="13" fill="#132933" stroke="#92afae" stroke-width="3"/>
+                <circle cy="-3" r="5" fill="#70d7d4"/>
+                <path d="M-104 1L-80 3M80 3L104 1" stroke="#ca4d22" stroke-width="5"/>
+                <g transform="translate(-136 -31)" fill="#78e6e1"><path id="leftLine" stroke="#78e6e1" stroke-width="4"/><use href="#arrow" id="leftTip"/></g>
+                <g transform="translate(136 -31)" fill="#78e6e1"><path id="rightLine" stroke="#78e6e1" stroke-width="4"/><use href="#arrow" id="rightTip"/></g>
+              </g>
+              <g fill="#ffab70"><path id="weightLine" stroke="#ffab70" stroke-width="4"/><use href="#arrow" id="weightTip"/></g>
+            </g>
+          </svg>
+          <div class="readings"><span id="thrust"></span><span id="weight"></span></div>
+        </div>
+        <div class="transport">
+          <button id="play" data-i18n="flight.play"></button>
+          <button id="tilted" data-i18n="drone.inspect"></button>
+          <input type="range" min="0" step="1" value="0" id="clock" data-i18n-attr="aria-label:flight.time">
+          <output id="time" for="clock" aria-live="off"></output>
+          <select id="rate" data-i18n-attr="aria-label:flight.rate"><option value="0.5">× 0.5</option><option value="1" selected>× 1</option><option value="2">× 2</option></select>
+        </div>
+        <p id="outcome" role="status"></p>
+        <p id="geometry" data-i18n="drone.geometry"></p>
+      </section>
+      <section id="controls">
+        <label for="tilt"><span data-i18n="drone.tilt"></span><output id="target" for="tilt"></output></label>
+        <input id="tilt" type="range" min="0" max="40" step="5" value="25">
+        <label><span data-i18n="drone.duration"></span><select id="duration"><option value="1">1 s</option><option value="1.5" selected>1.5 s</option><option value="2">2 s</option></select></label>
+        <label><span data-i18n="drone.payload"></span><select id="payload"><option value="0">0 g</option><option value="200">200 g</option><option value="400">400 g</option><option value="600">600 g</option><option value="800">800 g</option></select></label>
+        <label><span data-i18n="drone.gust"></span><select id="gust"><option value="0" data-i18n="drone.none"></option><option value="1">1 N</option><option value="2">2 N</option></select></label>
+        <label><span data-i18n="drone.strategy"></span><select id="mode"><option value="fixed" data-i18n="drone.fixed"></option><option value="cosine" data-i18n="drone.cosine"></option><option value="hold" data-i18n="drone.hold"></option></select></label>
+        <div class="peak"><span data-i18n="drone.loss"></span><strong id="loss"></strong></div>
+        <div class="peak"><span data-i18n="drone.required"></span><strong id="required"></strong></div>
+        <p id="comparison" aria-live="polite"></p>
+        <button id="toggle"></button>
+      </section>
+    </div>
+    <div class="views">
+      <button id="base" data-i18n="drone.base"></button>
+      <button id="disturbance" data-i18n="drone.disturbance"></button>
+      <button id="heavy" data-i18n="drone.heavy"></button>
+      <button id="csv" data-i18n="drone.csv"></button>
+    </div>
+    <p id="guide"></p>
+    <div class="plots">
+      <figure><figcaption id="heightPlotLabel"></figcaption><div id="heightPlotValues" class="measure"></div><svg id="heightPlot" role="img"></svg></figure>
+      <figure><figcaption id="forceLabel" data-i18n="drone.force"></figcaption><div id="forceValues" class="measure"></div><svg id="force" role="img"></svg></figure>
+      <figure><figcaption id="rollLabel" data-i18n="drone.roll"></figcaption><div id="rollValues" class="measure"></div><svg id="roll" role="img"></svg></figure>
+      <figure><figcaption id="motorsLabel" data-i18n="drone.motors"></figcaption><div id="motorsValues" class="measure"></div><svg id="motors" role="img"></svg></figure>
+    </div>
+    <h2 data-i18n="drone.compare"></h2>
+    <table>
+      <thead><tr><th data-i18n="drone.strategy"></th><th data-i18n="drone.error"></th><th data-i18n="drone.travel"></th><th data-i18n="drone.limit"></th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+    <p data-i18n="drone.interpret"></p>
+  </div>
+  <details id="model">
+    <summary data-i18n="flight.model"></summary>
+    <p id="margin"></p>
+    <p data-i18n="drone.controls"></p>
+    <p data-i18n="drone.limits"></p>
+    <a href="https://underactuated.mit.edu/acrobot.html" data-i18n="drone.source"></a>
+  </details>
+</main>
+<div id="footer"></div>
+</body></html>

@@ -1,0 +1,87 @@
+#thrust {
+  color: #78e6e1;
+}
+#weight {
+  color: #ffb182;
+}
+#controls label[for='tilt'] {
+  border: 0;
+  padding-bottom: 0;
+}
+#target {
+  font: normal 27px var(--book);
+  color: var(--accent);
+}
+#tilt {
+  cursor: pointer;
+  accent-color: var(--accent);
+  height: 32px;
+  margin: 0;
+  width: 100%;
+}
+#controls label:nth-child(3) {
+  border-top: 1px solid var(--line);
+}
+#controls .peak {
+  margin-top: 12px;
+}
+#controls .peak strong {
+  font-size: 23px;
+}
+#required:not(.over) {
+  color: var(--ink);
+}
+#results [aria-current] {
+  background: var(--surface-sunken);
+  font-weight: 600;
+}
+#lab :is(th, td):first-child {
+  width: 32%;
+}
+#lab :is(th, td):last-child {
+  width: 19%;
+}
+#lab td:not(:first-child) {
+  white-space: nowrap;
+}
+#lab .views button {
+  padding-inline: 10px;
+}
+#motors polyline.slow {
+  stroke-dasharray: 6 3;
+}
+@media (max-width: 570px) {
+  #lab .views button {
+    padding-inline: 6px;
+  }
+  #lab #csv {
+    flex-basis: 100%;
+  }
+  .readings {
+    font-size: 12px;
+  }
+  #lab td,
+  #lab th {
+    padding: 9px 2px;
+  }
+  #lab td:first-child {
+    hyphens: auto;
+  }
+}
+#outcome {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font-weight: 600;
+}
+@media (max-width: 570px) {
+  #lab :is(td, th):first-child {
+    width: 37%;
+  }
+  #lab :is(td, th):last-child {
+    width: 17%;
+  }
+  #lab :is(td, th):nth-child(2) {
+    width: 25%;
+  }
+}

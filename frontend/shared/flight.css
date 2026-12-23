@@ -1,0 +1,316 @@
+#lab {
+  font-variant-numeric: tabular-nums;
+  margin-top: 30px;
+}
+.flight-bench,
+.plots {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(314px, 1fr);
+  gap: clamp(22px, 4vw, 48px);
+}
+.scope {
+  background: #102e36;
+  color: #f6faf8;
+}
+#lab svg {
+  display: block;
+  width: 100%;
+}
+.readings,
+#controls label,
+.peak,
+.views {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.readings {
+  font-size: clamp(13px, 1.3vw, 16px);
+  padding: 14px 18px;
+  flex-wrap: wrap;
+}
+.readings strong {
+  font-weight: 500;
+}
+.transport {
+  display: grid;
+  grid-template-columns: auto auto minmax(60px, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+}
+#lab button,
+#lab select {
+  border: 1px solid var(--line-strong);
+  font-size: 15px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink);
+  padding: 7px 12px;
+  width: auto;
+  min-height: 40px;
+}
+#lab button:hover {
+  border-color: var(--ink);
+  text-decoration: none;
+  background: var(--surface-sunken);
+}
+#lab #play,
+#lab [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+#lab #play {
+  min-width: 80px;
+}
+#lab #play:hover,
+#lab [aria-pressed='true']:hover {
+  background: #28505a;
+}
+#time {
+  min-width: 66px;
+  text-align: right;
+  font-size: 15px;
+}
+#clock {
+  margin: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 36px;
+  accent-color: var(--accent);
+  min-width: 0;
+}
+#lab p,
+details p {
+  max-width: 83ch;
+  line-height: 1.55;
+}
+#geometry,
+#comparison {
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+#controls {
+  border-block: 2px solid var(--ink);
+  align-self: start;
+  padding-bottom: 15px;
+}
+#controls label {
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+}
+#controls select {
+  min-width: 120px;
+}
+.peak {
+  margin-top: 16px;
+  font-size: 16px;
+}
+.peak strong {
+  color: var(--accent);
+  font: normal 26px var(--book);
+  white-space: nowrap;
+}
+#lab #toggle {
+  width: 100%;
+  margin-top: 12px;
+}
+.views {
+  justify-content: flex-start;
+  border-top: 1px solid var(--line-strong);
+  padding-top: 20px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+#lab #csv {
+  margin-left: auto;
+  color: var(--accent);
+  padding-inline: 0;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#guide {
+  margin-block: 14px 22px;
+}
+.plots {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 40px;
+}
+.plots figure {
+  margin: 0;
+}
+.plots figcaption {
+  font-size: 16px;
+}
+.plots svg {
+  margin-top: 6px;
+  cursor: crosshair;
+  overflow: visible;
+}
+.plots text {
+  fill: var(--ink-soft);
+  font: 14px var(--font-text);
+}
+.base {
+  stroke: var(--line-strong);
+}
+.gridline {
+  stroke: var(--line);
+  stroke-dasharray: 3 3;
+}
+.plots polyline {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.signal {
+  color: #11667a;
+}
+.slow {
+  color: var(--accent);
+}
+.reference {
+  color: #63686f;
+  stroke-dasharray: 5 4;
+}
+.cursor {
+  stroke: var(--ink);
+  stroke-opacity: 0.55;
+}
+.plots circle {
+  fill: currentColor;
+}
+#lab h2 {
+  margin: 28px 0 12px;
+  font-size: 30px;
+}
+#lab table {
+  width: 100%;
+  font-size: 16px;
+  table-layout: fixed;
+  margin-bottom: 12px;
+}
+#lab th,
+#lab td {
+  padding: 10px 4px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+#lab th {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+#lab :is(th, td):first-child {
+  text-align: left;
+}
+#lab :is(th, td):last-child {
+  width: 16%;
+}
+#model {
+  margin: 22px 0 44px;
+  border-top: 1px solid var(--line-strong);
+  padding: 16px 0;
+}
+summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+@media (max-width: 910px) {
+  .flight-bench,
+  .plots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #controls label {
+    padding-block: 6px;
+  }
+}
+@media (max-width: 570px) {
+  .readings {
+    padding: 10px 8px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .transport {
+    grid-template-columns: 1fr auto auto auto;
+    gap: 5px;
+  }
+  #clock {
+    grid-row: 1;
+    grid-column: 1/-1;
+  }
+  #lab #play {
+    min-width: 0;
+  }
+  #lab button,
+  #lab select {
+    font-size: 14px;
+    padding-inline: 6px;
+  }
+  #lab .views button:not(#csv) {
+    flex: 1;
+  }
+  #lab #csv {
+    margin-left: 0;
+  }
+  #controls label,
+  .peak,
+  .plots figcaption {
+    font-size: 15px;
+  }
+  #time {
+    min-width: 55px;
+    font-size: 13px;
+  }
+  #lab table {
+    font-size: 14px;
+  }
+  .plots text {
+    font-size: 16px;
+  }
+  #lab h2 {
+    font-size: 25px;
+  }
+}
+.measure {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 15px;
+  margin-top: 8px;
+  color: var(--ink-soft);
+}
+.measure span:first-child {
+  margin-right: auto;
+}
+.measure span:not(:first-child)::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  margin-right: 6px;
+  border-top: 2px solid currentColor;
+  vertical-align: middle;
+}
+.measure span.reference::before {
+  border-top-style: dashed;
+}
+@media (max-width: 570px) {
+  #lab #csv {
+    flex-basis: 100%;
+    text-align: right;
+  }
+  #lab table {
+    font-size: 13px;
+  }
+  #lab :is(th, td):last-child {
+    width: 18%;
+  }
+  .plots figcaption {
+    min-height: 0;
+  }
+}
