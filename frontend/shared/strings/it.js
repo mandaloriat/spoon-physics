@@ -291,6 +291,71 @@ export default {
 
   /* -------------------------------------------------------------------------- la home page */
 
+  drone: {
+    pass: 'Entro i 20 cm. Scostamento massimo {value} cm.',
+    miss: 'Oltre i 20 cm. Scostamento massimo {value} cm.',
+    title: 'Volo del quadricottero · Spoon Physics',
+    link: 'Meccanica di volo del quadricottero',
+    question: 'Quanto scende un drone quando si inclina?',
+    lede: 'Parti in volo stazionario. Inclina il drone di 25° per spostarti a destra, poi riportalo in piano. Riesci a restare entro 20 cm dalla quota iniziale?',
+    figure:
+      'Vista frontale del quadricottero. Le frecce azzurre seguono la spinta delle coppie di rotori. Il peso è in arancio.',
+    lift: 'Spinta verticale {value} N',
+    weight: 'Peso {value} N',
+    inspect: 'A metà',
+    geometry:
+      'La vista segue il drone. Ogni quadretto vale 1 m, il drone è ingrandito. Le spinte azzurre si inclinano con i rotori. Il peso, in arancio, resta verticale.',
+    tilt: 'Inclinazione richiesta',
+    duration: 'Durata del comando',
+    payload: 'Carico utile',
+    gust: 'Forza verso il basso',
+    none: 'Nessuna',
+    strategy: 'Controllo della spinta',
+    fixed: 'Spinta costante',
+    cosine: 'Compensazione',
+    hold: 'Mantieni quota',
+    loss: 'Perdita massima di quota',
+    required: 'Spinta per restare in quota',
+    beyond:
+      'Servono più dei 20 N disponibili. Con questo carico, oltre {angle}° il drone perde quota anche a piena spinta.',
+    clipped:
+      'Il limite statico è {angle}°. Durante la manovra il comando raggiunge il limite dei motori.',
+    available:
+      'Con questo carico i 20 N disponibili bastano fino a {angle}° di inclinazione costante, senza disturbi.',
+    enable: 'Prova il mantenimento di quota',
+    disable: 'Ripeti a spinta costante',
+    base: 'Traslazione',
+    disturbance: 'Disturbo',
+    heavy: 'Pieno carico',
+    csv: 'Scarica CSV',
+    baseGuide:
+      'Dopo mezzo secondo il drone si inclina. Confronta la spinta verticale con il peso. Quando il drone torna in piano ha già smesso di scendere?',
+    gustGuide:
+      'Tra 1 e 1,5 s una forza spinge il drone verso il basso. Confronta la compensazione della sola inclinazione con il mantenimento di quota.',
+    heavyGuide:
+      'Riduci il carico o l’inclinazione. Quando torna possibile sostenere il peso? Osserva la spinta delle due coppie di rotori.',
+    seek: 'Tocca un grafico per fermarti in un punto.',
+    track: 'Variazione di quota (m) · {name} (tratteggio)',
+    force: 'Spinta verticale e carico totale tratteggiato (N)',
+    roll: 'Rollio e comando tratteggiato (°)',
+    motors: 'Spinta per coppia (N) · sinistra in blu, destra in arancio',
+    compare: 'Stessa manovra, tre strategie',
+    error: 'Massimo |Δh|',
+    travel: 'Distanza in 6 s',
+    limit: 'Limite motori',
+    yes: 'Sì',
+    no: 'No',
+    interpret:
+      'Per la prova dei 20 cm conta lo scostamento massimo in entrambe le direzioni. L’ultima colonna segnala se il comando richiesto ha superato i limiti anche solo durante la rotazione.',
+    margin:
+      'Il peso è {weight} N. A inclinazione costante φ, senza disturbi, serve una spinta pari al peso diviso per cos φ, qui {thrust} N. Quattro rotori da 5 N consentono al massimo {angle}° in equilibrio verticale.',
+    controls:
+      'La prima strategia richiede una spinta pari al peso. La seconda compensa l’angolo misurato. La terza corregge anche quota e velocità verticale. Tutte danno priorità al rollio quando i motori raggiungono il limite. La forza aggiuntiva agisce per mezzo secondo a partire da 1 s.',
+    limits:
+      'Modello didattico nel piano verticale. Massa a vuoto 1 kg, carico al centro, resistenza lineare e ritardo dei motori di 45 ms. La quota è relativa al punto di partenza. Sono esclusi terreno, imbardata, beccheggio e consumo della batteria. I parametri sono illustrativi.',
+    source: 'Equazioni di riferimento · MIT, Underactuated Robotics',
+  },
+
   flight: {
     title: 'Dinamica longitudinale · Spoon Physics',
     link: 'Dinamica longitudinale del velivolo',

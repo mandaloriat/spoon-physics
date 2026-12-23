@@ -1,34 +1,17 @@
 import { mountChrome } from '/shared/components.js';
-import { language, num, t } from '/shared/i18n.js';
+import { num, t } from '/shared/i18n.js';
 import { asCsv, simulate, validate, windows } from './model.js';
-import { plot } from './plots.js';
+import { flightPlots } from './plots.js';
+import { playback, fmt, downloadFlight, shareFlight } from '/shared/flight-playback.js';
 
 mountChrome('longitudinal', { details: '#model' });
 const $ = (id) => document.getElementById(id);
 const label = (key, vars) => t(`flight.${key}`, vars);
-const fmt = (x, n = 2) => num(x, { minimumFractionDigits: n, maximumFractionDigits: n });
-const clock = $('clock');
 const keys = ['command', 'amplitude', 'duration', 'gain'];
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
-let model, params, points, baseline, cursors, view, frame, start;
-let playing = false;
+let model, params, points, baseline, cursors, view, player;
 
-function save() {
-  const url = new URL(location.href);
-  url.searchParams.set('lang', language);
-  for (const key of keys) url.searchParams.set(key, $(key).value);
-  url.searchParams.set('view', view);
-  history.replaceState(null, '', url);
-  for (const link of document.querySelectorAll('.lang-switch a')) {
-    url.searchParams.set('lang', link.lang);
-    link.href = url.href;
-  }
-}
 function show(index) {
   const p = points[index];
-  clock.value = index;
-  $('time').textContent = fmt(p.time) + ' s';
-  clock.setAttribute('aria-valuetext', $('time').textContent);
   $('speed').textContent = fmt(p.speed) + ' m/s';
   $('height').textContent = 'Δh ' + fmt(p.height) + ' m';
   for (const [id, symbol] of [
@@ -43,74 +26,18 @@ function show(index) {
   $('tail').setAttribute('transform', `rotate(${-p.elevator} -137 -6)`);
   for (const draw of cursors) draw(index);
 }
-function stop() {
-  playing = false;
-  cancelAnimationFrame(frame);
-  $('play').textContent = label('play');
-}
-function seek(i) {
-  stop();
-  show(i);
-}
-function animate(now) {
-  if (!playing) return;
-  const step = (1000 * model.dt) / Number($('rate').value);
-  if (start === null) start = now - clock.valueAsNumber * step;
-  const end = Number(clock.max);
-  const i = Math.min(end, Math.max(0, Math.round((now - start) / step)));
-  show(i);
-  if (i === end) stop();
-  else frame = requestAnimationFrame(animate);
-}
-function play() {
-  if (clock.value === clock.max) show(0);
-  playing = true;
-  start = null;
-  $('play').textContent = label('pause');
-  frame = requestAnimationFrame(animate);
-}
 function drawWindow(name) {
-  stop();
   view = name;
   const short = view === 'short';
   const end = Math.round(windows[view] / model.dt);
-  clock.max = end;
   for (const key of Object.keys(windows)) $(key).setAttribute('aria-pressed', String(key === view));
   $('guide').textContent =
     label(short ? 'shortGuide' : params.command === 'doublet' ? 'doubletGuide' : 'longGuide') +
     ' ' +
     label(params.gain ? 'overlay' : 'single');
-  const chart = (id, key) => {
-    $(id + 'Label').textContent = label(key);
-    const traces = [{ data: points, key, style: 'signal' }];
-    if (params.gain) traces.unshift({ data: baseline, key, style: 'reference' });
-    return plot(id, traces, end, seek, key === 'speed' ? model.speed : 0);
-  };
-  cursors = [
-    chart('first', short ? 'q' : 'height'),
-    chart('second', short ? 'alpha' : 'speed'),
-    plot(
-      'input',
-      [
-        { data: points, key: 'pilot', style: 'reference', steps: true },
-        { data: points, key: 'elevator', style: 'signal', steps: true },
-      ],
-      end,
-      seek,
-    ),
-    plot(
-      'modes',
-      [
-        { data: points, key: 'fast', style: 'signal' },
-        { data: points, key: 'slow', style: 'slow' },
-      ],
-      end,
-      seek,
-    ),
-  ];
-  show(0);
-  save();
-  if (!motion.matches) play();
+  cursors = flightPlots({ short, end, points, baseline, seek: player.seek, speed: model.speed });
+  shareFlight({ ...params, view });
+  player.reset(end);
 }
 function update() {
   params = Object.fromEntries(
@@ -148,14 +75,6 @@ function update() {
   });
   drawWindow(view);
 }
-function download() {
-  const url = URL.createObjectURL(new Blob([asCsv(points, params)], { type: 'text/csv' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'longitudinal.csv';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 async function load() {
   const response = await fetch('./flight.json');
   if (!response.ok) throw new Error('Flight data unavailable');
@@ -180,21 +99,14 @@ async function load() {
     };
   }
   if (view === 'long') $('rate').value = '5';
-  $('play').onclick = () => (playing ? stop() : play());
+  player = playback(model.dt, show);
   $('release').onclick = () =>
-    seek(Math.round((params.duration * (params.command === 'doublet' ? 2 : 1)) / model.dt));
+    player.seek(Math.round((params.duration * (params.command === 'doublet' ? 2 : 1)) / model.dt));
   $('toggle').onclick = () => {
     $('gain').value = params.gain ? '0' : '0.06';
     update();
   };
-  $('rate').onchange = () => {
-    start = null;
-  };
-  $('csv').onclick = download;
-  clock.oninput = () => seek(clock.valueAsNumber);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stop();
-  });
+  $('csv').onclick = () => downloadFlight('longitudinal.csv', asCsv(points, params));
   update();
   $('loading').hidden = true;
   $('lab').hidden = false;

@@ -285,6 +285,69 @@ export default {
 
   /* ------------------------------------------------------------------------- the home page */
 
+  drone: {
+    pass: 'Within 20 cm. Peak deviation {value} cm.',
+    miss: 'Over 20 cm. Peak deviation {value} cm.',
+    title: 'Quadrotor flight · Spoon Physics',
+    link: 'Quadrotor flight mechanics',
+    question: 'How far does a drone drop when it tilts?',
+    lede: 'Start in a hover. Bank 25° to the right, then level out. Can you stay within 20 cm of the starting height?',
+    figure:
+      'Front view of the quadrotor. Cyan arrows follow the thrust of the rotor pairs. Weight is orange.',
+    lift: 'Vertical thrust {value} N',
+    weight: 'Weight {value} N',
+    inspect: 'Mid-tilt',
+    geometry:
+      'The view tracks the drone. Each grid square spans 1 m. The drone is enlarged. Cyan thrust arrows tilt with the rotors. The orange weight arrow stays vertical.',
+    tilt: 'Target bank angle',
+    duration: 'Command duration',
+    payload: 'Payload',
+    gust: 'Downward force',
+    none: 'None',
+    strategy: 'Thrust control',
+    fixed: 'Fixed thrust',
+    cosine: 'Tilt compensation',
+    hold: 'Altitude hold',
+    loss: 'Maximum drop',
+    required: 'Thrust for level flight',
+    beyond:
+      'The rotors can supply only 20 N. With this load the drone loses height beyond {angle}° even at full thrust.',
+    clipped: 'The steady limit is {angle}°. The motor demand hits a limit during the manoeuvre.',
+    available: 'At this load, 20 N can support a steady bank up to {angle}° in undisturbed flight.',
+    enable: 'Try altitude hold',
+    disable: 'Repeat at fixed thrust',
+    base: 'Sideways flight',
+    disturbance: 'Disturbance',
+    heavy: 'Full load',
+    csv: 'Download CSV',
+    baseGuide:
+      'The drone banks after half a second. Compare vertical thrust with weight. Has the descent stopped when the drone levels out?',
+    gustGuide:
+      'From 1 to 1.5 s an extra force pushes down. Compare tilt compensation with altitude hold.',
+    heavyGuide:
+      'Reduce payload or tilt. When can the rotors support the weight again? Watch the two rotor pairs.',
+    seek: 'Select a point on any plot to pause.',
+    track: 'Height change (m) · {name} (dashed)',
+    force: 'Vertical thrust and total downward load, dashed (N)',
+    roll: 'Bank angle and dashed command (°)',
+    motors: 'Pair thrust (N) · left in blue, right in orange',
+    compare: 'One manoeuvre, three strategies',
+    error: 'Peak |Δh|',
+    travel: 'Travel in 6 s',
+    limit: 'Motor limit',
+    yes: 'Yes',
+    no: 'No',
+    interpret:
+      'The 20 cm challenge counts the largest deviation in either direction. The last column flags any motor command outside the available range, even briefly during roll.',
+    margin:
+      'Weight is {weight} N. At steady bank φ without disturbances, the thrust needed equals weight divided by cos φ, here {thrust} N. Four 5 N rotors allow vertical balance up to {angle}°.',
+    controls:
+      'Fixed thrust requests the weight. Tilt compensation corrects for the measured bank angle. Altitude hold also corrects height and vertical speed. All three prioritise roll when motors reach their limits. The optional downward force lasts half a second from 1 s.',
+    limits:
+      'Teaching model in a vertical plane. Empty mass 1 kg, centred payload, linear drag and a 45 ms motor time constant. Height is relative to the starting point. Ground contact, yaw, pitch and battery drain are excluded. Parameters are illustrative.',
+    source: 'Reference equations · MIT, Underactuated Robotics',
+  },
+
   flight: {
     title: 'Longitudinal flight · Spoon Physics',
     link: 'Longitudinal flight dynamics',
