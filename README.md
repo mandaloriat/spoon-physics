@@ -115,7 +115,7 @@ The sensor drawing is schematic. The bridge and heat sink show computed fields.
 
 ## Current challenges
 
-Four challenges and two advanced labs are available. Each challenge
+Four challenges and three advanced labs are available. Each challenge
 runs the same loop — predict, try, improve, compare — and each states its mission twice: once in
 words, which is what the page shows, and once in the units an engineer would state it in, which
 stays in the model details. See [ADR-022](docs/architecture-decisions.md#adr-022--the-lab-is-a-set-of-challenges-and-the-explanation-comes-after-the-attempt).
@@ -126,6 +126,7 @@ stays in the model details. See [ADR-022](docs/architecture-decisions.md#adr-022
 | **[Build a bridge that holds](https://lab.andolfatto.eu/experiments/truss/)** — *statics* | A pin-jointed lattice by the direct stiffness method: build a truss across a gorge and carry the traffic on a steel budget, without buckling a member | **Available** — the one you draw |
 | **[How many fins do you actually need?](https://lab.andolfatto.eu/experiments/heatsink/)** — *heat transfer* | Conduction in a finned extrusion with convection and radiation at the surfaces: an optimum that is not "more". Solvable on the cross-section or, since protocol 1.17, on the whole body | **Available** |
 | **[Calibrate the gap sensor](https://lab.andolfatto.eu/experiments/sensor/)** — *electrostatics* | Fit a calibration curve for an annular electrode, then check sensitivity, linear range and the effect of mirror tilt | **Available** |
+| **[Longitudinal flight](https://lab.andolfatto.eu/experiments/longitudinal/)** — *flight dynamics* | Compare short-period and phugoid responses to a brief pull, then add a pitch damper. | **Advanced lab.** One flight, two timescales and a matched open-loop reference. [Classroom exercise and reference equations](docs/longitudinal.md) |
 | **[Flutter of a flexible wing](https://lab.andolfatto.eu/experiments/flutter/)** — *aeroelasticity* | Release a wing section and find the airspeed where pitch and plunge stop decaying. Change torsional stiffness at fixed wind. | **Advanced lab.** The browser advances a six-state linear model using maps built with Fenix Spoon. [Equations, checks and regeneration](docs/flutter.md) |
 | **[Magnetic field in a 2D section](https://lab.andolfatto.eu/experiments/solenoid/)** — *magnetostatics* | Vector potential for an out-of-plane current, on a grid fitted to the iron: carry a required flux on an ampere-turn budget without leaking it | **Advanced lab.** Written for readers who already know flux and magnetic circuits. Not a challenge: its mission is a flux in Wb/m, which has no outcome a student can picture. The electromagnet meant to replace it — pull a plate on a power budget — is specified and unbuilt |
 
@@ -345,6 +346,7 @@ frontend/             static site — no build step for the lab's own code
   assets/thumbnails/    one real solve per experiment, made by scripts/make-thumbnails.py
   experiments/airfoil/  the wind-tunnel exercise (index.html, app.js, content.json,
                         content.it.json)
+  experiments/longitudinal/  flight controls, modal response and generated state maps
   experiments/flutter/  pitch and plunge, response plots and generated state maps
   experiments/solenoid/ the magnetics experiment, same four files
   experiments/truss/    the bridge exercise, same four files, plus its own lattice editor

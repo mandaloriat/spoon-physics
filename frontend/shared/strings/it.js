@@ -291,6 +291,74 @@ export default {
 
   /* -------------------------------------------------------------------------- la home page */
 
+  flight: {
+    title: 'Dinamica longitudinale · Spoon Physics',
+    link: 'Dinamica longitudinale del velivolo',
+    question: 'Cosa succede quando lasci la barra?',
+    lede: 'Dai un breve comando a cabrare a 50 m/s. Dopo pochi secondi il muso sembra fermo. Eppure quota e velocità continuano a cambiare.',
+    loading: 'Caricamento del modello…',
+    failed: 'Modello di volo non disponibile. Ricarica la pagina per riprovare.',
+    figure:
+      'Vista laterale del velivolo. La linea arancio indica l’assetto, la freccia azzurra la direzione del volo.',
+    play: 'Avvia',
+    pause: 'Pausa',
+    release: 'Al rilascio',
+    time: 'Tempo in secondi',
+    rate: 'Velocità di riproduzione',
+    geometry:
+      'La linea arancio segue il muso (θ). La freccia azzurra segue la traiettoria (γ). La differenza è la variazione di incidenza Δα.',
+    command: 'Comando',
+    pull: 'Cabra',
+    push: 'Picchia',
+    doublet: 'Cabra e picchia',
+    amplitude: 'Ampiezza',
+    duration: 'Durata per impulso',
+    damper: 'Smorzatore di beccheggio',
+    off: 'Disattivato',
+    peak: 'Picco di |q|',
+    compare:
+      'Senza smorzatore, {value} °/s. A parità di comando il picco si riduce del {percent}%.',
+    try: 'Quanto si riduce la velocità di rotazione del muso se attivi lo smorzatore?',
+    enable: 'Prova con smorzatore',
+    disable: 'Ripeti senza smorzatore',
+    window: 'Finestra di osservazione',
+    shortView: 'Corto periodo · 5 s',
+    longView: 'Fugoide · 80 s',
+    csv: 'Scarica CSV · 80 s',
+    excursion: 'Picco di |Δh|',
+    doubletGuide:
+      'Passa da «Cabra e picchia» a «Cabra». Confronta i due picchi. Quale manovra cambia meno la quota? Quale fa ruotare il muso più in fretta?',
+    shortGuide:
+      'Nei primi secondi osserva come cambiano la velocità di beccheggio e l’incidenza. Passa poi alla fugoide per seguire lo stesso volo per 80 secondi.',
+    longGuide:
+      'Confronta massimi di quota e minimi di velocità. Quanto tempo passa fra due salite?',
+    overlay:
+      'Nei primi due grafici il tratteggio indica il volo senza smorzatore. Tocca una curva per fermare il tempo.',
+    single: 'Tocca un grafico per fermare il tempo.',
+    q: 'Velocità di beccheggio q (°/s)',
+    alpha: 'Variazione di incidenza Δα (°)',
+    height: 'Variazione di quota Δh (m)',
+    speed: 'Velocità V (m/s)',
+    input: 'Comando (tratteggio) e deflessione effettiva (°)',
+    split: 'Assetto θ (°) · corto periodo in blu, fugoide in arancio',
+    modal: 'Due ritmi nello stesso volo',
+    mode: 'Modo',
+    short: 'Corto periodo',
+    long: 'Fugoide',
+    period: 'Periodo',
+    half: 'T½',
+    meaning:
+      'Il periodo misura un’oscillazione completa. Il tempo di dimezzamento T½ indica quando l’ampiezza del singolo modo scende alla metà dopo il rilascio. ζ è il rapporto di smorzamento. Nell’ultimo grafico i due contributi si sommano per dare θ.',
+    model: 'Modello, convenzioni e riferimento',
+    conventions:
+      'Volo rettilineo orizzontale a 50 m/s, potenza invariata. Al rilascio, il comando del pilota torna a zero. Il comando è espresso come deflessione equivalente della superficie di coda, positiva con bordo d’uscita in basso. Nella manovra doppia i due impulsi sono opposti e durano lo stesso tempo.',
+    feedback:
+      'Lo smorzatore somma al comando del pilota il termine Kq. Il guadagno K è in secondi, q in gradi al secondo. È una retroazione ideale, senza ritardi né saturazione. Non mantiene la quota.',
+    limits:
+      'Modello lineare a quattro stati per piccole perturbazioni. Angoli e quota sono variazioni rispetto al volo iniziale. Il disegno è schematico. I risultati valgono solo attorno al punto di equilibrio scelto e non sono indicazioni di pilotaggio.',
+    source: 'Dati e autovalori di riferimento · Harry Smith, Aircraft Flight Mechanics',
+  },
+
   flutter: {
     title: 'Flutter · Spoon Physics',
     link: 'Flutter di un’ala flessibile',

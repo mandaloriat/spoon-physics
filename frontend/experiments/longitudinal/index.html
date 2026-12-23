@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="flight.title">Longitudinal flight · Spoon Physics</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/shared/lab.css">
+  <link rel="stylesheet" href="/shared/journal.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body class="journal">
+<div id="header"></div>
+<main>
+  <h1 data-i18n="flight.question">What happens when you let go?</h1>
+  <p class="lede" data-i18n="flight.lede"></p>
+  <p id="loading" role="status" data-i18n="flight.loading">Loading…</p>
+  <div id="lab" hidden>
+    <div class="flight-bench">
+      <section>
+        <div class="scope">
+          <div class="readings"><span>Piper PA-28-180</span><strong id="speed"></strong><strong id="height"></strong></div>
+          <svg id="stage" viewBox="0 0 640 248" role="img" data-i18n-attr="aria-label:flight.figure">
+            <defs>
+              <pattern id="grid" width="32" height="31" patternUnits="userSpaceOnUse"><path d="M32 0H0V31" fill="none" stroke="#28454d"/></pattern>
+            </defs>
+            <rect width="640" height="248" fill="url(#grid)"/>
+            <path d="M0 124H640 M320 16V232" stroke="#a9c5c6" stroke-dasharray="6 6"/>
+            <g id="plane" fill="#f3f0e2" stroke="#102e36" stroke-width="2" stroke-linejoin="round">
+              <!-- Side elevation, nose to the right. Origin at the reference axis. -->
+              <g transform="translate(320 124)">
+                <path d="M-166 -6L-186 -71L-170 -71L-128 -20L-112 -10Z"/>
+                <path fill="#d55c35" d="M-180 -60L-175 -43L-151 -43L-165 -60Z"/>
+                <path d="M-172 -10Q-98 -10 -54 -26L-32 -41Q-23 -47 1 -47L23 -46Q32 -46 65 -20L116 -16Q130 -13 132 0Q133 15 109 19L55 24L-16 24L-158 4Q-172 3 -172 -10Z"/>
+                <path fill="#325462" d="M-45 -25L-29 -38L-14 -39L-14 -22Z M-7 -39L14 -39L19 -21L-7 -21Z M21 -39Q30 -39 56 -20L26 -21Z"/>
+                <path fill="#b34722" stroke="none" d="M-162 -5L128 -6V-1L-122 0Z"/>
+                <path d="M-6 14L-8 43M98 17L103 40" stroke="#b8cccc" stroke-width="4"/>
+                <circle cx="-8" cy="45" r="10" fill="#18353c" stroke="#d7e3de"/>
+                <circle cx="103" cy="44" r="8" fill="#18353c" stroke="#d7e3de"/>
+                <circle cx="-8" cy="45" r="4"/><circle cx="103" cy="44" r="3"/>
+                <path d="M-61 16Q12 -1 39 11Q43 16 31 19L-61 20Z"/>
+                <g id="tail"><path d="M-185 -6L-129 -10Q-115 -9 -121 -4L-185 -2Z" fill="#ffb182"/></g>
+                <path d="M131 -6L148 -1V2L131 7Z"/>
+                <path d="M137 -44V46" stroke="#c3d6d3" stroke-width="3"/>
+                <path d="M-223 0H272" stroke="#ffb182" stroke-width="2" stroke-dasharray="9 5"/>
+              </g>
+            </g>
+            <g id="velocity" stroke="#74eef0" stroke-width="3" fill="none">
+              <path d="M320 124H622l-13 -7m13 7l-13 7"/>
+              <circle cx="320" cy="124" r="4" fill="#102e36"/>
+            </g>
+          </svg>
+          <div class="readings"><span id="pitch"></span><span id="gamma"></span><span id="alpha"></span></div>
+        </div>
+        <div class="transport">
+          <button id="play" data-i18n="flight.play"></button>
+          <button id="release" data-i18n="flight.release"></button>
+          <input type="range" min="0" step="1" value="0" id="clock" data-i18n-attr="aria-label:flight.time">
+          <output id="time" for="clock" aria-live="off"></output>
+          <select id="rate" data-i18n-attr="aria-label:flight.rate"><option value="0.5">× 0.5</option><option value="1" selected>× 1</option><option value="5">× 5</option></select>
+        </div>
+        <p id="geometry" data-i18n="flight.geometry"></p>
+      </section>
+      <section id="controls">
+        <label><span data-i18n="flight.command"></span>
+          <select id="command"><option value="pull" data-i18n="flight.pull"></option><option value="push" data-i18n="flight.push"></option><option value="doublet" data-i18n="flight.doublet"></option></select>
+        </label>
+        <label><span data-i18n="flight.amplitude"></span>
+          <select id="amplitude"><option value="0.5">0.5°</option><option value="1" selected>1°</option><option value="1.5">1.5°</option></select>
+        </label>
+        <label><span data-i18n="flight.duration"></span>
+          <select id="duration"><option value="0.2">0.2 s</option><option value="0.6" selected>0.6 s</option><option value="1.2">1.2 s</option></select>
+        </label>
+        <label><span data-i18n="flight.damper"></span>
+          <select id="gain"><option value="0" data-i18n="flight.off"></option><option value="0.03">0.03 s</option><option value="0.06">0.06 s</option><option value="0.09">0.09 s</option></select>
+        </label>
+        <div class="peak"><span data-i18n="flight.peak"></span><strong id="peak"></strong></div>
+        <div class="peak"><span data-i18n="flight.excursion"></span><strong id="excursion"></strong></div>
+        <p id="comparison" aria-live="polite"></p>
+        <button id="toggle"></button>
+      </section>
+    </div>
+    <div class="views" role="group" data-i18n-attr="aria-label:flight.window">
+      <button id="short" data-i18n="flight.shortView"></button>
+      <button id="long" data-i18n="flight.longView"></button>
+      <button id="csv" data-i18n="flight.csv"></button>
+    </div>
+    <p id="guide"></p>
+    <div class="plots">
+      <figure><figcaption id="firstLabel"></figcaption><div id="firstValues" class="measure"></div><svg id="first" role="img"></svg></figure>
+      <figure><figcaption id="secondLabel"></figcaption><div id="secondValues" class="measure"></div><svg id="second" role="img"></svg></figure>
+      <figure><figcaption id="inputLabel" data-i18n="flight.input"></figcaption><div id="inputValues" class="measure"></div><svg id="input" role="img"></svg></figure>
+      <figure><figcaption id="modesLabel" data-i18n="flight.split"></figcaption><div id="modesValues" class="measure"></div><svg id="modes" role="img"></svg></figure>
+    </div>
+    <h2 data-i18n="flight.modal"></h2>
+    <table>
+      <thead><tr><th data-i18n="flight.mode"></th><th data-i18n="flight.period"></th><th data-i18n="flight.half"></th><th>ζ</th></tr></thead>
+      <tbody id="pairs"></tbody>
+    </table>
+    <p data-i18n="flight.meaning"></p>
+  </div>
+  <details id="model">
+    <summary data-i18n="flight.model"></summary>
+    <p data-i18n="flight.conventions"></p>
+    <p data-i18n="flight.feedback"></p>
+    <p data-i18n="flight.limits"></p>
+    <a href="https://aircraftflightmechanics.com/Dynamics/CherokeeExample.html" data-i18n="flight.source"></a>
+  </details>
+</main>
+<div id="footer"></div>
+</body></html>
