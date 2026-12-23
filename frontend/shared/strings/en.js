@@ -285,6 +285,74 @@ export default {
 
   /* ------------------------------------------------------------------------- the home page */
 
+  flight: {
+    title: 'Longitudinal flight · Spoon Physics',
+    link: 'Longitudinal flight dynamics',
+    question: 'What happens when you let go?',
+    lede: 'Pull back briefly at 50 m/s. A few seconds later the nose looks steady. Why are altitude and speed still changing?',
+    loading: 'Loading flight model…',
+    failed: 'Flight model unavailable. Reload the page to try again.',
+    figure:
+      'Side view. The orange line shows pitch attitude and the cyan arrow shows the direction of flight.',
+    play: 'Play',
+    pause: 'Pause',
+    release: 'At release',
+    time: 'Time in seconds',
+    rate: 'Playback rate',
+    geometry:
+      'The orange line follows the nose (θ). The cyan arrow follows the flight path (γ). Their difference is the change in angle of attack Δα.',
+    command: 'Input',
+    pull: 'Pull',
+    push: 'Push',
+    doublet: 'Pull then push',
+    amplitude: 'Amplitude',
+    duration: 'Time per pulse',
+    damper: 'Pitch damper',
+    off: 'Off',
+    peak: 'Peak |q|',
+    compare:
+      'Without damping feedback, {value} °/s. For the same command the peak falls by {percent}%.',
+    try: 'How much slower will the nose rotate with the damper on?',
+    enable: 'Try with damper',
+    disable: 'Repeat without damper',
+    window: 'Observation window',
+    shortView: 'Short period · 5 s',
+    longView: 'Phugoid · 80 s',
+    csv: 'Download CSV · 80 s',
+    excursion: 'Peak |Δh|',
+    doubletGuide:
+      'Switch from a doublet to a single pull. Which manoeuvre changes altitude less? Which turns the nose faster?',
+    shortGuide:
+      'Watch pitch rate and angle of attack during the first few seconds. Switch to the phugoid to follow the same flight for 80 seconds.',
+    longGuide:
+      'Compare the altitude peaks with the speed minima. How long is it between successive climbs?',
+    overlay:
+      'The dashed line in the first two plots is the flight without the damper. Select a point to pause.',
+    single: 'Select a point on a plot to pause.',
+    q: 'Pitch rate q (°/s)',
+    alpha: 'Angle of attack change Δα (°)',
+    height: 'Altitude change Δh (m)',
+    speed: 'Airspeed V (m/s)',
+    input: 'Pilot input (dashed) and actual deflection (°)',
+    split: 'Pitch θ (°) · short period in blue, phugoid in orange',
+    modal: 'Two timescales in one flight',
+    mode: 'Mode',
+    short: 'Short period',
+    long: 'Phugoid',
+    period: 'Period',
+    half: 'Half-life',
+    meaning:
+      'The period is the time for one cycle. Half-life is the time for the amplitude of each mode to halve after release. ζ is the damping ratio. The two components in the last plot add up to θ.',
+    model: 'Model, conventions and reference',
+    conventions:
+      'Level flight at 50 m/s with unchanged power. Pilot input returns to zero at release. It represents equivalent tail deflection, positive trailing edge down. The doublet applies opposite inputs for equal times.',
+    feedback:
+      'The damper adds Kq to pilot input. K is in seconds and q is in degrees per second. This ideal feedback has no delay or saturation. It does not hold altitude.',
+    limits:
+      'Four-state small-disturbance model. Angles and height are changes from trim. The drawing is schematic. Results apply only near this equilibrium and are unsuitable for flight procedures.',
+    source: 'Reference data and poles · Harry Smith, Aircraft Flight Mechanics',
+  },
+
   flutter: {
     title: 'Flutter · Spoon Physics',
     link: 'Flutter of a flexible wing',
