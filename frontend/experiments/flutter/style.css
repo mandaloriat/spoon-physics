@@ -1,0 +1,263 @@
+.bench-grid,
+.plots {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(312px, 1fr);
+  gap: clamp(20px, 4vw, 48px);
+  margin-top: 30px;
+}
+#lab {
+  font-variant-numeric: tabular-nums;
+}
+.instrument {
+  background: #102e36;
+  color: #f6faf8;
+}
+.readout,
+#controls label,
+dl div,
+.buttons,
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.readout {
+  padding: 14px 18px;
+  font-size: 15px;
+  flex-wrap: wrap;
+}
+.readout.small {
+  font-size: 14px;
+  color: #c1d9dd;
+}
+#state {
+  color: #92e0d4;
+}
+#state[data-regime='unstable'] {
+  color: #ffad84;
+}
+#state[data-regime='neutral'] {
+  color: #fee486;
+}
+#lab svg {
+  display: block;
+  width: 100%;
+}
+#playback {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+}
+#lab button:where(:not(#csv)),
+#lab select {
+  border: 1px solid var(--line-strong);
+  font-size: 15px;
+  background: transparent;
+  color: var(--ink);
+  padding: 7px 12px;
+  cursor: pointer;
+  width: auto;
+}
+#lab #play {
+  min-width: 88px;
+  background: var(--ink);
+  color: var(--surface);
+}
+#lab #play:hover {
+  background: #274952;
+  color: white;
+}
+#lab input[type='range'] {
+  cursor: pointer;
+  width: 100%;
+  margin: 0;
+  min-width: 0;
+  height: 36px;
+  accent-color: var(--accent);
+}
+#time {
+  text-align: right;
+  font-size: 14px;
+  min-width: 60px;
+}
+#limit {
+  color: var(--warn);
+  font-size: 14px;
+}
+#controls {
+  border-top: 2px solid var(--ink);
+  padding-top: 10px;
+}
+#speed {
+  font: normal 28px var(--book);
+  color: var(--accent);
+}
+#lab .buttons {
+  margin-bottom: 13px;
+  gap: 5px;
+}
+#lab .buttons button {
+  padding-inline: 6px;
+  flex: 1;
+}
+#lab button:where(:not(#csv)):hover {
+  border-color: var(--ink);
+}
+#controls label:not(:first-child) {
+  border-top: 1px solid var(--line);
+  padding-block: 8px;
+}
+#controls select {
+  min-width: 90px;
+}
+#controls dl {
+  margin: 4px 0 0;
+  border-top: 1px solid var(--ink);
+  padding-top: 10px;
+}
+#controls dd {
+  margin: 0;
+  font: normal 22px var(--book);
+}
+#controls dt {
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+dl div {
+  padding: 5px 0;
+}
+.heading {
+  margin: 32px 0 18px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.heading h2 {
+  margin: 0 0 10px;
+  font-size: 30px;
+}
+.plots {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 40px;
+  margin-top: 0;
+}
+.plots figure {
+  margin: 0;
+}
+.plots figcaption {
+  font-size: 16px;
+}
+.plots svg {
+  margin-top: 6px;
+  overflow: visible;
+}
+.plots text {
+  fill: var(--ink-soft);
+  font: 13px var(--font-text);
+}
+.axis {
+  stroke: var(--line-strong);
+}
+.grid {
+  stroke: var(--line);
+  stroke-dasharray: 3 3;
+}
+.threshold {
+  stroke: var(--accent);
+  stroke-dasharray: 4 4;
+}
+.series {
+  stroke: #11667a;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+.marker {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+#interpret,
+details p {
+  max-width: 79ch;
+  line-height: 1.6;
+}
+details {
+  border-top: 1px solid var(--line-strong);
+  padding: 16px 0;
+}
+summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+#model {
+  margin-bottom: 44px;
+}
+#lab table {
+  width: 100%;
+  font-size: 16px;
+  text-align: right;
+  table-layout: fixed;
+  margin: 14px 0;
+}
+#lab th,
+#lab td {
+  padding: 8px 4px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--line);
+}
+#lab th {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+#lab th:first-child,
+#lab td:first-child {
+  text-align: left;
+  width: 14%;
+}
+@media (max-width: 850px) {
+  .bench-grid,
+  .plots {
+    grid-template-columns: 1fr;
+  }
+  #controls label:not(:first-child) {
+    padding-block: 6px;
+  }
+}
+@media (max-width: 540px) {
+  .readout,
+  .readout.small {
+    padding: 10px;
+    font-size: 12px;
+  }
+  #playback {
+    grid-template-columns: 1fr 1fr auto auto;
+    gap: 6px;
+  }
+  #clock {
+    grid-row: 1;
+    grid-column: 1/-1;
+  }
+  #lab #play {
+    min-width: auto;
+  }
+  #lab button:where(:not(#csv)),
+  #lab select {
+    font-size: 14px;
+    padding-inline: 6px;
+  }
+  .heading h2 {
+    font-size: 24px;
+  }
+  #lab table {
+    font-size: 13px;
+  }
+  .plots text {
+    font-size: 16px;
+  }
+  #lab #csv {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
