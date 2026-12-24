@@ -35,6 +35,21 @@ log = logging.getLogger(__name__)
 _SUBMIT_PATH = "/api/v1/jobs"
 
 
+class LabFiles(StaticFiles):
+    """Ask the browser to revalidate mutable frontend files on each visit.
+
+    Keep ETags and 304 responses. Without an explicit policy a browser may serve a
+    previous release's language modules alongside an updated page for hours. The
+    import maps on the home and divergence pages also bypass pre-policy catalogues.
+    """
+
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        if response.status_code in (200, 304):
+            response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
 def _drop_demo_routes(app: FastAPI) -> None:
     """Free up ``/`` when Fenix Spoon has claimed it.
 
@@ -116,7 +131,7 @@ def create_app() -> FastAPI:
     if frontend.is_dir():
         # Mounted last, at the root, so it catches only what the API did not. `html=True`
         # serves index.html for directory paths, which is what /experiments/airfoil/ needs.
-        app.mount("/", StaticFiles(directory=frontend, html=True), name="lab")
+        app.mount("/", LabFiles(directory=frontend, html=True), name="lab")
     else:  # pragma: no cover - a deployment error, not a supported configuration
         log.warning("frontend directory %s not found; serving the API only", frontend)
 
