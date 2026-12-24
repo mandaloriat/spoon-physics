@@ -285,6 +285,63 @@ export default {
 
   /* ------------------------------------------------------------------------- the home page */
 
+  divergence: {
+    title: 'Torsional divergence · Spoon Physics',
+    link: 'Torsional divergence of a flexible wing',
+    question: 'When does the wing lose torsional stability?',
+    intro:
+      'Set the elastic axis at 38% of the chord. Calculate the twist, then move the axis forward to 17%. At the same speed, does the tip turn into the flow or away from it?',
+    station: 'Section',
+    limit: 'Divergence speed',
+    tip: 'Tip twist',
+    bending: 'Root bending',
+    profile: 'Section',
+    speed: 'Speed',
+    alpha: 'Incidence',
+    axis: 'Elastic axis',
+    gj: 'Root GJ',
+    span: 'Semi-span',
+    chord: 'Root chord',
+    taper: 'Tip / root chord',
+    stiffness_ratio: 'Tip / root GJ',
+    elements: 'Beam elements',
+    geometry: 'Planform, stiffness and mesh',
+    run: 'Solve wing',
+    cancel: 'Cancel',
+    reset: 'Reset',
+    rigid: 'Rigid wing',
+    elastic: 'Flexible wing',
+    load: 'Normal load · N/m',
+    cp: 'Surface pressure · Cₚ',
+    model: 'Equations, checks and limits',
+    method:
+      'At 1.225 kg/m³, q = ½ρV². A Hess–Smith panel solve gives the pressure and its slope at zero incidence. Each strip sees the rigid incidence plus the local twist. The pressure moments load a finite element beam clamped at the root. The first loss of torsional stiffness gives the critical pressure.',
+    limits:
+      'Straight elastic axis, independent strips, small rotations, linear GJ and chord distributions. No induced downwash, stall, compressibility, bending deformation or flutter. The root bending moment is a load integral. The drawing magnifies twist about the dashed axis. The pressure plot shows suction upwards.',
+    trial:
+      'For the uniform wing, double the number of elements. How does the pressure error change? Then quadruple GJ and predict the change in divergence speed.',
+    notes: 'Equations and reproducible checks',
+    disclaimer: 'These models are educational, not professional engineering tools.',
+    prompt: 'The dashed line is the elastic axis. Solve to compare the two wings.',
+    cancelFail: 'Could not cancel this job.',
+    absent: 'None',
+    unstable:
+      'At or above divergence. The linear model has no stable equilibrium here. Reduce speed to recover the flexible wing.',
+    large:
+      'Local incidence exceeds 8°. The linear extrapolation is shown for comparison only. Reduce speed to explore small rotations.',
+    positive:
+      'A small nose-up rotation increases the nose-up torque. As speed increases, this feedback reduces the effective stiffness.',
+    negative:
+      'The aerodynamic torque opposes a small increase in incidence. This model has no positive divergence pressure.',
+    check: 'q = {q} Pa. Rigid root bending moment {b} kN·m.',
+    error: 'Critical pressure differs from the continuous beam solution by {e}%.',
+    mesh: '{n} beam elements · 160 aerodynamic panels',
+    scale: 'Twist ×{k}',
+    rigidOnly: 'Rigid loads only',
+    measure:
+      'At {s} m from the root, incidence is {a}° and normal load is {f} N/m. Move the section marker to inspect the pressure change.',
+    offline: 'The wing solver is unavailable. Try again later.',
+  },
   drone: {
     pass: 'Within 20 cm. Peak deviation {value} cm.',
     miss: 'Over 20 cm. Peak deviation {value} cm.',

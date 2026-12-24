@@ -1496,3 +1496,15 @@ would have made the one finished experiment better.
 | **A continuous incidence control** | The panel method is exactly linear in α, so two solves determine the flow at *every* angle and a slider could redraw the field at 60 fps with no further jobs — which would fix both halves of what ADR-021 measured: three seconds and 2.5 MB per preset click, against a budget of 100 jobs an hour shared by everyone. It is a proposal rather than a commit because of §8 of the contract, not because of the arithmetic: the page would be showing numbers it computed itself from a basis the solver published, and in a lab that reports a residual on every run that is a different claim and needs its own verification, its own answer to what a kept run records, and a rule for when the basis goes stale. Written up in [docs/proposals/instant-incidence.md](proposals/instant-incidence.md). What would bring it back is a session willing to spend itself on the verification story rather than on the interpolation. |
 | **Analytics** | None. A page that reports nothing needs no cookie banner and no privacy policy, and the lab collects no personal data at all. |
 | **Translated validity warnings** | [ADR-020](#adr-020--the-site-is-bilingual-the-repository-is-not) translates everything the browser writes and nothing the server does. The warnings in `report.json` are prose built in the solvers with a threshold interpolated into it, so translating them means replacing each sentence with a code and its arguments and rebuilding it in the page — a change to the report contract, its tests and three solvers, and the right one. What would bring it back is upstream's issue #46 giving the envelope somewhere to put typed metrics and messages, at which point the codes have a home that is not `report.json`'s ad-hoc shape. |
+
+
+## Coupled wing — source and binary runtime pins
+
+This amends ADR-007. Python and the browser SDK now come from the same
+source checkout at `5e6947a9aad4095493af6929c35ddd41d5bab00e`. The worker and API need
+the new coupling modules even before a release image exists. Retain the tested
+`sha-3d483a3` (or slim) image as a native dependency baseline only. Docker
+reinstalls /app/server from the widget stage with --no-deps and checks imports.
+The build rejects stale source overrides. Remove FENIX_SPOON_COMMIT from .env
+to use Compose defaults. For future bumps keep the two source consumers in
+lockstep and check binary compatibility before changing BASE in check-pins.sh.

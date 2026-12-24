@@ -1,14 +1,7 @@
 #!/usr/bin/env bash
-# Every reference to Fenix Spoon must name the same commit.
-#
-# The lab pins its dependency in four places that cannot be derived from one another: the
-# Python requirement in pyproject.toml, the Docker build arguments, the container image
-# tag, and the default the fetch script and settings module carry for checkouts that use
-# neither. They are pinned separately because they are consumed separately — pip, Docker
-# and a bare `uvicorn` each read exactly one of them — and a bump that updates three of
-# four produces a deployment whose widgets, server and adapters come from different
-# commits. That failure is silent, so this check exists to make it loud.
+# One checkout supplies Python and JS. Pin the native image separately.
 set -euo pipefail
+BASE=3d483a3
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
@@ -42,14 +35,9 @@ for file in Dockerfile scripts/fetch-widgets.sh physics_lab/settings.py compose.
   fi
 done
 
-# --- the image tags, which encode the short SHA
-#
-# `.github/workflows/ci.yml` is in this list and not in the one above, and the distinction is
-# the point: it names an image tag and no commit, so requiring a 40-character SHA of it would
-# fail every run. It was left out of both lists until a bump updated seven files and not it,
-# and CI built the new widgets onto the old runtime — the exact failure this script exists to
-# make loud, missed because the file was not read. `compose.host-caddy.yaml` was in the same
-# position and is now in both.
+# The source pin must override the Python package in the binary base image.
+grep -Fq 'COPY --from=widgets /src/server/ /app/server/' Dockerfile || bad "missing source copy"
+grep -Fq 'pip install --no-cache-dir --no-deps --force-reinstall /app/server' Dockerfile || bad "missing source install"
 for file in Dockerfile compose.yaml compose.override.yaml compose.production.yaml \
             compose.host-caddy.yaml .github/workflows/ci.yml .env.example; do
   [ -f "$file" ] || continue
@@ -57,14 +45,14 @@ for file in Dockerfile compose.yaml compose.override.yaml compose.production.yam
   [ -z "$tags" ] && continue
   while read -r tag; do
     case "${tag##*:}" in
-      "sha-$SHORT"|"sha-$SHORT-slim")
+      "sha-$BASE"|"sha-$BASE-slim")
         good "$file image tag ${tag##*:}"
         ;;
       latest|latest-slim|main|main-slim)
-        bad "$file uses the moving tag ${tag##*:}; pin sha-$SHORT or sha-$SHORT-slim"
+        bad "$file uses the moving tag ${tag##*:}; pin sha-$BASE or sha-$BASE-slim"
         ;;
       *)
-        bad "$file uses ${tag##*:}, which does not match sha-$SHORT"
+        bad "$file uses ${tag##*:}, which does not match native base sha-$BASE"
         ;;
     esac
   done <<< "$tags"

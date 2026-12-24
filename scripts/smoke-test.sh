@@ -69,7 +69,7 @@ fi
 # exiting at the first match can hand printf an EPIPE and fail a check that *found* what it
 # was looking for. It bit for real the day a page started naming its widget earlier in the
 # markup — the closer the match is to the top, the likelier the false negative.
-for path in "/" "/experiments/airfoil/" "/experiments/solenoid/"; do
+for path in "/" "/experiments/airfoil/" "/experiments/solenoid/" "/experiments/divergence/"; do
   BODY=$(curl -fsS --max-time 15 "$BASE_URL$path" 2>&1)
   if [ $? -eq 0 ] && [[ "$BODY" == *"Spoon Physics"* ]]; then
     pass "$path is served"
@@ -136,16 +136,20 @@ fi
 # Poll rather than open a WebSocket: this script must run anywhere curl does. The browser
 # smoke test (e2e/smoke.spec.mjs) is what proves the event stream, because only a browser
 # can prove the WebSocket survives the reverse proxy.
-DEADLINE=$(( $(date +%s) + TIMEOUT ))
-JOB_STATUS="queued"
-while [ "$(date +%s)" -lt "$DEADLINE" ]; do
-  JOB_STATUS=$(curl -fsS --max-time 15 "$BASE_URL/api/v1/jobs/$JOB_ID" | json "['status']")
-  case "$JOB_STATUS" in
-    done|failed|cancelled) break ;;
-  esac
-  sleep 1
-done
+wait_for_job() {
+  local deadline status
+  deadline=$(( $(date +%s) + TIMEOUT ))
+  while [ "$(date +%s)" -lt "$deadline" ]; do
+    status=$(curl -fsS --max-time 15 "$BASE_URL/api/v1/jobs/$1" | json "['status']")
+    case "$status" in
+      done|failed|cancelled) echo "$status"; return ;;
+    esac
+    sleep 1
+  done
+  echo "timeout"
+}
 
+JOB_STATUS=$(wait_for_job "$JOB_ID")
 if [ "$JOB_STATUS" = "done" ]; then
   pass "the job finished (status: done)"
 else
@@ -177,6 +181,44 @@ elif [ -z "$ARTIFACT_URL" ]; then
   fail "the VTK artifact downloads" "the result listed no artifacts"
 else
   fail "the VTK artifact downloads" "GET $ARTIFACT_URL failed"
+fi
+
+# One small coupled job exercises the worker and, on a full image, the JIT.
+# The same NACA 0012 and reference condition as the lab's initial solve.
+WING=$(python3 - <<'PYTHON'
+import json, math
+points = []
+for i in range(120):
+    x = (1 + math.cos(math.pi * i / 60)) / 2
+    z = 0.6 * (0.2969 * math.sqrt(x) - 0.126*x - 0.3516*x**2 + 0.2843*x**3 - 0.1036*x**4)
+    points.append([x, -z if i < 60 else z])
+print(json.dumps(dict(solver="lab.divergence", params={},
+                      geometry=dict(type="domain2d", bounds=[-1.5,-1.25,2.5,1.25],
+                                    obstacle=dict(type="polygon2d", points=points)))))
+PYTHON
+)
+WING_ID=$(curl -fsS --max-time 30 "$BASE_URL/api/v1/jobs" \
+  -H 'Content-Type: application/json' -d "$WING" | json "['job_id']")
+WING_STATUS=""
+if [ -n "$WING_ID" ]; then
+  WING_STATUS=$(wait_for_job "$WING_ID")
+fi
+EXPECTED=$(printf '%s' "$HEALTH" | python3 -c "
+import json,sys
+print(any(s.startswith('dolfinx.') for s in json.load(sys.stdin)['solvers']))
+")
+if [ "$WING_STATUS" = done ] && curl -fsS --max-time 30 "$BASE_URL/api/v1/jobs/$WING_ID/result" |
+  python3 -c '
+import json,sys
+r = json.load(sys.stdin)
+m = r["metrics"]
+ok = (bool(r["stats"]["dolfinx"]) == (sys.argv[1] == "True")
+      and 60.5 < m["critical_speed"] < 60.7 and 1.90 < m["tip"] < 1.96)
+sys.exit(0 if ok else 1)
+' "$EXPECTED"; then
+  pass "coupled wing benchmark ($WING_ID, DOLFINx expected: $EXPECTED)"
+else
+  fail "coupled wing benchmark" "job $WING_ID, status ${WING_STATUS:-unknown}"
 fi
 
 echo

@@ -58,6 +58,12 @@ fi
 echo "==> checking the Fenix Spoon pin"
 ./scripts/check-pins.sh
 
+# A host may still have the previous source SHA in .env. Compose gives the
+# process environment precedence, so use the checkout's verified pin for
+# both build and runtime. Never rewrite .env or change the native image.
+FENIX_SPOON_COMMIT=$(grep -oE 'fenix-spoon@[0-9a-f]{40}\b' pyproject.toml | head -1 | cut -d@ -f2)
+export FENIX_SPOON_COMMIT
+
 echo "==> building"
 "${COMPOSE[@]}" build
 

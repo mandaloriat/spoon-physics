@@ -18,7 +18,7 @@ from pathlib import Path
 #: ``/health`` so a running deployment can be asked what it is actually made of.
 #: Keep in step with pyproject.toml, .env.example and the Dockerfile — enforced by
 #: scripts/check-pins.sh.
-DEFAULT_FENIX_SPOON_COMMIT = "3d483a38d619b3b6c2d88e798ca0be5420d5ef6d"
+DEFAULT_FENIX_SPOON_COMMIT = "5e6947a9aad4095493af6929c35ddd41d5bab00e"
 
 #: dolfinx release the pinned FEniCSx image carries. Informational; reported by /health.
 DEFAULT_DOLFINX_VERSION = "v0.11.0"

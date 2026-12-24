@@ -126,6 +126,7 @@ stays in the model details. See [ADR-022](docs/architecture-decisions.md#adr-022
 | **[Build a bridge that holds](https://lab.andolfatto.eu/experiments/truss/)** — *statics* | A pin-jointed lattice by the direct stiffness method: build a truss across a gorge and carry the traffic on a steel budget, without buckling a member | **Available** — the one you draw |
 | **[How many fins do you actually need?](https://lab.andolfatto.eu/experiments/heatsink/)** — *heat transfer* | Conduction in a finned extrusion with convection and radiation at the surfaces: an optimum that is not "more". Solvable on the cross-section or, since protocol 1.17, on the whole body | **Available** |
 | **[Calibrate the gap sensor](https://lab.andolfatto.eu/experiments/sensor/)** — *electrostatics* | Fit a calibration curve for an annular electrode, then check sensitivity, linear range and the effect of mirror tilt | **Available** |
+| **[Torsional divergence](https://lab.andolfatto.eu/experiments/divergence/)** | Move the elastic axis and compare rigid and coupled span loads. | **Advanced lab.** [Panel method, torsion FEM and validation](docs/divergence.md) |
 | **[Quadrotor flight mechanics](https://lab.andolfatto.eu/experiments/quadrotor/)** — *flight dynamics* | Move sideways while staying within 20 cm of the initial height. Compare tilt compensation, height feedback and motor limits. | **Advanced lab.** Nonlinear motion in a vertical plane. [Classroom experiments and equations](docs/quadrotor.md) |
 | **[Longitudinal flight](https://lab.andolfatto.eu/experiments/longitudinal/)** — *flight dynamics* | Compare short-period and phugoid responses to a brief pull, then add a pitch damper. | **Advanced lab.** One flight, two timescales and a matched open-loop reference. [Classroom exercise and reference equations](docs/longitudinal.md) |
 | **[Flutter of a flexible wing](https://lab.andolfatto.eu/experiments/flutter/)** — *aeroelasticity* | Release a wing section and find the airspeed where pitch and plunge stop decaying. Change torsional stiffness at fixed wind. | **Advanced lab.** The browser advances a six-state linear model using maps built with Fenix Spoon. [Equations, checks and regeneration](docs/flutter.md) |
@@ -627,9 +628,14 @@ pytest && npx playwright test
 
 ## The pinned dependency
 
+The source pin builds **both** the Python package and widgets. The images below
+supply native dependencies. The build reinstalls the pinned server without
+changing NumPy or the MPI stack. Remove stale `FENIX_SPOON_COMMIT` overrides in
+`.env` when upgrading. An inconsistent source override fails the build.
+
 | What | Value |
 |---|---|
-| Fenix Spoon commit | `3d483a38d619b3b6c2d88e798ca0be5420d5ef6d` |
+| Fenix Spoon commit | `5e6947a9aad4095493af6929c35ddd41d5bab00e` |
 | FEniCSx base image | `ghcr.io/mandaloriat/fenix-spoon:sha-3d483a3` — digest `sha256:58b368b7d64399a2070e72429db5f837bc03f0bb3a40dac4c13a24c01f05a07c` |
 | Mock-only base image | `ghcr.io/mandaloriat/fenix-spoon:sha-3d483a3-slim` — digest `sha256:515834de44a656e345d57a9923517334ed3764e630ee10b44b86c7c90e2f61e6` |
 | dolfinx | v0.11.0 |
