@@ -12,8 +12,8 @@
   {
     "imports": {
       "@fenix-spoon/client": "/vendor/fenix-spoon/client/index.js",
-      "/shared/strings/en.js": "/shared/strings/en.js?v=divergence",
-      "/shared/strings/it.js": "/shared/strings/it.js?v=divergence"
+      "/shared/strings/en.js": "/shared/strings/en.js?v=wing-fields",
+      "/shared/strings/it.js": "/shared/strings/it.js?v=wing-fields"
     }
   }
   </script>
@@ -34,6 +34,17 @@
           <output for="station" id="location"></output>
         </label>
       </figure>
+      <div id="playback" hidden>
+        <div class="timebar">
+          <button type="button" class="play"></button>
+          <input class="timeline" type="range" min="0" value="0" data-i18n-attr="aria-label: divergence.time">
+          <output class="time"></output>
+          <button type="button" class="peak" data-i18n="divergence.peak"></button>
+        </div>
+        <p id="motion"></p>
+        <canvas id="history" width="1000" height="132" role="img" data-i18n-attr="aria-label: divergence.history"></canvas>
+        <p id="frequencies"></p>
+      </div>
       <p id="status" role="status"></p><span id="dot" hidden></span><progress id="progress" hidden></progress>
       <section id="answer" hidden>
         <div class="metrics">
@@ -47,6 +58,10 @@
     </article>
     <form id="form">
       <fieldset id="inputs">
+        <label><span data-i18n="divergence.case"></span>
+          <select id="study"><option value="static" data-i18n="divergence.static"></option><option value="gust" data-i18n="divergence.pulse"></option></select>
+        </label>
+        <div id="pulseParams" hidden></div>
         <label><span data-i18n="divergence.profile"></span>
           <select id="profile"><option>NACA 0012</option><option>NACA 2412</option><option>NACA 4412</option></select>
         </label>
@@ -61,6 +76,42 @@
     </form>
   </div>
   <section id="distributions" hidden>
+    <section id="wingFields" hidden>
+      <div class="timebar" id="repeat" hidden></div>
+      <label id="probeBelow"><span data-i18n="divergence.station"></span>
+        <input id="position" type="range" min="0" max="48" value="48"><output id="section"></output>
+      </label>
+      <div class="plots">
+        <figure>
+          <label><span data-i18n="divergence.flow"></span>
+            <select id="property">
+              <option value="cp" data-i18n="divergence.cpField"></option>
+              <option value="speed" data-i18n="divergence.velocity"></option>
+              <option value="pressure" data-i18n="divergence.delta"></option>
+            </select>
+          </label>
+          <div class="section-flow"><canvas id="field" width="840" height="400" role="img" data-i18n-attr="aria-label: divergence.flow"></canvas><span id="marker" hidden></span></div>
+          <div class="key"><span id="lo"></span><span id="mid"></span><span id="hi"></span></div>
+          <p id="sample"></p>
+        </figure>
+        <figure id="strength">
+          <label><span data-i18n="divergence.internal"></span>
+            <select id="quantity">
+              <option value="sigma" data-i18n="divergence.sigma"></option>
+              <option value="tau" data-i18n="divergence.tau"></option>
+              <option value="bending" data-i18n="divergence.moment"></option>
+              <option value="torque" data-i18n="divergence.torque"></option>
+              <option value="shear" data-i18n="divergence.shear"></option>
+              <option value="deflection" data-i18n="divergence.flex"></option>
+            </select>
+          </label>
+          <svg id="stress" role="img" data-i18n-attr="aria-label: divergence.internal" viewBox="0 0 500 245"></svg>
+          <p id="cut"></p>
+          <p id="extreme"></p>
+        </figure>
+      </div>
+      <p id="box"></p>
+    </section>
     <div class="legend"><span data-i18n="divergence.rigid"></span><span id="elastic" data-i18n="divergence.elastic"></span>
       <button id="csv">CSV ↓</button></div>
     <div class="plots">
@@ -75,6 +126,7 @@
     <summary data-i18n="divergence.model"></summary>
     <p data-i18n="divergence.method"></p>
     <p data-i18n="divergence.limits"></p>
+    <p data-i18n="divergence.gustMethod"></p>
     <p data-i18n="divergence.trial"></p>
     <a href="https://github.com/mandaloriat/spoon-physics/blob/main/docs/divergence.md" data-i18n="divergence.notes"></a>
   </details>

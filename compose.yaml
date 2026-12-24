@@ -19,13 +19,13 @@ services:
     build:
       context: .
       args:
-        FENIX_SPOON_COMMIT: ${FENIX_SPOON_COMMIT:-5e6947a9aad4095493af6929c35ddd41d5bab00e}
+        FENIX_SPOON_COMMIT: ${FENIX_SPOON_COMMIT:-2e2e016c92aa07d5add0e978ce09ffc490de0fe1}
         FENIX_SPOON_IMAGE: ${FENIX_SPOON_IMAGE:-ghcr.io/mandaloriat/fenix-spoon:sha-3d483a3-slim}
     image: ${LAB_IMAGE:-physics-lab:dev}
     restart: unless-stopped
     environment:
       # --- what this deployment is, reported by /health
-      FENIX_SPOON_COMMIT: ${FENIX_SPOON_COMMIT:-5e6947a9aad4095493af6929c35ddd41d5bab00e}
+      FENIX_SPOON_COMMIT: ${FENIX_SPOON_COMMIT:-2e2e016c92aa07d5add0e978ce09ffc490de0fe1}
       PHYSICS_LAB_JOBS_ENABLED: ${PHYSICS_LAB_JOBS_ENABLED:-true}
 
       # --- Fenix Spoon: persistence

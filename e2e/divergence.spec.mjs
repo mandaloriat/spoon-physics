@@ -24,6 +24,8 @@ test('move the elastic axis, inspect a station and cross divergence', async ({ p
   await expect(page.locator('#diagnosis')).toContainText('non ha un equilibrio stabile');
   await expect(page.locator('#tip')).toHaveText('—');
   await expect(page.locator('#probe')).toBeHidden();
+  await expect(page.locator('#strength')).toBeHidden();
+  await expect(page.locator('#field')).toBeVisible();
   await expect(page.locator('#elastic')).toBeHidden();
 });
 
@@ -64,4 +66,49 @@ test('returning visitors see translated labels with pre-divergence catalogues ca
   await expect(page.locator('h1')).toHaveText('When does the wing lose torsional stability?');
   await expect(page.locator('#run')).toHaveText('Solve wing');
   await expect(page.locator('body')).not.toContainText('divergence.');
+});
+
+test('gust, section probe and field readouts stay in step on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 342, height: 760 });
+  await page.goto('/experiments/divergence/?lang=it');
+  await page.selectOption('#study', 'gust');
+  await page.click('#run');
+  await expect(page.locator('#playback')).toBeVisible();
+  await expect(page.locator('body')).not.toContainText('divergence.');
+  await page.fill('#position', '0');
+  await expect(page.locator('#station')).toHaveValue('0');
+  await expect(page.locator('#cut')).toContainText('-86,63 MPa');
+  const field = page.locator('#field');
+  const pixels = () => field.evaluate((canvas) => canvas.toDataURL());
+  const initial = await pixels();
+  await page.click('#repeat .peak');
+  await expect(page.locator('#playback .time')).toHaveText('0,242 s');
+  await expect(page.locator('#cut')).toContainText('-149,15 MPa');
+  await expect(page.locator('#motion')).toContainText('161,5 mm');
+  expect((await pixels()) === initial).toBe(false);
+  await field.hover({ position: { x: 50, y: 45 } });
+  await expect(page.locator('#sample')).toContainText('Pa');
+  await page.selectOption('#property', 'speed');
+  await expect(page.locator('#mid')).toContainText('40,0 m/s');
+  await page.selectOption('#property', 'pressure');
+  await expect(page.locator('#mid')).toContainText('Pa');
+  await page.selectOption('#quantity', 'tau');
+  await expect(page.locator('#cut')).toContainText('MPa');
+  await page.locator('#station').press('End');
+  await expect(page.locator('#position')).toHaveValue('48');
+  await expect(page.locator('#cut')).toContainText('0,00 MPa');
+  await page.click('#playback .play');
+  await expect(page.locator('#repeat .play')).toHaveText('Pausa');
+  await page.fill('#repeat .timeline', '240');
+  await expect(page.locator('#playback .time')).toHaveText('2,000 s');
+  await expect(page.locator('#playback .play')).toHaveText('Avvia');
+  for (const id of ['#field', '#stress'])
+    expect((await page.locator(id).boundingBox()).width).toBeGreaterThan(280);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(342);
+  const download = page.waitForEvent('download');
+  await page.click('#csv');
+  const rows = (await readFile(await (await download).path(), 'utf8')).split('\n');
+  expect(rows).toHaveLength(1 + 49 * 241);
+  expect(rows[0]).toContain('sigma_top_MPa,tau_MPa');
+  expect(Number(rows[1 + 29 * 49].split(',')[12])).toBeCloseTo(-149.15, 2);
 });

@@ -219,3 +219,148 @@ svg {
     font-size: 19px;
   }
 }
+#form #study {
+  width: 160px;
+}
+#wingFields {
+  margin: 20px 0;
+  border-top: 2px solid var(--ink);
+  padding-top: 12px;
+}
+#wingFields label,
+.timebar,
+.key {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+#wingFields figure label {
+  padding: 8px 0 14px;
+  font: normal 23px var(--book);
+}
+#wingFields select {
+  font: 15px system-ui;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  padding: 6px;
+  max-width: 65%;
+}
+#probeBelow {
+  font-size: 16px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  margin-bottom: 12px;
+}
+#wingFields canvas,
+#history {
+  display: block;
+  width: 100%;
+}
+#wingFields p,
+#playback p {
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 8px 0;
+}
+#wingFields #box,
+#sample,
+#frequencies {
+  color: var(--ink-soft);
+}
+#wingFields #cut,
+#motion {
+  font-weight: 600;
+}
+#wingFields #box {
+  border-left: 3px solid #337573;
+  padding-left: 12px;
+  max-width: 95ch;
+}
+#playback {
+  font-variant-numeric: tabular-nums;
+}
+.key {
+  font-size: 14px;
+  padding-top: 5px;
+  margin-top: 8px;
+  border-top: 7px solid;
+  border-image: linear-gradient(to right, #124781, #43aaa8, #fbf7da, #f69c4e, #9a2935) 1;
+}
+#probeBelow input,
+.timeline {
+  flex: 1;
+  min-width: 40px;
+  accent-color: var(--accent);
+  height: 30px;
+}
+#section,
+.time {
+  white-space: nowrap;
+  min-width: 55px;
+}
+.timebar {
+  margin-top: 10px;
+  gap: 8px;
+}
+.timebar button {
+  font: 15px system-ui;
+  cursor: pointer;
+  background: var(--ink);
+  color: white;
+  padding: 9px 12px;
+  border: 0;
+}
+.timebar .peak {
+  color: var(--ink);
+  background: var(--surface-raised);
+}
+#history {
+  background: var(--surface-sunken);
+}
+@media (max-width: 500px) {
+  #wingFields figure label {
+    font-size: 19px;
+    gap: 5px;
+  }
+  #wingFields select {
+    font-size: 14px;
+    max-width: 62%;
+  }
+  .timebar button {
+    font-size: 14px;
+    padding: 8px;
+  }
+  .timebar .timeline {
+    width: 100%;
+    margin: 0;
+  }
+}
+.section-flow {
+  position: relative;
+  cursor: crosshair;
+}
+#marker {
+  position: absolute;
+  pointer-events: none;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px var(--ink);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+@media (max-width: 500px) {
+  .timebar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+  }
+  .timebar .timeline {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .timebar .time {
+    text-align: center;
+  }
+}

@@ -10,7 +10,7 @@
 # The Fenix Spoon commit this lab is built and tested against. Upstream tagged v0.1.0, and the
 # pin is still a SHA: the tag points three commits before `regions3d` exists, so pinning to the
 # release would pin away the 3-D geometry the heat sink sends. See ADR-007.
-ARG FENIX_SPOON_COMMIT=5e6947a9aad4095493af6929c35ddd41d5bab00e
+ARG FENIX_SPOON_COMMIT=2e2e016c92aa07d5add0e978ce09ffc490de0fe1
 
 # Binary runtime baseline, checked separately by scripts/check-pins.sh.
 ARG FENIX_SPOON_IMAGE=ghcr.io/mandaloriat/fenix-spoon:sha-3d483a3-slim

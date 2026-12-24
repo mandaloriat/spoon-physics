@@ -14,7 +14,7 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Keep this default in step with pyproject.toml and .env.example — scripts/check-pins.sh
 # fails the build when they drift apart.
-FENIX_SPOON_COMMIT="${FENIX_SPOON_COMMIT:-5e6947a9aad4095493af6929c35ddd41d5bab00e}"
+FENIX_SPOON_COMMIT="${FENIX_SPOON_COMMIT:-2e2e016c92aa07d5add0e978ce09ffc490de0fe1}"
 FENIX_SPOON_REPO="${FENIX_SPOON_REPO:-https://github.com/mandaloriat/fenix-spoon.git}"
 
 VENDOR_DIR="$REPO_ROOT/frontend/vendor/fenix-spoon"

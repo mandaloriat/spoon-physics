@@ -1501,7 +1501,7 @@ would have made the one finished experiment better.
 ## Coupled wing — source and binary runtime pins
 
 This amends ADR-007. Python and the browser SDK now come from the same
-source checkout at `5e6947a9aad4095493af6929c35ddd41d5bab00e`. The worker and API need
+source checkout at `2e2e016c92aa07d5add0e978ce09ffc490de0fe1`. The worker and API need
 the new coupling modules even before a release image exists. Retain the tested
 `sha-3d483a3` (or slim) image as a native dependency baseline only. Docker
 reinstalls /app/server from the widget stage with --no-deps and checks imports.
