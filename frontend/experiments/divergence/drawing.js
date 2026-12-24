@@ -19,13 +19,14 @@ function line(svg, points, stroke, width = 1, dash = '', fill = 'none') {
 }
 
 // Oblique view, with the unswept elastic axis fixed. Only the twist is magnified.
-export function wing(svg, p, profile, angles, index) {
+export function wing(svg, p, profile, angles, index, motion) {
   svg.replaceChildren();
   const section = outline(profile, 36);
-  const max = angles ? Math.max(...angles.map(Math.abs)) : 0;
+  const max = motion?.maxAngle ?? 0;
   const gain = max ? Math.min(6, 15 / max) : 1;
   const size = Math.min(610 / (p.span + p.chord * 0.72), 204 / (0.18 * p.span + 1.24 * p.chord));
   const centre = 0.5 - p.axis;
+  const flex = motion ? Math.min(1, 48 / (size * motion.maxFlex || 1)) : 1;
   function point(i, x, z, reference = false) {
     const t = i / p.elements;
     const chord = p.chord * (1 + (p.taper - 1) * t);
@@ -34,7 +35,9 @@ export function wing(svg, p, profile, angles, index) {
     const up = chord * (z * Math.cos(angle) - (x - p.axis) * Math.sin(angle));
     return [
       340 + size * ((t - 0.5) * p.span + 0.65 * (aft - centre * p.chord)),
-      146 + size * ((0.5 - t) * p.span * 0.18 + 0.73 * (aft - centre * p.chord) - up),
+      158 -
+        (reference ? 0 : (motion?.deflection[i] ?? 0) * size * flex) +
+        size * ((0.5 - t) * p.span * 0.18 + 0.73 * (aft - centre * p.chord) - up),
     ];
   }
   for (let i = 0; i < 11; i++)
@@ -66,6 +69,15 @@ export function wing(svg, p, profile, angles, index) {
       x === 0 || x === 1 ? 1.8 : 0.7,
     );
   }
+  if (motion) {
+    line(
+      svg,
+      ids.map((i) => point(i, 1, 0, true)),
+      '#ffffff',
+      1.8,
+      '6 4',
+    );
+  }
   line(svg, rib(0), '#d0eee4', 1.8, '', '#12353e');
   line(svg, spine, '#ffb46e', 2.2, '7 4');
   if (angles) {
@@ -91,12 +103,12 @@ export function wing(svg, p, profile, angles, index) {
     { x: 658, y: 276, fill: '#d2eae8', 'font-size': 19, 'text-anchor': 'end' },
     'L = ' + num(p.span) + ' m',
   );
-  return gain;
+  return { gain, flex };
 }
 
-export function chart(svg, x, rigid, elastic, label, station, invert = false) {
+export function chart(svg, x, rigid, elastic, label, station, invert = false, limits = null) {
   svg.replaceChildren();
-  const all = rigid.concat(elastic ?? []);
+  const all = limits ?? (rigid ?? []).concat(elastic ?? []);
   let lo = Math.min(0, ...all),
     hi = Math.max(0, ...all);
   if (hi - lo < 1e-8) {
@@ -129,7 +141,7 @@ export function chart(svg, x, rigid, elastic, label, station, invert = false) {
   add(svg, 'text', { x: 280, y: 239, 'text-anchor': 'middle' }, label);
   const series = (values) => values.map((v, i) => [X(x[i]), Y(v)]);
   if (elastic) line(svg, series(elastic), '#ad401e', 3);
-  line(svg, series(rigid), '#566c74', 2, '6 4');
+  if (rigid) line(svg, series(rigid), '#566c74', 2, '6 4');
   if (station != null)
     line(
       svg,

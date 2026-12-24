@@ -16,7 +16,7 @@ dependencies = [
     # upgrade procedure.
     # This SHA must match FENIX_SPOON_COMMIT everywhere else in the repository;
     # scripts/check-pins.sh fails CI when it does not.
-    "fenixspoon @ git+https://github.com/mandaloriat/fenix-spoon@5e6947a9aad4095493af6929c35ddd41d5bab00e#subdirectory=server",
+    "fenixspoon @ git+https://github.com/mandaloriat/fenix-spoon@2e2e016c92aa07d5add0e978ce09ffc490de0fe1#subdirectory=server",
 ]
 
 [project.optional-dependencies]

@@ -287,10 +287,10 @@ export default {
 
   divergence: {
     title: 'Torsional divergence · Spoon Physics',
-    link: 'Torsional divergence of a flexible wing',
+    link: 'Torsional divergence and gust response',
     question: 'When does the wing lose torsional stability?',
     intro:
-      'Set the elastic axis at 38% of the chord. Calculate the twist, then move the axis forward to 17%. At the same speed, does the tip turn into the flow or away from it?',
+      'Move the elastic axis from 38% to 17% of the chord. What happens to tip twist? Then apply a gust and compare the pressure at the tip with the stress at the root.',
     station: 'Section',
     limit: 'Divergence speed',
     tip: 'Tip twist',
@@ -317,7 +317,7 @@ export default {
     method:
       'At 1.225 kg/m³, q = ½ρV². A Hess–Smith panel solve gives the pressure and its slope at zero incidence. Each strip sees the rigid incidence plus the local twist. The pressure moments load a finite element beam clamped at the root. The first loss of torsional stiffness gives the critical pressure.',
     limits:
-      'Straight elastic axis, independent strips, small rotations, linear GJ and chord distributions. No induced downwash, stall, compressibility, bending deformation or flutter. The root bending moment is a load integral. The drawing magnifies twist about the dashed axis. The pressure plot shows suction upwards.',
+      'Independent strips, small rotations, straight elastic axis, linear chord and GJ. The map shows a 2D ideal flow with linearised pressure. At zero speed Cₚ is a normalised limit. No induced wake, stall, compressibility or flutter prediction. Suction plots upwards.',
     trial:
       'For the uniform wing, double the number of elements. How does the pressure error change? Then quadruple GJ and predict the change in divergence speed.',
     notes: 'Equations and reproducible checks',
@@ -336,11 +336,48 @@ export default {
     check: 'q = {q} Pa. Rigid root bending moment {b} kN·m.',
     error: 'Critical pressure differs from the continuous beam solution by {e}%.',
     mesh: '{n} beam elements · 160 aerodynamic panels',
-    scale: 'Twist ×{k}',
+    scale: 'Twist ×{k} · deflection ×{b}',
     rigidOnly: 'Rigid loads only',
-    measure:
-      'At {s} m from the root, incidence is {a}° and normal load is {f} N/m. Move the section marker to inspect the pressure change.',
+    measure: 'At {s} m from the root, effective incidence is {a}° and normal load is {f} N/m.',
     offline: 'The wing solver is unavailable. Try again later.',
+    case: 'Study',
+    static: 'Steady flight',
+    pulse: 'Vertical gust',
+    gust: 'Peak gust',
+    duration: 'Gust duration',
+    mass: 'Root mass per length',
+    ei: 'Root EI',
+    wall: 'Box wall',
+    time: 'Time in seconds',
+    peak: 'Peak moment',
+    history: 'Root bending moment over two seconds',
+    flow: 'Section flow',
+    cpField: 'Pressure coefficient Cₚ',
+    velocity: 'Speed · m/s',
+    delta: 'Pressure Δp · Pa',
+    internal: 'Along the span',
+    sigma: 'Bending σ · MPa',
+    tau: 'Torsion τ · MPa',
+    moment: 'Bending moment · N·m',
+    torque: 'Torque · N·m',
+    shear: 'Shear force · N',
+    flex: 'Deflection · m',
+    gustMethod:
+      'The gust follows a single 1 − cos pulse across the span. Six bending and six torsional modes respond about the static equilibrium. The quasi-steady flow map uses effective incidence. The normal load also includes apparent mass forces. The rigid curve is the pre-gust reference.',
+    failed: 'Could not read the wing fields. Run the calculation again.',
+    freq: 'Root bending moment · 0–2 s at ¼ speed. First dry modes · bending {b} Hz, torsion {t} Hz.',
+    noDynamics:
+      'The reduced model has a non-decaying mode. Only static results are shown. Try a lower speed.',
+    excessive:
+      'Deflection exceeds 10% of the span. The small-deflection approximation is unreliable here.',
+    sample: 'Cₚ {cp} · Δp {dp} Pa · {v} m/s',
+    hint: 'Point or tap in the flow to read local pressure and speed.',
+    cut: 'At {x} m from the root · {v}',
+    extreme: 'Largest magnitude · {v} at {x} m',
+    box: 'Nominal stresses in a thin closed box (30% × 8% of local chord, wall {t} mm). Negative σ means compression on top. τ is due to torque alone. Wall thickness only affects stress recovery. EI and GJ are independent inputs.',
+    motion: 'Gust {g} m/s · tip {h} mm · root {m} kN·m',
+    play: 'Play',
+    pause: 'Pause',
   },
   drone: {
     pass: 'Within 20 cm. Peak deviation {value} cm.',

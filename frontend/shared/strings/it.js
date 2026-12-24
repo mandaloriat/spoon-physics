@@ -293,10 +293,10 @@ export default {
 
   divergence: {
     title: 'Divergenza torsionale · Spoon Physics',
-    link: 'Divergenza torsionale di un’ala flessibile',
+    link: 'Divergenza torsionale e risposta alla raffica',
     question: 'Quando l’ala va in divergenza?',
     intro:
-      'Posiziona l’asse elastico al 38% della corda. Calcola lo svergolamento, poi sposta l’asse al 17%. A parità di velocità, l’incidenza in punta aumenta o diminuisce?',
+      'Sposta l’asse elastico dal 38% al 17% della corda. Come cambia lo svergolamento in punta? Poi applica una raffica e confronta la pressione in punta con le tensioni alla radice.',
     station: 'Sezione',
     limit: 'Velocità di divergenza',
     tip: 'Svergolamento in punta',
@@ -323,7 +323,7 @@ export default {
     method:
       'Con ρ = 1,225 kg/m³, q = ½ρV². Il metodo a pannelli di Hess–Smith fornisce la pressione e la sua derivata a incidenza nulla. Ogni striscia vede l’incidenza rigida più la torsione locale. I momenti delle pressioni caricano una trave a elementi finiti incastrata alla radice. La prima perdita di rigidezza torsionale determina la pressione critica.',
     limits:
-      'Asse elastico rettilineo, strisce indipendenti, piccole rotazioni, GJ e corda lineari lungo l’apertura. Sono esclusi scia indotta, stallo, comprimibilità, deformazione flessionale e flutter. Il momento flettente alla radice si ottiene integrando i carichi. Il disegno amplifica la torsione attorno all’asse tratteggiato. Nel grafico delle pressioni la depressione è verso l’alto.',
+      'Strisce indipendenti, piccole rotazioni, asse elastico rettilineo, corda e GJ lineari. La mappa mostra un flusso ideale 2D con pressione linearizzata. A velocità nulla Cₚ è un limite normalizzato. Sono esclusi scia indotta, stallo, comprimibilità e previsione del flutter. La depressione è tracciata verso l’alto.',
     trial:
       'Con ala uniforme, raddoppia gli elementi. Come varia l’errore sulla pressione critica? Poi quadruplica GJ e prova a prevedere la nuova velocità di divergenza.',
     notes: 'Equazioni e verifiche riproducibili',
@@ -344,11 +344,48 @@ export default {
     check: 'q = {q} Pa. Momento flettente alla radice dell’ala rigida {b} kN·m.',
     error: 'Scarto della pressione critica rispetto alla trave continua {e}%.',
     mesh: '{n} elementi di trave · 160 pannelli aerodinamici',
-    scale: 'Torsione ×{k}',
+    scale: 'Torsione ×{k} · freccia ×{b}',
     rigidOnly: 'Solo carichi rigidi',
-    measure:
-      'A {s} m dalla radice l’incidenza è {a}° e il carico normale è {f} N/m. Sposta la sezione per osservare come cambia la pressione.',
+    measure: 'A {s} m dalla radice l’incidenza efficace è {a}° e il carico normale è {f} N/m.',
     offline: 'Calcolo dell’ala non disponibile. Riprova più tardi.',
+    case: 'Studio',
+    static: 'Volo stazionario',
+    pulse: 'Raffica verticale',
+    gust: 'Picco di raffica',
+    duration: 'Durata raffica',
+    mass: 'Massa lineare alla radice',
+    ei: 'EI alla radice',
+    wall: 'Spessore del cassone',
+    time: 'Tempo in secondi',
+    peak: 'Picco del momento',
+    history: 'Momento flettente alla radice nei due secondi',
+    flow: 'Flusso sul profilo',
+    cpField: 'Coefficiente Cₚ',
+    velocity: 'Velocità · m/s',
+    delta: 'Pressione Δp · Pa',
+    internal: 'Lungo l’apertura',
+    sigma: 'Flessione σ · MPa',
+    tau: 'Torsione τ · MPa',
+    moment: 'Momento flettente · N·m',
+    torque: 'Momento torcente · N·m',
+    shear: 'Taglio · N',
+    flex: 'Freccia · m',
+    gustMethod:
+      'La raffica segue un impulso 1 − cos uniforme lungo l’apertura. Sei modi flessionali e sei torsionali descrivono la risposta attorno all’equilibrio statico. La mappa quasi stazionaria usa l’incidenza efficace. Il carico normale include anche le forze di massa aggiunta. La curva rigida si riferisce a prima della raffica.',
+    failed: 'Impossibile leggere i campi dell’ala. Ripeti il calcolo.',
+    freq: 'Momento alla radice · 0–2 s al rallentatore (¼×). Primi modi nel vuoto · flessione {b} Hz, torsione {t} Hz.',
+    noDynamics:
+      'Il modello ridotto ha un modo che non si smorza. Sono visibili solo i risultati statici. Riduci la velocità.',
+    excessive:
+      'La freccia supera il 10% della semiapertura. L’ipotesi di piccoli spostamenti non è più attendibile.',
+    sample: 'Cₚ {cp} · Δp {dp} Pa · {v} m/s',
+    hint: 'Tocca un punto del flusso per leggere pressione e velocità.',
+    cut: 'A {x} m dalla radice · {v}',
+    extreme: 'Massimo in modulo · {v} a {x} m',
+    box: 'Tensioni nominali su un cassone chiuso a parete sottile (30% × 8% della corda locale, spessore {t} mm). σ negativa indica compressione sul dorso. τ è dovuta alla sola torsione. Lo spessore modifica solo le tensioni. EI e GJ sono dati indipendenti.',
+    motion: 'Raffica {g} m/s · punta {h} mm · radice {m} kN·m',
+    play: 'Avvia',
+    pause: 'Pausa',
   },
   drone: {
     pass: 'Entro i 20 cm. Scostamento massimo {value} cm.',
