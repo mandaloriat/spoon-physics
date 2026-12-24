@@ -40,3 +40,28 @@ test('cambered tapered wing on a small screen', async ({ page }) => {
   await expect(page.locator('#pressure polyline').last()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
+
+test('returning visitors see translated labels with pre-divergence catalogues cached', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 342, height: 760 });
+  // Old responses had no Cache-Control. Simulate a still-fresh copy at the
+  // original URL, including English, which is the fallback for every language.
+  await page.route(/\/shared\/strings\/(en|it)\.js$/, async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/\bdivergence: \{/, 'legacy: {');
+    await route.fulfill({ response, body });
+  });
+  await page.goto('/?lang=it');
+  const link = page.locator('a[href="/experiments/divergence/"]');
+  await expect(link).toContainText('Divergenza torsionale');
+  await link.click();
+  await expect(page.locator('h1')).toHaveText('Quando l’ala va in divergenza?');
+  await expect(page.locator('#run')).toHaveText('Calcola l’ala');
+  await expect(page.locator('#primary')).toContainText('Asse elastico');
+  await expect(page.locator('body')).not.toContainText('divergence.');
+  await page.getByRole('link', { name: 'English' }).click();
+  await expect(page.locator('h1')).toHaveText('When does the wing lose torsional stability?');
+  await expect(page.locator('#run')).toHaveText('Solve wing');
+  await expect(page.locator('body')).not.toContainText('divergence.');
+});

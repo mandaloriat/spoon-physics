@@ -393,3 +393,23 @@ def test_jobs_enabled_by_default(client, airfoil_geometry):
         json={"solver": "mock.laplace2d", "geometry": airfoil_geometry, "params": {}},
     )
     assert response.status_code == 202
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/",
+        "/experiments/divergence/",
+        "/shared/i18n.js",
+        "/shared/strings/it.js",
+        "/shared/strings/en.js?v=divergence",
+    ],
+)
+def test_static_files_revalidate_across_releases(client, path):
+    response = client.get(path)
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "no-cache"
+    cached = client.get(path, headers={"If-None-Match": response.headers["etag"]})
+    assert cached.status_code == 304
+    assert cached.headers["cache-control"] == "no-cache"
+    assert not cached.content
