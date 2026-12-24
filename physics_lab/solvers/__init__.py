@@ -1,6 +1,7 @@
 """Lab-specific solver adapters.
 
-Six adapters live here: the airfoil exercise's panel method, the magnetics exercise's
+Seven adapters live here, including the coupled wing in divergence.py,
+the airfoil exercise's panel method, the magnetics exercise's
 finite-volume magnetostatics, the bridge exercise's direct stiffness method for a pin-jointed
 truss, the capacitive sensor's swept axisymmetric electrostatics, and the heat-sink exercise
 twice — once on the cross-section and once on the solid body, which is two capabilities rather
@@ -123,6 +124,7 @@ asks for.
 from . import (  # noqa: F401  - importing registers them
     airfoil_panel2d,
     capacitor_axi2d,
+    divergence,
     heatsink2d,
     heatsink3d,
     magnetics2d,
@@ -132,6 +134,7 @@ from . import (  # noqa: F401  - importing registers them
 __all__: list[str] = [
     "airfoil_panel2d",
     "capacitor_axi2d",
+    "divergence",
     "heatsink2d",
     "heatsink3d",
     "magnetics2d",

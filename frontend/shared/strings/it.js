@@ -291,6 +291,65 @@ export default {
 
   /* -------------------------------------------------------------------------- la home page */
 
+  divergence: {
+    title: 'Divergenza torsionale · Spoon Physics',
+    link: 'Divergenza torsionale di un’ala flessibile',
+    question: 'Quando l’ala va in divergenza?',
+    intro:
+      'Posiziona l’asse elastico al 38% della corda. Calcola lo svergolamento, poi sposta l’asse al 17%. A parità di velocità, l’incidenza in punta aumenta o diminuisce?',
+    station: 'Sezione',
+    limit: 'Velocità di divergenza',
+    tip: 'Svergolamento in punta',
+    bending: 'Momento alla radice',
+    profile: 'Profilo',
+    speed: 'Velocità',
+    alpha: 'Incidenza',
+    axis: 'Asse elastico',
+    gj: 'GJ alla radice',
+    span: 'Semiapertura',
+    chord: 'Corda alla radice',
+    taper: 'Corda punta / radice',
+    stiffness_ratio: 'GJ punta / radice',
+    elements: 'Elementi della trave',
+    geometry: 'Pianta, rigidezza e mesh',
+    run: 'Calcola l’ala',
+    cancel: 'Annulla',
+    reset: 'Ripristina',
+    rigid: 'Ala rigida',
+    elastic: 'Ala flessibile',
+    load: 'Carico normale · N/m',
+    cp: 'Pressione sul profilo · Cₚ',
+    model: 'Equazioni, verifiche e limiti',
+    method:
+      'Con ρ = 1,225 kg/m³, q = ½ρV². Il metodo a pannelli di Hess–Smith fornisce la pressione e la sua derivata a incidenza nulla. Ogni striscia vede l’incidenza rigida più la torsione locale. I momenti delle pressioni caricano una trave a elementi finiti incastrata alla radice. La prima perdita di rigidezza torsionale determina la pressione critica.',
+    limits:
+      'Asse elastico rettilineo, strisce indipendenti, piccole rotazioni, GJ e corda lineari lungo l’apertura. Sono esclusi scia indotta, stallo, comprimibilità, deformazione flessionale e flutter. Il momento flettente alla radice si ottiene integrando i carichi. Il disegno amplifica la torsione attorno all’asse tratteggiato. Nel grafico delle pressioni la depressione è verso l’alto.',
+    trial:
+      'Con ala uniforme, raddoppia gli elementi. Come varia l’errore sulla pressione critica? Poi quadruplica GJ e prova a prevedere la nuova velocità di divergenza.',
+    notes: 'Equazioni e verifiche riproducibili',
+    disclaimer:
+      'Modelli didattici. Non utilizzare i risultati per il dimensionamento o la verifica di un velivolo.',
+    prompt:
+      'La linea tratteggiata indica l’asse elastico. Avvia il calcolo per confrontare le due ali.',
+    cancelFail: 'Impossibile annullare il calcolo.',
+    absent: 'Assente',
+    unstable:
+      'Velocità pari o superiore a quella di divergenza. Il modello lineare non ha un equilibrio stabile. Riduci la velocità per rivedere l’ala flessibile.',
+    large:
+      'L’incidenza locale supera 8°. I valori sono estrapolazioni lineari. Riduci la velocità per tornare nel campo delle piccole rotazioni.',
+    positive:
+      'Una piccola rotazione a cabrare aumenta il momento cabrante. Al crescere della velocità questo effetto riduce la rigidezza efficace.',
+    negative:
+      'Il momento aerodinamico contrasta un piccolo aumento d’incidenza. In questo modello non esiste una pressione di divergenza positiva.',
+    check: 'q = {q} Pa. Momento flettente alla radice dell’ala rigida {b} kN·m.',
+    error: 'Scarto della pressione critica rispetto alla trave continua {e}%.',
+    mesh: '{n} elementi di trave · 160 pannelli aerodinamici',
+    scale: 'Torsione ×{k}',
+    rigidOnly: 'Solo carichi rigidi',
+    measure:
+      'A {s} m dalla radice l’incidenza è {a}° e il carico normale è {f} N/m. Sposta la sezione per osservare come cambia la pressione.',
+    offline: 'Calcolo dell’ala non disponibile. Riprova più tardi.',
+  },
   drone: {
     pass: 'Entro i 20 cm. Scostamento massimo {value} cm.',
     miss: 'Oltre i 20 cm. Scostamento massimo {value} cm.',

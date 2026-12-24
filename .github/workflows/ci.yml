@@ -110,6 +110,7 @@ jobs:
               "README.md",
               "frontend/index.html",
               "frontend/experiments/airfoil/index.html",
+              "frontend/experiments/divergence/index.html",
               "frontend/experiments/solenoid/index.html",
               "frontend/experiments/truss/index.html",
               "frontend/experiments/heatsink/index.html",

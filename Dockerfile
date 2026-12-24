@@ -1,13 +1,5 @@
-# Spoon Physics.
-#
-# Two stages, one pin. The Node stage builds the Fenix Spoon browser widgets from source
-# (they are not published to npm); the runtime stage starts from the Fenix Spoon server
-# image, which already carries the `fenixspoon` package and — in the FEniCSx variant —
-# dolfinx and Gmsh.
-#
-# Everything version-bearing is a build argument, and all three arguments describe the
-# *same* Fenix Spoon commit. scripts/check-pins.sh fails the build if they drift apart.
-#
+# Install Python and widgets from a single pinned checkout. The separately pinned
+# base image provides the binary runtime (MPI, PETSc, DOLFINx or slim).
 #   # mock solvers only, ~100 MB base — what front-end work and CI need
 #   docker build -t physics-lab:dev .
 #
@@ -18,12 +10,9 @@
 # The Fenix Spoon commit this lab is built and tested against. Upstream tagged v0.1.0, and the
 # pin is still a SHA: the tag points three commits before `regions3d` exists, so pinning to the
 # release would pin away the 3-D geometry the heat sink sends. See ADR-007.
-ARG FENIX_SPOON_COMMIT=3d483a38d619b3b6c2d88e798ca0be5420d5ef6d
+ARG FENIX_SPOON_COMMIT=5e6947a9aad4095493af6929c35ddd41d5bab00e
 
-# The server image built from that same commit. `:sha-<short>-slim` is mock solvers only;
-# `:sha-<short>` carries FEniCSx (dolfinx v0.11.0). `:latest` and `:latest-slim` exist in GHCR
-# from the v0.1.0 tag onwards — an earlier version of this comment said they did not — but they
-# point at the release, not at this commit, and are not pins either way.
+# Binary runtime baseline, checked separately by scripts/check-pins.sh.
 ARG FENIX_SPOON_IMAGE=ghcr.io/mandaloriat/fenix-spoon:sha-3d483a3-slim
 
 
@@ -66,12 +55,13 @@ COPY --from=widgets /src/client/packages/viewer/dist/ /app/frontend/vendor/fenix
 COPY --from=widgets /src/client/packages/plot/dist/ /app/frontend/vendor/fenix-spoon/plot/
 RUN printf '%s\n' "${FENIX_SPOON_COMMIT}" > /app/frontend/vendor/fenix-spoon/COMMIT
 
-# `--no-deps` on purpose. The base image already installs `fenixspoon` from this exact
-# commit; resolving the dependency again would re-download it and, worse, let pip decide
-# it should upgrade numpy — which in the FEniCSx image would break dolfinx's ABI. The
-# import check below is what makes the omission safe rather than merely fast.
-RUN pip install --no-cache-dir --no-deps /app \
- && python -c "import fenixspoon, physics_lab.main; print('fenixspoon', fenixspoon.__version__)"
+# Replace the base package without resolving dependencies or changing the DOLFINx ABI.
+# Both the worker and the API run this same image. Refuse stale .env overrides.
+COPY --from=widgets /src/server/ /app/server/
+RUN grep -Fq "fenix-spoon@${FENIX_SPOON_COMMIT}#subdirectory=server" pyproject.toml \
+ && pip install --no-cache-dir --no-deps --force-reinstall /app/server \
+ && pip install --no-cache-dir --no-deps /app \
+ && python -c "import fenixspoon.torsion, physics_lab.main"
 
 # Surfaced by /health, so a running container can be asked what it is made of instead of
 # being identified by an image tag someone may have retagged.

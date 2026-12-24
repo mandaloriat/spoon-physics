@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="divergence.title">Torsional divergence · Spoon Physics</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/shared/lab.css">
+  <link rel="stylesheet" href="/shared/journal.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"@fenix-spoon/client":"/vendor/fenix-spoon/client/index.js"}}</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body class="journal">
+<div id="header"></div>
+<main>
+  <h1 data-i18n="divergence.question"></h1>
+  <p class="lede" data-i18n="divergence.intro"></p>
+  <div class="bench">
+    <article>
+      <figure class="drawing">
+        <figcaption><span id="caption"></span><span id="scale"></span></figcaption>
+        <svg id="wing" viewBox="0 0 680 292" role="img" aria-labelledby="caption"></svg>
+        <label id="probe" hidden><span data-i18n="divergence.station"></span>
+          <input type="range" id="station" min="0" max="48" value="48">
+          <output for="station" id="location"></output>
+        </label>
+      </figure>
+      <p id="status" role="status"></p><span id="dot" hidden></span><progress id="progress" hidden></progress>
+      <section id="answer" hidden>
+        <div class="metrics">
+          <div><span data-i18n="divergence.limit"></span><strong id="critical"></strong></div>
+          <div><span data-i18n="divergence.tip"></span><strong id="tip"></strong></div>
+          <div><span data-i18n="divergence.bending"></span><strong id="bending"></strong></div>
+        </div>
+        <p id="diagnosis"></p>
+        <p id="verification"></p>
+      </section>
+    </article>
+    <form id="form">
+      <fieldset id="inputs">
+        <label><span data-i18n="divergence.profile"></span>
+          <select id="profile"><option>NACA 0012</option><option>NACA 2412</option><option>NACA 4412</option></select>
+        </label>
+        <div id="primary"></div>
+        <details id="geometry"><summary data-i18n="divergence.geometry"></summary><div id="secondary"></div></details>
+      </fieldset>
+      <div class="actions">
+        <button id="run" type="submit" data-i18n="divergence.run"></button>
+        <button id="cancel" type="button" hidden disabled data-i18n="divergence.cancel"></button>
+        <button id="reset" type="reset" data-i18n="divergence.reset"></button>
+      </div>
+    </form>
+  </div>
+  <section id="distributions" hidden>
+    <div class="legend"><span data-i18n="divergence.rigid"></span><span id="elastic" data-i18n="divergence.elastic"></span>
+      <button id="csv">CSV ↓</button></div>
+    <div class="plots">
+      <figure><figcaption id="loadLabel" data-i18n="divergence.load"></figcaption>
+        <svg id="load" role="img" aria-labelledby="loadLabel" viewBox="0 0 500 245"></svg></figure>
+      <figure><figcaption id="cpLabel" data-i18n="divergence.cp"></figcaption>
+        <svg id="pressure" role="img" aria-labelledby="cpLabel" viewBox="0 0 500 245"></svg></figure>
+    </div>
+    <p id="local"></p>
+  </section>
+  <details id="model">
+    <summary data-i18n="divergence.model"></summary>
+    <p data-i18n="divergence.method"></p>
+    <p data-i18n="divergence.limits"></p>
+    <p data-i18n="divergence.trial"></p>
+    <a href="https://github.com/mandaloriat/spoon-physics/blob/main/docs/divergence.md" data-i18n="divergence.notes"></a>
+  </details>
+  <p class="disclaimer" data-i18n="divergence.disclaimer">These models are educational, not professional engineering tools.</p>
+</main>
+<div id="footer"></div>
+</body></html>
